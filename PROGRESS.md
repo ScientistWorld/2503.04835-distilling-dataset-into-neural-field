@@ -5,6 +5,7 @@
 The workspace now contains a CIFAR-10 DDiF reproduction path:
 - `method/ddif_core.py` implements coordinate-grid SIREN neural fields and a budget-matched decoded synthetic set.
 - `method/train_ddif_dm.py` warm-starts fields with reconstruction and optimizes them with distribution matching.
+- New DDiF artifacts preserve the neural-field state in addition to decoded images, while evaluation remains method-agnostic.
 - `baseline/train_input_dm.py` implements the input-sized synthetic pixel baseline under the same objective.
 - `eval/evaluate_synthetic.py` evaluates saved artifacts without importing method code.
 
@@ -37,7 +38,7 @@ To reach higher milestones, add more of the paper's evaluation axes: ImageNet-Su
 
 The first DDiF DM run reduced training loss but produced a lower test accuracy than the input-sized baseline. The clean successful run used all 37 decoded fields per class in each feature-mean match, which better exercises DDiF's budget-to-many-decoded-instances advantage.
 
-Continuation audit on 2026-06-01 confirmed that `method/` implements the paper's actual neural-field parameterization and distribution-matching training loop, while `eval/` scores saved artifacts without importing `method/`. A validator warning about a generic eval utility was resolved by moving shared augmentation and seeding helpers into tracked `data/` infrastructure.
+Continuation audit on 2026-06-01 confirmed that `method/` implements the paper's actual neural-field parameterization and distribution-matching training loop, while `eval/` scores saved artifacts without importing `method/`. A validator warning about a generic eval utility was resolved by moving shared augmentation and seeding helpers into tracked `data/` infrastructure. The milestone file was brought into sync with the clean `core_claim` result.
 
 ## Deviations from Paper
 

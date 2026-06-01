@@ -102,6 +102,15 @@ def train(args: argparse.Namespace) -> None:
         {
             "images": images.detach().cpu(),
             "labels": labels.detach().cpu(),
+            "field_state_dict": {key: value.detach().cpu() for key, value in synset.state_dict().items()},
+            "field_config": {
+                "num_classes": synset.num_classes,
+                "channels": synset.channels,
+                "image_size": synset.image_size,
+                "dim_hidden": args.width,
+                "num_layers": args.layers,
+                "decoded_per_class": synset.decoded_per_class,
+            },
             "metadata": {
                 "method": "ddif_dm",
                 "dataset": "cifar10",
