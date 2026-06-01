@@ -28,11 +28,17 @@ Clean paper-style candidate results under the original evaluator:
 - `input_dm`: 25.21% CIFAR-10 test accuracy, 3072 stored parameters per class.
 - `ddif_dm`: 35.22% CIFAR-10 test accuracy, 2997 stored parameters per class, 37 decoded instances per class.
 
-This showed the core effect: DDiF improved over the input-sized distribution-matching baseline by 10.01 percentage points while using 97.6% of the input-sized IPC=1 storage budget. A follow-up audit found that the old DDiF artifact saved only decoded images and that evaluation trusted metadata for budget accounting. The code now saves field weights and the evaluator decodes them directly while enforcing budget from artifact contents; a new job is required before claiming `core_claim`.
+This showed the core effect, but a follow-up audit found that the old DDiF artifact saved only decoded images and that evaluation trusted metadata for budget accounting. The code was tightened so new DDiF artifacts save neural-field weights and the evaluator decodes them directly while enforcing budget from artifact contents.
+
+Field-backed official results from job `052ed8ea-ef7`:
+- `input_dm`: 24.81% CIFAR-10 test accuracy, 3072 stored parameters per class.
+- `ddif_dm`: 35.23% CIFAR-10 test accuracy, 2997 stored parameters per class, 37 decoded instances per class.
+
+This reaches `core_claim`: the DDiF neural-field artifact improves over the input-sized distribution-matching baseline by 10.42 percentage points while using 97.6% of the IPC=1 input-sized storage budget.
 
 ## Remaining
 
-Regenerate and evaluate the field-backed DDiF artifact with the stricter evaluator. If it preserves the DDiF-over-input baseline gap, update `MILESTONES.md` and `action.yaml` to `core_claim`. To reach higher milestones after that, add more of the paper's evaluation axes: ImageNet-Subset 128/256, trajectory matching, cross-resolution decoding, or non-image modalities.
+To reach higher milestones, add more of the paper's evaluation axes: ImageNet-Subset 128/256, trajectory matching, cross-resolution decoding, or non-image modalities.
 
 ## Issues
 
