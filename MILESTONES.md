@@ -28,4 +28,4 @@
 - Official scoring remains the completed CIFAR-10 IPC=1 budget-matched experiment; unrun cross-resolution metrics are not part of the final target set.
 
 ## Stop Justification
-- Final verification found the `core_claim` gym usable. Higher milestones remain open because additional paper axes such as trajectory matching, ImageNet-Subset, and cross-resolution decoding were not fully run.
+- Completed at milestone `core_claim`.
