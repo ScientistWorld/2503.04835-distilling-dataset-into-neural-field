@@ -59,8 +59,8 @@ class EvalSiren(nn.Module):
         return self.net(coords)
 
 
-class EvalDDiFSyntheticSet(nn.Module):
-    """Evaluation-side DDiF decoder; intentionally does not import method/."""
+class EvalImplicitSyntheticSet(nn.Module):
+    """Evaluation-side compact decoder; intentionally does not import method/."""
 
     def __init__(self, config: dict):
         super().__init__()
@@ -104,7 +104,7 @@ def load_artifact_images(data: dict) -> tuple[torch.Tensor, torch.Tensor, float,
     budget = float(metadata.get("input_sized_budget_per_class", 3 * 32 * 32))
     if "field_state_dict" in data:
         config = data["field_config"]
-        synset = EvalDDiFSyntheticSet(config)
+        synset = EvalImplicitSyntheticSet(config)
         synset.load_state_dict(data["field_state_dict"])
         synset.eval()
         with torch.no_grad():

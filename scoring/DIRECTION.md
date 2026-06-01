@@ -6,7 +6,7 @@ The benchmark studies dataset distillation for grid-based classification data: p
 
 ## Core Contribution Scope
 
-Work should improve compact synthetic data quality under the same storage constraint. Neural-field, implicit-function, or closely related compact parameterizations are in scope, as are changes to the distillation objective or training schedule that preserve the same artifact and evaluation interface.
+Work should improve compact synthetic data quality under the same storage constraint. Changes to the synthetic artifact representation, the optimization objective, or the training schedule are in scope when they preserve the same artifact and evaluation interface.
 
 ## Out of Bounds
 

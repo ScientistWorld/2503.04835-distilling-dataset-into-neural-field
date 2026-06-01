@@ -38,8 +38,8 @@ def _normalize(images: torch.Tensor) -> torch.Tensor:
 def load_cifar10(root: str | Path = "data/downloads", train: bool = True) -> TensorCIFAR:
     """Load CIFAR-10 from the torchvision-compatible extracted batch files.
 
-    The loader is intentionally small and lives in data/ so evaluation can use
-    the same preprocessing without importing the DDiF implementation.
+    The loader is intentionally small and lives in data/ so every method and
+    evaluator uses the same preprocessing.
     """
 
     base = Path(root) / "cifar-10-batches-py"

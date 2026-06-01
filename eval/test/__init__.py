@@ -1,1 +1,1 @@
-"""Held-out test-slice evaluation for the CIFAR-10 DDiF gym."""
+"""Held-out test-slice evaluation for the CIFAR-10 compact-data gym."""
