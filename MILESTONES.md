@@ -19,4 +19,4 @@
 - The DDiF artifact stores 2997 floating neural-field parameters per class, below the 3072-parameter IPC=1 input-sized budget, while decoding 37 synthetic instances per class.
 
 ## Stop Justification
-- Stopping at `core_claim`: the stricter field-backed artifact supports the central claim on the scaled CIFAR-10 IPC=1 distribution-matching reproduction. Higher milestones would require additional paper axes such as trajectory matching, ImageNet subsets, cross-resolution decoding, or non-image modalities.
+- Completed at milestone `core_claim`.

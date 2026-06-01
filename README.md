@@ -2,7 +2,7 @@
 
 This workspace reproduces the core claim of "Distilling Dataset into Neural Field" on CIFAR-10: dataset distillation can use a compact neural-field parameterization to store many decoded synthetic images within the parameter budget of one input-sized image per class.
 
-The environment includes a DDiF implementation, an input-sized distribution-matching baseline, CIFAR-10 loading code, and an evaluator that trains fresh classifiers on saved synthetic artifacts. The reproduced clean CIFAR-10 IPC=1 run shows DDiF scoring 35.22% versus 25.21% for the input-sized baseline while staying within the matched storage budget.
+The environment includes a DDiF implementation, an input-sized distribution-matching baseline, CIFAR-10 loading code, and an evaluator that trains fresh classifiers on saved synthetic artifacts. The reproduced field-backed CIFAR-10 IPC=1 run shows DDiF scoring 35.23% versus 24.81% for the input-sized baseline while staying within the matched storage budget.
 
 ---
 
@@ -39,6 +39,11 @@ Inputs to evaluation are PyTorch artifact files with:
 - `images`: synthetic images shaped `[N, 3, 32, 32]`, normalized with CIFAR-10 channel statistics.
 - `labels`: integer CIFAR-10 labels shaped `[N]`.
 - `metadata`: a dictionary with storage-budget fields, including `stored_parameters_per_class`.
+
+DDiF artifacts include `field_state_dict` and `field_config`; the evaluator
+decodes these saved neural fields without importing `method/` and counts field
+parameters against the storage budget. Non-DDiF artifacts may provide only
+`images`, in which case the image tensor itself is counted as stored data.
 
 `scripts/evaluate.sh` calls `eval/evaluate_synthetic.py`. The evaluator trains fresh ConvNet classifiers from scratch on the synthetic artifact, then measures accuracy on the real CIFAR-10 test set. The reported benefit metric is `test_accuracy`. Constraint metrics are `stored_parameters_per_class`, `budget_ratio_vs_input_ipc`, and `decoded_instances_per_class`.
 
@@ -122,12 +127,36 @@ The evaluator does not import method code and does not regenerate synthetic data
 
 </details>
 
+### Iteration 3: gpt-5.5
+- **Milestone**: `core_claim` | **Status**: done
+- **Working time**: 7m | **GPU**: 0.3h
+- **Jobs**: 4 total (4 completed, 0 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-01 21:47] - method_runs
+- Implemented the DDiF neural-field parameterization and input-sized DM baseline for CIFAR-10.
+- Ran the end-to-end method and evaluation pipeline successfully.
+
+### [2026-06-01 21:47] - method_runs
+- A clean DDiF run reached 35.22% CIFAR-10 test accuracy versus 25.21% for the input-sized DM baseline.
+- Follow-up audit found that the DDiF checkpoint saved only decoded images and the evaluator trusted metadata for the storage budget.
+- The evaluator now decodes saved field weights and enforces storage from artifact contents, so the core-claim milestone is pending regeneration and evaluation of a field-backed artifact.
+
+### [2026-06-01 22:09] - core_claim
+- Job `052ed8ea-ef7` regenerated both artifacts with saved DDiF neural-field weights and evaluator-side decoding.
+- DDiF reached 35.23% CIFAR-10 test accuracy versus 24.81% for the input-sized DM baseline.
+- The DDiF artifact stores 2997 floating neural-field parameters per class, below the 3072-parameter IPC=1 input-sized budget, while decoding 37 synthetic instances per class.
+
+</details>
+
 
 ---
 
 # Reproduction Milestones
 
-**Current: method_runs**
+**Current: core_claim**
 
 ## Stop Justification
-- Completed at milestone `method_runs`.
+- Completed at milestone `core_claim`.
