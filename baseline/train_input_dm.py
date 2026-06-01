@@ -7,8 +7,8 @@ from pathlib import Path
 import torch
 
 from data.cifar import class_indices, load_cifar10
+from data.training_utils import random_crop_flip, sample_by_class, set_seed
 from eval.models import ConvNet
-from eval.training_utils import random_crop_flip, sample_by_class, set_seed
 
 
 def train(args: argparse.Namespace) -> None:

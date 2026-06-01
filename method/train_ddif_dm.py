@@ -8,8 +8,8 @@ import torch
 import torch.nn.functional as F
 
 from data.cifar import class_indices, load_cifar10
+from data.training_utils import random_crop_flip, sample_by_class, set_seed
 from eval.models import ConvNet
-from eval.training_utils import random_crop_flip, sample_by_class, set_seed
 from method.ddif_core import DDiFSyntheticSet, coordinate_grid
 
 

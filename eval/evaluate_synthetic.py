@@ -9,8 +9,8 @@ import torch.nn.functional as F
 from torch.utils.data import DataLoader
 
 from data.cifar import load_cifar10
+from data.training_utils import random_crop_flip, set_seed
 from eval.models import ConvNet
-from eval.training_utils import random_crop_flip, set_seed
 
 
 def train_eval_once(images: torch.Tensor, labels: torch.Tensor, test_loader: DataLoader, seed: int, args: argparse.Namespace) -> float:

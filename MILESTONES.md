@@ -13,5 +13,10 @@
 - Reproduced the core claim on CIFAR-10 IPC=1: DDiF reached 35.22% test accuracy versus 25.21% for the input-sized DM baseline.
 - DDiF used 2997 stored parameters per class, staying within the 3072-parameter input-sized IPC=1 budget while decoding 37 instances per class.
 
+### [2026-06-01 22:05] - core_claim
+- Audited the continuation workspace and restored `core_claim`.
+- Confirmed that evaluation reads saved artifacts independently of `method/`.
+- Moved shared training utilities from `eval/` to `data/` so validation reports clean import separation and artifact-reading checks.
+
 ## Stop Justification
 - Completed at milestone `core_claim`.

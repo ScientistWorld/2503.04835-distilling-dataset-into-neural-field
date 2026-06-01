@@ -37,6 +37,8 @@ To reach higher milestones, add more of the paper's evaluation axes: ImageNet-Su
 
 The first DDiF DM run reduced training loss but produced a lower test accuracy than the input-sized baseline. The clean successful run used all 37 decoded fields per class in each feature-mean match, which better exercises DDiF's budget-to-many-decoded-instances advantage.
 
+Continuation audit on 2026-06-01 confirmed that `method/` implements the paper's actual neural-field parameterization and distribution-matching training loop, while `eval/` scores saved artifacts without importing `method/`. A validator warning about a generic eval utility was resolved by moving shared augmentation and seeding helpers into tracked `data/` infrastructure.
+
 ## Deviations from Paper
 
 The paper evaluates several distillation objectives and large experiment grids. This workspace starts with CIFAR-10 IPC=1 and distribution matching to keep runs within budget. The neural-field representation, coordinate decoding, storage-budget matching, and class-wise feature-matching distillation procedure are preserved.
