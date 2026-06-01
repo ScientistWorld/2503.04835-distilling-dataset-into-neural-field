@@ -48,6 +48,8 @@ Continuation audit on 2026-06-01 confirmed that `method/` implements the paper's
 
 Second continuation audit on 2026-06-01 found that the canonical `scripts/evaluate.sh` path reported accuracy and storage but not the fuller robustness metrics already listed in `scoring/reference.json`. `eval/evaluate_synthetic.py` now reports test NLL, worst-class accuracy, and horizontal-flip accuracy in addition to accuracy and budget metrics; the next submitted job refreshes `scoring/scores.json` through that standard path.
 
+Third continuation audit on 2026-06-01 found two packaging issues: field-backed DDiF artifacts still carried decoded images as an unused side channel, and the submitted job assumed checkpoints already existed. `method/train_ddif_dm.py` now saves only neural-field weights and metadata, `eval/evaluate_synthetic.py` rejects field artifacts that include decoded images, and `scripts/run.sh` trains missing artifacts or sanitizes the existing DDiF checkpoint before evaluation. The next submitted job adds a 64x64 cross-resolution score by decoding DDiF on a denser coordinate grid and resizing the input-sized baseline with interpolation.
+
 ## Deviations from Paper
 
 The paper's CIFAR-10 Table 10 uses trajectory matching with ZCA whitening, DSA augmentations, 5,000 neural-field warm-up steps, 15,000 distillation iterations, and five evaluation networks. This workspace starts with CIFAR-10 IPC=1 and a scaled distribution-matching run to keep the experiment within the available GPU budget. The neural-field representation, coordinate decoding, storage-budget matching, and class-wise feature-matching distillation procedure are preserved.

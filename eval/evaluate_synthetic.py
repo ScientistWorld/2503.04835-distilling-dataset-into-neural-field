@@ -3,11 +3,12 @@ from __future__ import annotations
 import argparse
 import json
 from pathlib import Path
+from typing import Any
 
 import torch
 import torch.nn.functional as F
 from torch import nn
-from torch.utils.data import DataLoader
+from torch.utils.data import DataLoader, Dataset
 
 from data.cifar import load_cifar10
 from data.training_utils import random_crop_flip, set_seed
@@ -83,11 +84,12 @@ class EvalImplicitSyntheticSet(nn.Module):
         labels = torch.arange(self.num_classes).repeat_interleave(self.decoded_per_class)
         self.register_buffer("labels", labels.long())
 
-    def decode(self) -> tuple[torch.Tensor, torch.Tensor]:
-        coords = coordinate_grid(self.image_size, self.image_size, device=self.labels.device)
+    def decode(self, size: int | None = None) -> tuple[torch.Tensor, torch.Tensor]:
+        out_size = size or self.image_size
+        coords = coordinate_grid(out_size, out_size, device=self.labels.device)
         images = []
         for field in self.fields:
-            image = field(coords).reshape(self.image_size, self.image_size, self.channels).permute(2, 0, 1)
+            image = field(coords).reshape(out_size, out_size, self.channels).permute(2, 0, 1)
             images.append(image)
         return torch.stack(images, dim=0), self.labels
 
@@ -99,16 +101,52 @@ def coordinate_grid(height: int, width: int, device: torch.device | str) -> torc
     return torch.stack([yy, xx], dim=-1).reshape(-1, 2)
 
 
-def load_artifact_images(data: dict) -> tuple[torch.Tensor, torch.Tensor, float, float]:
+class ResizedDataset(Dataset):
+    def __init__(self, dataset: Dataset, size: int):
+        self.dataset = dataset
+        self.size = size
+
+    def __len__(self) -> int:
+        return len(self.dataset)
+
+    def __getitem__(self, index: int) -> tuple[torch.Tensor, torch.Tensor]:
+        image, label = self.dataset[index]
+        if image.shape[-2:] != (self.size, self.size):
+            image = F.interpolate(
+                image.unsqueeze(0),
+                size=(self.size, self.size),
+                mode="bilinear",
+                align_corners=False,
+            ).squeeze(0)
+        return image, label
+
+
+def resize_synthetic_images(images: torch.Tensor, size: int, mode: str) -> torch.Tensor:
+    if images.shape[-2:] == (size, size):
+        return images
+    kwargs: dict[str, Any] = {}
+    if mode in {"linear", "bilinear", "bicubic", "trilinear"}:
+        kwargs["align_corners"] = False
+    return F.interpolate(images, size=(size, size), mode=mode, **kwargs)
+
+
+def load_artifact_images(
+    data: dict,
+    *,
+    decode_size: int | None = None,
+    static_resize_mode: str = "bilinear",
+) -> tuple[torch.Tensor, torch.Tensor, float, float]:
     metadata = data.get("metadata", {})
     budget = float(metadata.get("input_sized_budget_per_class", 3 * 32 * 32))
     if "field_state_dict" in data:
+        if "images" in data:
+            raise ValueError("DDiF field artifacts must not include decoded images as an uncounted side channel.")
         config = data["field_config"]
         synset = EvalImplicitSyntheticSet(config)
         synset.load_state_dict(data["field_state_dict"])
         synset.eval()
         with torch.no_grad():
-            images, labels = synset.decode()
+            images, labels = synset.decode(size=decode_size)
         stored_total = sum(
             tensor.numel()
             for name, tensor in data["field_state_dict"].items()
@@ -121,6 +159,9 @@ def load_artifact_images(data: dict) -> tuple[torch.Tensor, torch.Tensor, float,
     labels = data["labels"].long()
     num_classes = int(metadata.get("num_classes", int(labels.max().item()) + 1))
     stored_per_class = images.numel() / float(num_classes)
+    if decode_size is not None:
+        images = resize_synthetic_images(images, decode_size, static_resize_mode)
+        stored_per_class = float(metadata.get("stored_parameters_per_class", stored_per_class))
     return images, labels, stored_per_class, budget
 
 
@@ -183,14 +224,26 @@ def train_eval_once(
     }
 
 
-def evaluate_artifact(path: Path, args: argparse.Namespace) -> dict[str, float]:
+def evaluate_artifact(
+    path: Path,
+    args: argparse.Namespace,
+    *,
+    decode_size: int | None = None,
+    static_resize_mode: str = "bilinear",
+) -> dict[str, float]:
     data = torch.load(path, map_location="cpu")
-    images, labels, stored_per_class, budget = load_artifact_images(data)
+    images, labels, stored_per_class, budget = load_artifact_images(
+        data,
+        decode_size=decode_size,
+        static_resize_mode=static_resize_mode,
+    )
     if stored_per_class > budget * (1.0 + 1e-6):
         raise ValueError(
             f"{path} exceeds the storage budget: {stored_per_class:.1f} stored values per class > {budget:.1f}"
         )
     test_set = load_cifar10(args.data_root, train=False)
+    if decode_size is not None:
+        test_set = ResizedDataset(test_set, decode_size)
     test_loader = DataLoader(test_set, batch_size=args.test_batch, shuffle=False, num_workers=2)
     evals = [train_eval_once(images, labels, test_loader, args.seed + i, args) for i in range(args.num_eval)]
     accs = [metrics["test_accuracy"] for metrics in evals]
@@ -232,11 +285,33 @@ def main() -> None:
     parser.add_argument("--weight-decay", type=float, default=5e-4)
     parser.add_argument("--net-width", type=int, default=64)
     parser.add_argument("--seed", type=int, default=100)
+    parser.add_argument("--cross-resolution-size", type=int, default=64)
+    parser.add_argument("--cross-epochs", type=int, default=80)
+    parser.add_argument("--static-resize-mode", default="bilinear", choices=["nearest", "bilinear", "bicubic"])
     args = parser.parse_args()
 
     results = {}
     for name, path in parse_artifact_specs(args.artifact).items():
-        results[name] = evaluate_artifact(path, args)
+        base_result = evaluate_artifact(path, args)
+        results[name] = base_result
+        if args.cross_resolution_size > 0 and args.cross_resolution_size != 32:
+            cross_args = argparse.Namespace(**vars(args))
+            cross_args.epochs = args.cross_epochs
+            cross_result = evaluate_artifact(
+                path,
+                cross_args,
+                decode_size=args.cross_resolution_size,
+                static_resize_mode=args.static_resize_mode,
+            )
+            cross_acc = cross_result["test_accuracy"]
+            base_acc = base_result["test_accuracy"]
+            results[name].update(
+                {
+                    "cross_resolution_accuracy_64": cross_acc,
+                    "cross_resolution_accuracy_drop_64": base_acc - cross_acc,
+                    "cross_resolution_drop_ratio_64": (base_acc - cross_acc) / max(base_acc, 1e-8),
+                }
+            )
 
     Path(args.out).parent.mkdir(parents=True, exist_ok=True)
     with Path(args.out).open("w") as handle:

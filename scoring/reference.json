@@ -1,7 +1,7 @@
 {
   "experiments": {
     "cifar10_ipc1_budget_matched": {
-      "description": "CIFAR-10 IPC=1 dataset distillation under the input-sized storage budget. Paper numbers are the Table 10 TM results; this workspace uses a scaled DM run on the same dataset and budget for the core reproduction.",
+      "description": "CIFAR-10 IPC=1 dataset distillation under the input-sized storage budget. The paper reports CIFAR-10 Table 10 TM numbers; this workspace uses a scaled DDiF+DM run on the same dataset and budget for the core reproduction, so the reference accuracy is an orientation point rather than an exact protocol match.",
       "weight": 1.0,
       "primary_metric": "test_accuracy",
       "metrics": {
@@ -44,6 +44,21 @@
           "higher_is_better": true,
           "coefficient": 0.05,
           "description": "Tracks how many synthetic training instances the stored representation can decode per class."
+        },
+        "cross_resolution_accuracy_64": {
+          "higher_is_better": true,
+          "coefficient": 0.4,
+          "description": "Accuracy after training on a 64x64 synthetic artifact decoded from the same stored representation."
+        },
+        "cross_resolution_accuracy_drop_64": {
+          "higher_is_better": false,
+          "coefficient": -0.25,
+          "description": "Absolute accuracy loss from the 32x32 evaluation to the 64x64 cross-resolution evaluation."
+        },
+        "cross_resolution_drop_ratio_64": {
+          "higher_is_better": false,
+          "coefficient": -0.25,
+          "description": "Relative accuracy loss under cross-resolution decoding; lower values indicate better resolution adaptiveness."
         }
       },
       "results": {

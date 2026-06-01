@@ -18,5 +18,10 @@
 - DDiF reached 35.23% CIFAR-10 test accuracy versus 24.81% for the input-sized DM baseline.
 - The DDiF artifact stores 2997 floating neural-field parameters per class, below the 3072-parameter IPC=1 input-sized budget, while decoding 37 synthetic instances per class.
 
+### [2026-06-01 22:39] - core_claim
+- Prepared a follow-up cross-resolution evaluation to test DDiF's coordinate-decoding claim at 64x64 on the same CIFAR-10 artifacts.
+- Tightened DDiF artifact integrity so field-backed checkpoints no longer store decoded images as an uncounted side channel.
+- Updated `scripts/run.sh` to train missing artifacts or sanitize the existing DDiF checkpoint before scoring.
+
 ## Stop Justification
-- Completed at milestone `core_claim`.
+- Not stopping yet; current highest verified milestone is `core_claim`, and a follow-up job is being submitted to test the cross-resolution claim.

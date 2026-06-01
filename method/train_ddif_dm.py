@@ -95,13 +95,10 @@ def train(args: argparse.Namespace) -> None:
         if it % args.log_every == 0 or it == 1:
             print(json.dumps({"iteration": it, "dm_loss": float(distill_loss.detach().cpu()), "loss": float(loss.detach().cpu())}), flush=True)
 
-    images, labels = synset.decode()
     output = Path(args.output)
     output.parent.mkdir(parents=True, exist_ok=True)
     torch.save(
         {
-            "images": images.detach().cpu(),
-            "labels": labels.detach().cpu(),
             "field_state_dict": {key: value.detach().cpu() for key, value in synset.state_dict().items()},
             "field_config": {
                 "num_classes": synset.num_classes,
