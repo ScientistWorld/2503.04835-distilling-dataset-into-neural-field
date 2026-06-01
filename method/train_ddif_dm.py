@@ -13,7 +13,13 @@ from eval.training_utils import random_crop_flip, sample_by_class, set_seed
 from method.ddif_core import DDiFSyntheticSet, coordinate_grid
 
 
-def warm_start_fields(synset: DDiFSyntheticSet, train_images: torch.Tensor, indices_by_class: list[torch.Tensor], steps: int, lr: float) -> None:
+def warm_start_fields(
+    synset: DDiFSyntheticSet,
+    train_images: torch.Tensor,
+    indices_by_class: list[torch.Tensor],
+    steps: int,
+    lr: float,
+) -> list[torch.Tensor]:
     device = train_images.device
     coords = coordinate_grid(synset.image_size, synset.image_size, device)
     optims = [torch.optim.Adam(field.parameters(), lr=lr) for field in synset.fields]
@@ -30,6 +36,7 @@ def warm_start_fields(synset: DDiFSyntheticSet, train_images: torch.Tensor, indi
             loss = F.mse_loss(field(coords), values)
             loss.backward()
             optim.step()
+    return target_values
 
 
 def train(args: argparse.Namespace) -> None:
@@ -48,8 +55,9 @@ def train(args: argparse.Namespace) -> None:
         num_layers=args.layers,
         decoded_per_class=args.decoded_per_class,
     ).to(device)
-    warm_start_fields(synset, train_images, indices_by_class, args.warmup_steps, args.warmup_lr)
+    warm_targets = warm_start_fields(synset, train_images, indices_by_class, args.warmup_steps, args.warmup_lr)
     optimizer = torch.optim.Adam(synset.parameters(), lr=args.lr)
+    coords = coordinate_grid(synset.image_size, synset.image_size, device)
 
     for it in range(1, args.iterations + 1):
         net = ConvNet(width=args.net_width).to(device)
@@ -71,11 +79,21 @@ def train(args: argparse.Namespace) -> None:
             syn_feat = net.embed(syn_aug)
             total_loss = total_loss + (real_feat.mean(0) - syn_feat.mean(0)).pow(2).sum()
 
+        distill_loss = total_loss / 10.0
+        loss = distill_loss
+        if args.reconstruction_weight > 0:
+            anchor_count = min(args.anchor_batch, len(synset.fields))
+            anchor_indices = torch.randperm(len(synset.fields), device=device)[:anchor_count]
+            rec_loss = torch.zeros((), device=device)
+            for field_idx in anchor_indices.tolist():
+                rec_loss = rec_loss + F.mse_loss(synset.fields[field_idx](coords), warm_targets[field_idx])
+            loss = loss + args.reconstruction_weight * (rec_loss / anchor_count)
+
         optimizer.zero_grad(set_to_none=True)
-        (total_loss / 10.0).backward()
+        loss.backward()
         optimizer.step()
         if it % args.log_every == 0 or it == 1:
-            print(json.dumps({"iteration": it, "dm_loss": float(total_loss.detach().cpu() / 10.0)}), flush=True)
+            print(json.dumps({"iteration": it, "dm_loss": float(distill_loss.detach().cpu()), "loss": float(loss.detach().cpu())}), flush=True)
 
     images, labels = synset.decode()
     output = Path(args.output)
@@ -93,6 +111,7 @@ def train(args: argparse.Namespace) -> None:
                 "stored_parameters_per_class": synset.stored_parameters_total / 10,
                 "input_sized_budget_per_class": args.ipc * 3 * 32 * 32,
                 "params_per_field": synset.params_per_field,
+                "reconstruction_weight": args.reconstruction_weight,
             },
         },
         output,
@@ -116,6 +135,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--lr", type=float, default=1e-3)
     parser.add_argument("--real-batch", type=int, default=64)
     parser.add_argument("--syn-batch", type=int, default=16)
+    parser.add_argument("--reconstruction-weight", type=float, default=0.0)
+    parser.add_argument("--anchor-batch", type=int, default=16)
     parser.add_argument("--log-every", type=int, default=25)
     return parser.parse_args()
 

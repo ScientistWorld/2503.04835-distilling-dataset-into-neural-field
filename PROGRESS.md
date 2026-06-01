@@ -10,18 +10,22 @@ The workspace now contains a CIFAR-10 DDiF reproduction path:
 
 ## Results
 
-No reproduced scores are available yet. The first submitted job will write `scoring/scores.json`.
+First job results:
+- `input_dm`: 24.77% CIFAR-10 test accuracy.
+- `ddif_dm`: 18.55% CIFAR-10 test accuracy.
 
-Reference target from the paper for CIFAR-10 IPC=1 input-sized storage appears in `scoring/reference.json`.
+This reaches `method_runs` because the DDiF algorithm executed end to end, but it does not reach `core_claim` because the neural-field artifact underperformed the input-sized baseline.
 
 ## Remaining
 
-Run the first compute job, inspect `scoring/scores.json`, and iterate if DDiF does not outperform the input-sized baseline.
+Run the second compute job. It evaluates a warm-start-only DDiF artifact and a longer reconstruction-regularized DDiF optimization to diagnose whether the previous failure came from weak initialization or DM drift.
 
 ## Issues
 
-The paper reports the strongest CIFAR-10 IPC=1 numbers with trajectory matching. This initial reproduction uses the same DDiF neural-field representation with distribution matching because it is lighter and still preserves the paper's central computational mechanism.
+The first DDiF DM run reduced training loss but produced a lower test accuracy than the input-sized baseline, suggesting that feature matching alone may be moving low-capacity fields away from useful image-like decoded examples.
 
 ## Deviations from Paper
 
-The paper evaluates several distillation objectives and large experiment grids. This workspace starts with CIFAR-10 IPC=1 and distribution matching to keep the first run within budget. The neural-field representation, coordinate decoding, storage-budget matching, and class-wise feature-matching distillation procedure are preserved.
+The paper evaluates several distillation objectives and large experiment grids. This workspace starts with CIFAR-10 IPC=1 and distribution matching to keep runs within budget. The neural-field representation, coordinate decoding, storage-budget matching, and class-wise feature-matching distillation procedure are preserved.
+
+The second job adds a reconstruction anchor during DM optimization. This is an optimization stabilization change, not a replacement of the neural-field method; the artifact is still produced by coordinate-conditioned fields under the same storage budget.

@@ -8,7 +8,7 @@
 
 ## Scoring
 - [x] `scoring/reference.json`
-- [ ] `scoring/scores.json`
+- [x] `scoring/scores.json`
 - [x] `scoring/EXPERIMENTS.md`
 - [x] `scoring/TARGETS.md`
 - [x] `scoring/CONSTRAINTS.md`
@@ -34,7 +34,7 @@
 - [x] Local symlink to shared CIFAR-10 cache prepared for this run
 
 ## Milestones
-- [ ] `method_runs`
+- [x] `method_runs`
 - [ ] `core_claim`
 - [ ] `core_claim_plus`
 - [ ] `secondary_claims`

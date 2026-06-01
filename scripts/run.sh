@@ -13,9 +13,17 @@ set -e
 
 cd /home/user
 
-bash scripts/baseline.sh --iterations 300 --output checkpoints/input_dm_cifar10.pt
-bash scripts/method.sh --iterations 300 --warmup-steps 60 --output checkpoints/ddif_cifar10.pt
+bash scripts/baseline.sh --iterations 500 --output checkpoints/input_dm_cifar10.pt
+
+# Compare a pure warm-start field artifact against a regularized distillation
+# run. The regularizer keeps decoded fields close to their warm-started real
+# image targets while the DM objective optimizes class feature statistics.
+bash scripts/method.sh --iterations 0 --warmup-steps 300 --width 8 --output checkpoints/ddif_warmup_w8_cifar10.pt
+bash scripts/method.sh --iterations 800 --warmup-steps 300 --width 8 \
+  --reconstruction-weight 0.05 --anchor-batch 24 \
+  --output checkpoints/ddif_cifar10.pt
 bash scripts/evaluate.sh \
   --artifact input_dm=checkpoints/input_dm_cifar10.pt \
+  --artifact ddif_warmup=checkpoints/ddif_warmup_w8_cifar10.pt \
   --artifact ddif_dm=checkpoints/ddif_cifar10.pt \
-  --num-eval 1 --epochs 80
+  --num-eval 1 --epochs 160
