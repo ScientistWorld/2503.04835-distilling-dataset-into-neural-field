@@ -23,16 +23,22 @@ Second job results:
 
 The second job demonstrates that the neural-field representation can beat the input-sized baseline under the budget, but it used a reconstruction anchor during DM optimization. Because that anchor is an extra objective term beyond the paper-style DDiF training loop, the official milestone remains `method_runs` until a clean DDiF run without the anchor supports the claim.
 
+Clean paper-style job results:
+- `input_dm`: 25.21% CIFAR-10 test accuracy, 3072 stored parameters per class.
+- `ddif_dm`: 35.22% CIFAR-10 test accuracy, 2997 stored parameters per class, 37 decoded instances per class.
+
+This reaches `core_claim`: DDiF improves over the input-sized distribution-matching baseline by 10.01 percentage points while using 97.6% of the input-sized IPC=1 storage budget. This run does not use the diagnostic reconstruction anchor during distillation.
+
 ## Remaining
 
-The next submitted job runs paper-style DDiF without the reconstruction anchor, using width 6, 1000 warm-up steps, 1500 DM iterations at a lower learning rate, and all 37 decoded fields per class in each synthetic feature mean.
+To reach higher milestones, add more of the paper's evaluation axes: ImageNet-Subset 128/256, trajectory matching, cross-resolution decoding, or non-image modalities.
 
 ## Issues
 
-The first DDiF DM run reduced training loss but produced a lower test accuracy than the input-sized baseline. Warm-starting plus a reconstruction anchor stabilized the low-capacity neural fields, but the clean claim still needs to be verified without that extra term.
+The first DDiF DM run reduced training loss but produced a lower test accuracy than the input-sized baseline. The clean successful run used all 37 decoded fields per class in each feature-mean match, which better exercises DDiF's budget-to-many-decoded-instances advantage.
 
 ## Deviations from Paper
 
 The paper evaluates several distillation objectives and large experiment grids. This workspace starts with CIFAR-10 IPC=1 and distribution matching to keep runs within budget. The neural-field representation, coordinate decoding, storage-budget matching, and class-wise feature-matching distillation procedure are preserved.
 
-The second job adds a reconstruction anchor during DM optimization. This is an optimization stabilization change, not a replacement of the neural-field method; the artifact is still produced by coordinate-conditioned fields under the same storage budget.
+The second job added a reconstruction anchor during DM optimization and is treated only as a diagnostic run. The official `core_claim` result comes from the later clean run that uses warm-up followed by distribution matching without the anchor.

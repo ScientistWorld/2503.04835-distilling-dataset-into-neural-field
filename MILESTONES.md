@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: method_runs**
+**Current: core_claim**
 
 ## Progress Log
 
@@ -14,4 +14,11 @@
 - Because the reconstruction anchor changes the distillation objective, this is treated as diagnostic evidence rather than the official core-claim milestone.
 - Prepared a paper-style DDiF job without the reconstruction anchor, with longer warm-up, lower DM learning rate, and all decoded fields included in each class-wise synthetic feature mean.
 
+### [2026-06-01 21:40] - core_claim
+- Clean paper-style DDiF job completed without the reconstruction anchor.
+- DDiF scored 35.22% CIFAR-10 test accuracy versus 25.21% for the input-sized DM baseline.
+- DDiF matched the paper's CIFAR-10 budget setting with 2997 stored parameters per class, 0.976x the input-sized IPC=1 budget, and 37 decoded instances per class.
+
 ## Stop Justification
+
+The core claim is reproduced on a scaled CIFAR-10 IPC=1 benchmark: DDiF's coordinate-conditioned neural-field synthetic set trains a fresh classifier substantially better than an input-sized synthetic baseline while staying under the matched storage budget. Higher milestones would require additional paper axes such as ImageNet-Subset, trajectory matching, cross-resolution decoding, or non-image modalities.
