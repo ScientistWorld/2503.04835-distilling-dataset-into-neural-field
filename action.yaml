@@ -27,8 +27,8 @@
 #   milestone: core_claim
 #   notes: "Reproduced the core claim. Environment packaged."
 
-action: pending
+action: submit
 gpus: 1
 test: false
 milestone: none
-notes: ""
+notes: "Run the first CIFAR-10 IPC=1 DDiF distribution-matching reproduction and input-sized baseline, then evaluate both artifacts."
