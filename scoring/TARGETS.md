@@ -10,4 +10,4 @@ Constraint targets:
 - `stored_parameters_per_class`: lower is better under matched accuracy, and must be reported for every artifact.
 - `decoded_instances_per_class`: reported to show how many trainable examples the stored representation provides to the evaluator.
 
-Run with `scripts/evaluate.sh --artifacts <method_name>=<artifact.pt>`.
+Run with `scripts/evaluate.sh --artifact <method_name>=<artifact.pt>`.
