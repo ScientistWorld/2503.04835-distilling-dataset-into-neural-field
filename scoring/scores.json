@@ -3,14 +3,14 @@
     "cifar10_ipc1_budget_matched": {
       "results": {
         "input_dm": {
-          "test_accuracy": 25.21,
+          "test_accuracy": 24.81,
           "test_accuracy_std": 0.0,
           "stored_parameters_per_class": 3072.0,
           "budget_ratio_vs_input_ipc": 1.0,
           "decoded_instances_per_class": 1.0
         },
         "ddif_dm": {
-          "test_accuracy": 35.22,
+          "test_accuracy": 35.23,
           "test_accuracy_std": 0.0,
           "stored_parameters_per_class": 2997.0,
           "budget_ratio_vs_input_ipc": 0.9755859375,
