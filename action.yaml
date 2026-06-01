@@ -2,8 +2,8 @@
 # Once you set action to 'done', STOP immediately.
 # Do NOT sleep, poll, or wait. The system reads this file
 # only after your turn ends.
-action: done
-gpus: 0
+action: submit
+gpus: 1
 test: false
 milestone: core_claim
-notes: "Improvements: added NLL, worst-class accuracy, and horizontal-flip robustness to train/test evaluators; completed metric descriptions in reference.json; wrote DESIGN_NOTES.md. Notes: no experiments run; runner should verify new metrics appear in scores_train/test."
+notes: "Run evaluate_train.sh and evaluate_test.sh against the frozen input_dm and ddif_dm artifacts; populate scores_train/test."
