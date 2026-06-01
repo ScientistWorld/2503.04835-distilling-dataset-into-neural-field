@@ -184,6 +184,12 @@ catboost_info/
 .aim/
 .neptune/
 
+# Split-evaluation outputs produced by scripts/evaluate_train.sh and
+# scripts/evaluate_test.sh, not by this design iteration.
+scoring/scores_train.json
+scoring/scores_test.json
+scoring/eval_train_artifacts.json
+
 # Python tool caches
 .pytest_cache/
 .mypy_cache/
