@@ -5,6 +5,9 @@
         "input_dm": {
           "test_accuracy": 24.81,
           "test_accuracy_std": 0.0,
+          "test_nll": 4.425920886230469,
+          "worst_class_accuracy": 5.7,
+          "horizontal_flip_accuracy": 24.87,
           "stored_parameters_per_class": 3072.0,
           "budget_ratio_vs_input_ipc": 1.0,
           "decoded_instances_per_class": 1.0
@@ -12,6 +15,9 @@
         "ddif_dm": {
           "test_accuracy": 35.23,
           "test_accuracy_std": 0.0,
+          "test_nll": 1.9043566833496093,
+          "worst_class_accuracy": 18.6,
+          "horizontal_flip_accuracy": 35.07,
           "stored_parameters_per_class": 2997.0,
           "budget_ratio_vs_input_ipc": 0.9755859375,
           "decoded_instances_per_class": 37.0

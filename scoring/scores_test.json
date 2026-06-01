@@ -13,11 +13,11 @@
           "decoded_instances_per_class": 1.0
         },
         "ddif_dm": {
-          "test_accuracy": 35.12,
+          "test_accuracy": 35.04,
           "test_accuracy_std": 0.0,
-          "test_nll": 1.9224775390625,
-          "worst_class_accuracy": 17.6,
-          "horizontal_flip_accuracy": 35.12,
+          "test_nll": 1.9248618774414064,
+          "worst_class_accuracy": 18.2,
+          "horizontal_flip_accuracy": 35.1,
           "stored_parameters_per_class": 2997.0,
           "budget_ratio_vs_input_ipc": 0.9755859375,
           "decoded_instances_per_class": 37.0
