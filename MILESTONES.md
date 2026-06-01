@@ -20,5 +20,4 @@
 - DDiF matched the paper's CIFAR-10 budget setting with 2997 stored parameters per class, 0.976x the input-sized IPC=1 budget, and 37 decoded instances per class.
 
 ## Stop Justification
-
-The core claim is reproduced on a scaled CIFAR-10 IPC=1 benchmark: DDiF's coordinate-conditioned neural-field synthetic set trains a fresh classifier substantially better than an input-sized synthetic baseline while staying under the matched storage budget. Higher milestones would require additional paper axes such as ImageNet-Subset, trajectory matching, cross-resolution decoding, or non-image modalities.
+- Completed at milestone `core_claim`.
