@@ -140,7 +140,7 @@ def stratified_slice_indices(labels: torch.Tensor, seed: int, num_classes: int =
     return torch.sort(torch.cat(chosen)).values.tolist()
 
 
-def train_eval_once(images: torch.Tensor, labels: torch.Tensor, test_loader: DataLoader, seed: int, args: argparse.Namespace) -> float:
+def train_eval_once(images: torch.Tensor, labels: torch.Tensor, test_loader: DataLoader, seed: int, args: argparse.Namespace) -> dict[str, float]:
     set_seed(seed)
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     images = images.to(device)
@@ -162,16 +162,35 @@ def train_eval_once(images: torch.Tensor, labels: torch.Tensor, test_loader: Dat
                 group["lr"] *= 0.2
 
     correct = 0
+    flip_correct = 0
     total = 0
+    nll_total = 0.0
+    class_correct = torch.zeros(10, dtype=torch.float64)
+    class_total = torch.zeros(10, dtype=torch.float64)
     net.eval()
     with torch.no_grad():
         for x, y in test_loader:
             x = x.to(device)
             y = y.to(device)
-            pred = net(x).argmax(1)
+            logits = net(x)
+            pred = logits.argmax(1)
             correct += int((pred == y).sum().item())
+            nll_total += float(F.cross_entropy(logits, y, reduction="sum").item())
+            flip_pred = net(torch.flip(x, dims=(-1,))).argmax(1)
+            flip_correct += int((flip_pred == y).sum().item())
             total += int(y.numel())
-    return 100.0 * correct / total
+            for cls in range(class_total.numel()):
+                mask = y == cls
+                class_total[cls] += int(mask.sum().item())
+                class_correct[cls] += int((pred[mask] == cls).sum().item())
+    valid = class_total > 0
+    class_acc = 100.0 * class_correct[valid] / class_total[valid]
+    return {
+        "test_accuracy": 100.0 * correct / total,
+        "test_nll": nll_total / total,
+        "worst_class_accuracy": float(class_acc.min().item()),
+        "horizontal_flip_accuracy": 100.0 * flip_correct / total,
+    }
 
 
 def evaluate_artifact(path: Path, args: argparse.Namespace) -> dict[str, float]:
@@ -184,13 +203,19 @@ def evaluate_artifact(path: Path, args: argparse.Namespace) -> dict[str, float]:
     test_set = load_cifar10(args.data_root, train=False)
     indices = stratified_slice_indices(test_set.labels, seed=args.split_seed)
     test_loader = DataLoader(Subset(test_set, indices), batch_size=args.test_batch, shuffle=False, num_workers=2)
-    accs = [train_eval_once(images, labels, test_loader, args.seed + i, args) for i in range(args.num_eval)]
+    evals = [train_eval_once(images, labels, test_loader, args.seed + i, args) for i in range(args.num_eval)]
+    accs = [metrics["test_accuracy"] for metrics in evals]
     mean = float(sum(accs) / len(accs))
     variance = sum((x - mean) ** 2 for x in accs) / len(accs)
+    averaged = {
+        metric: float(sum(run[metric] for run in evals) / len(evals))
+        for metric in ("test_nll", "worst_class_accuracy", "horizontal_flip_accuracy")
+    }
     num_classes = int(labels.max().item()) + 1
     return {
         "test_accuracy": mean,
         "test_accuracy_std": float(variance**0.5),
+        **averaged,
         "stored_parameters_per_class": stored_per_class,
         "budget_ratio_vs_input_ipc": stored_per_class / budget,
         "decoded_instances_per_class": float(len(labels) / num_classes),

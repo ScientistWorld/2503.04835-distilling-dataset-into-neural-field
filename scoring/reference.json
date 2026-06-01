@@ -5,11 +5,46 @@
       "weight": 1.0,
       "primary_metric": "test_accuracy",
       "metrics": {
-        "test_accuracy": {"higher_is_better": true, "coefficient": 1.0},
-        "test_accuracy_std": {"higher_is_better": false, "coefficient": -0.05},
-        "stored_parameters_per_class": {"higher_is_better": false, "coefficient": -0.2},
-        "budget_ratio_vs_input_ipc": {"higher_is_better": false, "coefficient": -0.2},
-        "decoded_instances_per_class": {"higher_is_better": true, "coefficient": 0.05}
+        "test_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Headline utility: accuracy of a fresh classifier trained on the submitted synthetic artifact."
+        },
+        "test_accuracy_std": {
+          "higher_is_better": false,
+          "coefficient": -0.05,
+          "description": "Penalizes methods whose synthetic artifact gives unstable accuracy across evaluator training seeds."
+        },
+        "test_nll": {
+          "higher_is_better": false,
+          "coefficient": -0.2,
+          "description": "Penalizes confidently wrong classifiers trained from artifacts that only optimize hard-label accuracy."
+        },
+        "worst_class_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.35,
+          "description": "Rewards class coverage so a method cannot win by improving only easy CIFAR-10 classes."
+        },
+        "horizontal_flip_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.25,
+          "description": "Checks label-preserving augmentation robustness for classifiers trained from the synthetic artifact."
+        },
+        "stored_parameters_per_class": {
+          "higher_is_better": false,
+          "coefficient": -0.2,
+          "description": "Machine-independent storage cost per class for the submitted artifact."
+        },
+        "budget_ratio_vs_input_ipc": {
+          "higher_is_better": false,
+          "coefficient": -0.2,
+          "description": "Penalizes artifacts that exceed the one-input-image-per-class storage budget."
+        },
+        "decoded_instances_per_class": {
+          "higher_is_better": true,
+          "coefficient": 0.05,
+          "description": "Tracks how many synthetic training instances the stored representation can decode per class."
+        }
       },
       "results": {
         "input_dm": {
