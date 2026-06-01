@@ -161,7 +161,6 @@ def train_eval_once(images: torch.Tensor, labels: torch.Tensor, test_loader: Dat
 def evaluate_artifact(path: Path, args: argparse.Namespace) -> dict[str, float]:
     data = torch.load(path, map_location="cpu")
     images, labels, stored_per_class, budget = load_artifact_images(data)
-    metadata = data.get("metadata", {})
     if stored_per_class > budget * (1.0 + 1e-6):
         raise ValueError(
             f"{path} exceeds the storage budget: {stored_per_class:.1f} stored values per class > {budget:.1f}"
@@ -171,12 +170,13 @@ def evaluate_artifact(path: Path, args: argparse.Namespace) -> dict[str, float]:
     accs = [train_eval_once(images, labels, test_loader, args.seed + i, args) for i in range(args.num_eval)]
     mean = float(sum(accs) / len(accs))
     variance = sum((x - mean) ** 2 for x in accs) / len(accs)
+    num_classes = int(labels.max().item()) + 1
     return {
         "test_accuracy": mean,
         "test_accuracy_std": float(variance**0.5),
         "stored_parameters_per_class": stored_per_class,
         "budget_ratio_vs_input_ipc": stored_per_class / budget,
-        "decoded_instances_per_class": float(metadata.get("decoded_instances_per_class", len(labels) / 10)),
+        "decoded_instances_per_class": float(len(labels) / num_classes),
     }
 
 
