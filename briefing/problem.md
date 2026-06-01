@@ -1,17 +1,7 @@
-# Problem Definition
+# Problem
 
-What problem does this paper address? Write this so that someone with no knowledge of the paper can understand what needs to be solved and how success is measured.
+Compress a labeled image classification training set into a much smaller synthetic set that can train a fresh classifier to high test accuracy.
 
-Do NOT describe the paper's method or solution here — only the problem itself. Think about if a future scientist agent try to solve this problem from scratch without knowing what approach the paper took. If you leak the solution, you compromise the benchmark.
+This workspace evaluates the CIFAR-10 setting with a storage budget equal to one input-sized CIFAR-10 image per class. A candidate method must write an artifact containing synthetic `images`, `labels`, and metadata describing its storage usage. The evaluator trains new randomly initialized classifiers on that artifact and reports test accuracy on the real CIFAR-10 test split.
 
-## Research Question
-
-<!-- What problem or challenge does this paper tackle? What gap in existing work does it address? -->
-
-## Why It Matters
-
-<!-- Why is this problem important? What would a good solution enable? Make it short -->
-
-## Success Criteria
-
-<!-- What would a successful solution look like? What properties should it have? This is about the goal, not the paper's specific approach. Make it short -->
+The problem definition is method-agnostic. Future methods may generate their synthetic artifact however they choose, as long as they use the same CIFAR-10 splits, preprocessing, labels, and storage-budget reporting.

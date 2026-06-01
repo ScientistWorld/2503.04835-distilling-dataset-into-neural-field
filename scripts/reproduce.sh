@@ -18,7 +18,9 @@ set -e
 
 cd /home/user
 
-# TODO: implement full reproduction pipeline
-# e.g.:
-#   bash scripts/baseline.sh
-#   bash scripts/method.sh
+bash scripts/baseline.sh --iterations 500 --output checkpoints/input_dm_cifar10.pt
+bash scripts/method.sh --iterations 500 --warmup-steps 100 --output checkpoints/ddif_cifar10.pt
+bash scripts/evaluate.sh \
+  --artifact input_dm=checkpoints/input_dm_cifar10.pt \
+  --artifact ddif_dm=checkpoints/ddif_cifar10.pt \
+  --num-eval 1 --epochs 120

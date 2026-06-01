@@ -2,36 +2,26 @@
 
 ## What Works
 
-<!-- What has been successfully reproduced so far. -->
+The workspace now contains a CIFAR-10 DDiF reproduction path:
+- `method/ddif_core.py` implements coordinate-grid SIREN neural fields and a budget-matched decoded synthetic set.
+- `method/train_ddif_dm.py` warm-starts fields with reconstruction and optimizes them with distribution matching.
+- `baseline/train_input_dm.py` implements the input-sized synthetic pixel baseline under the same objective.
+- `eval/evaluate_synthetic.py` evaluates saved artifacts without importing method code.
 
 ## Results
 
-<!-- Reproduced numbers compared to the paper's reported numbers. -->
+No reproduced scores are available yet. The first submitted job will write `scoring/scores.json`.
+
+Reference target from the paper for CIFAR-10 IPC=1 input-sized storage appears in `scoring/reference.json`.
 
 ## Remaining
 
-<!-- What still needs to be done to reach higher milestones. -->
+Run the first compute job, inspect `scoring/scores.json`, and iterate if DDiF does not outperform the input-sized baseline.
 
 ## Issues
 
-<!-- Blockers, bugs, or difficulties encountered. -->
+The paper reports the strongest CIFAR-10 IPC=1 numbers with trajectory matching. This initial reproduction uses the same DDiF neural-field representation with distribution matching because it is lighter and still preserves the paper's central computational mechanism.
 
 ## Deviations from Paper
 
-<!-- Do not edit this section unless you deviated from the paper's original setup.
-     For each deviation, document: what the paper used, what you substituted, and why.
-
-     ACCEPTABLE deviations (data/resource/scale substitutions — milestones still valid):
-       - Replaced a proprietary dataset with a public one
-       - Used a smaller model of the same architecture
-       - Scaled down training (fewer epochs, smaller batch)
-       - Used a different library for the same algorithm
-
-     UNACCEPTABLE deviations (algorithm substitutions — milestones above 'none' are void):
-       - Replaced the paper's algorithm with a fundamentally different one
-       - Wrote a generic model trained to approximate the method's outputs
-         instead of implementing the method's computational steps
-
-     The test: could someone reading your code identify which algorithm from
-     the paper you implemented? If not, you replaced the method. -->
-
+The paper evaluates several distillation objectives and large experiment grids. This workspace starts with CIFAR-10 IPC=1 and distribution matching to keep the first run within budget. The neural-field representation, coordinate decoding, storage-budget matching, and class-wise feature-matching distillation procedure are preserved.

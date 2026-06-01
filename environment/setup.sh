@@ -16,4 +16,6 @@
 
 set -e
 
-# uv pip install --system <packages>
+python -m pip install --upgrade pip uv
+uv pip install --system --index-url https://download.pytorch.org/whl/cu121 torch torchvision
+uv pip install --system numpy tqdm matplotlib

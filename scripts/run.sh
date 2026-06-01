@@ -13,8 +13,9 @@ set -e
 
 cd /home/user
 
-# Example: train a model
-python method/train.py --epochs 10 --lr 0.001
-
-# Example: evaluate
-bash scripts/evaluate.sh checkpoints/best.pt
+bash scripts/baseline.sh --iterations 300 --output checkpoints/input_dm_cifar10.pt
+bash scripts/method.sh --iterations 300 --warmup-steps 60 --output checkpoints/ddif_cifar10.pt
+bash scripts/evaluate.sh \
+  --artifact input_dm=checkpoints/input_dm_cifar10.pt \
+  --artifact ddif_dm=checkpoints/ddif_cifar10.pt \
+  --num-eval 1 --epochs 80
