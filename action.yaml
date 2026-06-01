@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: method_runs
-notes: "Run paper-style DDiF without the diagnostic reconstruction anchor: width 6, 1000 warm-up steps, 1500 DM iterations, then evaluate against the input-sized DM baseline."
+notes: "Run paper-style DDiF without the diagnostic reconstruction anchor: width 6, 1000 warm-up steps, 1500 DM iterations, syn-batch 37, then evaluate against the input-sized DM baseline."

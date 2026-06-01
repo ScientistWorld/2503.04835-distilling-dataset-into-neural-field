@@ -25,7 +25,7 @@ The second job demonstrates that the neural-field representation can beat the in
 
 ## Remaining
 
-The next submitted job runs paper-style DDiF without the reconstruction anchor, using width 6, 1000 warm-up steps, and 1500 DM iterations at a lower learning rate.
+The next submitted job runs paper-style DDiF without the reconstruction anchor, using width 6, 1000 warm-up steps, 1500 DM iterations at a lower learning rate, and all 37 decoded fields per class in each synthetic feature mean.
 
 ## Issues
 
