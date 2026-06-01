@@ -14,15 +14,22 @@ First job results:
 - `input_dm`: 24.77% CIFAR-10 test accuracy.
 - `ddif_dm`: 18.55% CIFAR-10 test accuracy.
 
-This reaches `method_runs` because the DDiF algorithm executed end to end, but it does not reach `core_claim` because the neural-field artifact underperformed the input-sized baseline.
+This reached `method_runs` because the DDiF algorithm executed end to end, but it did not reach `core_claim` because the neural-field artifact underperformed the input-sized baseline.
+
+Second job results:
+- `input_dm`: 25.42% CIFAR-10 test accuracy, 3072 stored parameters per class.
+- `ddif_warmup`: 25.56% CIFAR-10 test accuracy, 2952 stored parameters per class. This diagnostic artifact is not included in official scoring.
+- `ddif_dm`: 33.41% CIFAR-10 test accuracy, 2952 stored parameters per class.
+
+The second job demonstrates that the neural-field representation can beat the input-sized baseline under the budget, but it used a reconstruction anchor during DM optimization. Because that anchor is an extra objective term beyond the paper-style DDiF training loop, the official milestone remains `method_runs` until a clean DDiF run without the anchor supports the claim.
 
 ## Remaining
 
-Run the second compute job. It evaluates a warm-start-only DDiF artifact and a longer reconstruction-regularized DDiF optimization to diagnose whether the previous failure came from weak initialization or DM drift.
+The next submitted job runs paper-style DDiF without the reconstruction anchor, using width 6, 1000 warm-up steps, and 1500 DM iterations at a lower learning rate.
 
 ## Issues
 
-The first DDiF DM run reduced training loss but produced a lower test accuracy than the input-sized baseline, suggesting that feature matching alone may be moving low-capacity fields away from useful image-like decoded examples.
+The first DDiF DM run reduced training loss but produced a lower test accuracy than the input-sized baseline. Warm-starting plus a reconstruction anchor stabilized the low-capacity neural fields, but the clean claim still needs to be verified without that extra term.
 
 ## Deviations from Paper
 

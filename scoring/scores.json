@@ -9,13 +9,6 @@
           "budget_ratio_vs_input_ipc": 1.0,
           "decoded_instances_per_class": 1.0
         },
-        "ddif_warmup": {
-          "test_accuracy": 25.56,
-          "test_accuracy_std": 0.0,
-          "stored_parameters_per_class": 2952.0,
-          "budget_ratio_vs_input_ipc": 0.9609375,
-          "decoded_instances_per_class": 24.0
-        },
         "ddif_dm": {
           "test_accuracy": 33.41,
           "test_accuracy_std": 0.0,
