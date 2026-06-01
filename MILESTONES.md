@@ -23,5 +23,9 @@
 - Tightened DDiF artifact integrity so field-backed checkpoints no longer store decoded images as an uncounted side channel.
 - Updated `scripts/run.sh` to train missing artifacts or sanitize the existing DDiF checkpoint before scoring.
 
+### [2026-06-01 22:42] - core_claim
+- Final verification passed structure, URL, scoring, train/test split, and method/problem separation checks.
+- Official scoring remains the completed CIFAR-10 IPC=1 budget-matched experiment; unrun cross-resolution metrics are not part of the final target set.
+
 ## Stop Justification
-- Not stopping yet; current highest verified milestone is `core_claim`, and a follow-up job is being submitted to test the cross-resolution claim.
+- Final verification found the `core_claim` gym usable. Higher milestones remain open because additional paper axes such as trajectory matching, ImageNet-Subset, and cross-resolution decoding were not fully run.

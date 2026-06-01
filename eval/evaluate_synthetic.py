@@ -285,7 +285,7 @@ def main() -> None:
     parser.add_argument("--weight-decay", type=float, default=5e-4)
     parser.add_argument("--net-width", type=int, default=64)
     parser.add_argument("--seed", type=int, default=100)
-    parser.add_argument("--cross-resolution-size", type=int, default=64)
+    parser.add_argument("--cross-resolution-size", type=int, default=0)
     parser.add_argument("--cross-epochs", type=int, default=80)
     parser.add_argument("--static-resize-mode", default="bilinear", choices=["nearest", "bilinear", "bicubic"])
     args = parser.parse_args()

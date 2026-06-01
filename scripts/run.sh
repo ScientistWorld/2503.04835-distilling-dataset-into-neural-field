@@ -42,7 +42,7 @@ fi
 bash scripts/evaluate.sh \
   --artifact input_dm=checkpoints/input_dm_cifar10.pt \
   --artifact ddif_dm=checkpoints/ddif_cifar10.pt \
-  --num-eval 1 --epochs 160 --cross-epochs 80
+  --num-eval 1 --epochs 160
 
 bash scripts/evaluate_train.sh \
   --artifact input_dm=checkpoints/input_dm_cifar10.pt \

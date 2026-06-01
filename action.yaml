@@ -1,3 +1,3 @@
 action: done
 milestone: core_claim
-notes: "Final verification passed: scores are refreshed, validation passes, and method-agnostic documentation is clean."
+notes: "Final verification passed; official gym uses the validated CIFAR-10 IPC=1 budget-matched core-claim result with scaled-protocol limitations documented."
