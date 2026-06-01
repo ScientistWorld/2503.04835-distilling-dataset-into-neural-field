@@ -2,8 +2,8 @@
 # Once you set action to 'done', STOP immediately.
 # Do NOT sleep, poll, or wait. The system reads this file
 # only after your turn ends.
-action: pending
+action: done
 gpus: 0
 test: false
 milestone: core_claim
-notes: ""
+notes: "Improvements: added NLL, worst-class accuracy, and horizontal-flip robustness to train/test evaluators; completed metric descriptions in reference.json; wrote DESIGN_NOTES.md. Notes: no experiments run; runner should verify new metrics appear in scores_train/test."
