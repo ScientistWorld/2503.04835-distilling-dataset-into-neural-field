@@ -1,9 +1,5 @@
-# This iteration writes files only — do NOT submit compute jobs.
-# Once you set action to 'done', STOP immediately.
-# Do NOT sleep, poll, or wait. The system reads this file
-# only after your turn ends.
-action: done
-gpus: 0
-test: false
+action: submit
+gpus: 1
+test: true
 milestone: core_claim
-notes: "Packaging audit passed: CIFAR-10 fetch is executable and public, paths line up with data/downloads, no shared references found."
+notes: "Refresh canonical and split evaluations for existing field-backed DDiF and input-sized DM artifacts, including NLL, worst-class, flip-robustness, and storage metrics."

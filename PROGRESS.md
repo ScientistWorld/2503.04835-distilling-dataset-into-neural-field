@@ -46,6 +46,8 @@ The first DDiF DM run reduced training loss but produced a lower test accuracy t
 
 Continuation audit on 2026-06-01 confirmed that `method/` implements the paper's actual neural-field parameterization and distribution-matching training loop, while `eval/` scores saved artifacts without importing `method/`. A validator warning about a generic eval utility was resolved by moving shared augmentation and seeding helpers into tracked `data/` infrastructure. A later audit tightened artifact integrity by requiring field-backed DDiF outputs and evaluator-side budget accounting.
 
+Second continuation audit on 2026-06-01 found that the canonical `scripts/evaluate.sh` path reported accuracy and storage but not the fuller robustness metrics already listed in `scoring/reference.json`. `eval/evaluate_synthetic.py` now reports test NLL, worst-class accuracy, and horizontal-flip accuracy in addition to accuracy and budget metrics; the next submitted job refreshes `scoring/scores.json` through that standard path.
+
 ## Deviations from Paper
 
 The paper's CIFAR-10 Table 10 uses trajectory matching with ZCA whitening, DSA augmentations, 5,000 neural-field warm-up steps, 15,000 distillation iterations, and five evaluation networks. This workspace starts with CIFAR-10 IPC=1 and a scaled distribution-matching run to keep the experiment within the available GPU budget. The neural-field representation, coordinate decoding, storage-budget matching, and class-wise feature-matching distillation procedure are preserved.
