@@ -7,10 +7,10 @@ Inputs to evaluation are PyTorch artifact files with:
 - `labels`: integer CIFAR-10 labels shaped `[N]`.
 - `metadata`: a dictionary with storage-budget fields, including `stored_parameters_per_class`.
 
-DDiF artifacts may additionally include `field_state_dict` and `field_config`
-so future resolution-adaptiveness experiments can decode the saved neural
-fields. The core evaluator uses the decoded `images` interface so non-DDiF
-methods can be scored without depending on method code.
+DDiF artifacts include `field_state_dict` and `field_config`; the evaluator
+decodes these saved neural fields without importing `method/` and counts field
+parameters against the storage budget. Non-DDiF artifacts may provide only
+`images`, in which case the image tensor itself is counted as stored data.
 
 `scripts/evaluate.sh` calls `eval/evaluate_synthetic.py`. The evaluator trains fresh ConvNet classifiers from scratch on the synthetic artifact, then measures accuracy on the real CIFAR-10 test set. The reported benefit metric is `test_accuracy`. Constraint metrics are `stored_parameters_per_class`, `budget_ratio_vs_input_ipc`, and `decoded_instances_per_class`.
 

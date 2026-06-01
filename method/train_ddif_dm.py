@@ -109,7 +109,10 @@ def train(args: argparse.Namespace) -> None:
                 "image_size": synset.image_size,
                 "dim_hidden": args.width,
                 "num_layers": args.layers,
+                "w0_initial": 30.0,
+                "w0": 10.0,
                 "decoded_per_class": synset.decoded_per_class,
+                "coordinate_range": [-1.0, 1.0],
             },
             "metadata": {
                 "method": "ddif_dm",

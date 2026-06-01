@@ -1,7 +1,7 @@
 {
   "experiments": {
     "cifar10_ipc1_budget_matched": {
-      "description": "CIFAR-10 IPC=1 dataset distillation under input-sized storage budget, reported in Table 10.",
+      "description": "CIFAR-10 IPC=1 dataset distillation under the input-sized storage budget. Paper numbers are the Table 10 TM results; this workspace uses a scaled DM run on the same dataset and budget for the core reproduction.",
       "weight": 1.0,
       "primary_metric": "test_accuracy",
       "metrics": {

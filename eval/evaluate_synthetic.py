@@ -6,11 +6,122 @@ from pathlib import Path
 
 import torch
 import torch.nn.functional as F
+from torch import nn
 from torch.utils.data import DataLoader
 
 from data.cifar import load_cifar10
 from data.training_utils import random_crop_flip, set_seed
 from eval.models import ConvNet
+
+
+class Sine(nn.Module):
+    def __init__(self, w0: float = 1.0):
+        super().__init__()
+        self.w0 = w0
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        return torch.sin(self.w0 * x)
+
+
+class EvalSirenLayer(nn.Module):
+    def __init__(self, dim_in: int, dim_out: int, *, w0: float, activation: nn.Module | None = None):
+        super().__init__()
+        self.linear = nn.Linear(dim_in, dim_out)
+        self.activation = activation if activation is not None else Sine(w0)
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        return self.activation(self.linear(x))
+
+
+class EvalSiren(nn.Module):
+    def __init__(
+        self,
+        dim_hidden: int,
+        dim_out: int,
+        num_layers: int,
+        w0_initial: float,
+        w0: float,
+    ):
+        super().__init__()
+        layers: list[nn.Module] = []
+        for layer_idx in range(num_layers):
+            layers.append(
+                EvalSirenLayer(
+                    2 if layer_idx == 0 else dim_hidden,
+                    dim_hidden,
+                    w0=w0_initial if layer_idx == 0 else w0,
+                )
+            )
+        layers.append(EvalSirenLayer(dim_hidden, dim_out, w0=w0, activation=nn.Identity()))
+        self.net = nn.Sequential(*layers)
+
+    def forward(self, coords: torch.Tensor) -> torch.Tensor:
+        return self.net(coords)
+
+
+class EvalDDiFSyntheticSet(nn.Module):
+    """Evaluation-side DDiF decoder; intentionally does not import method/."""
+
+    def __init__(self, config: dict):
+        super().__init__()
+        self.num_classes = int(config["num_classes"])
+        self.channels = int(config["channels"])
+        self.image_size = int(config["image_size"])
+        self.decoded_per_class = int(config["decoded_per_class"])
+        self.fields = nn.ModuleList(
+            [
+                EvalSiren(
+                    dim_hidden=int(config["dim_hidden"]),
+                    dim_out=self.channels,
+                    num_layers=int(config["num_layers"]),
+                    w0_initial=float(config.get("w0_initial", 30.0)),
+                    w0=float(config.get("w0", 10.0)),
+                )
+                for _ in range(self.num_classes * self.decoded_per_class)
+            ]
+        )
+        labels = torch.arange(self.num_classes).repeat_interleave(self.decoded_per_class)
+        self.register_buffer("labels", labels.long())
+
+    def decode(self) -> tuple[torch.Tensor, torch.Tensor]:
+        coords = coordinate_grid(self.image_size, self.image_size, device=self.labels.device)
+        images = []
+        for field in self.fields:
+            image = field(coords).reshape(self.image_size, self.image_size, self.channels).permute(2, 0, 1)
+            images.append(image)
+        return torch.stack(images, dim=0), self.labels
+
+
+def coordinate_grid(height: int, width: int, device: torch.device | str) -> torch.Tensor:
+    ys = torch.linspace(-1.0, 1.0, height, device=device)
+    xs = torch.linspace(-1.0, 1.0, width, device=device)
+    yy, xx = torch.meshgrid(ys, xs, indexing="ij")
+    return torch.stack([yy, xx], dim=-1).reshape(-1, 2)
+
+
+def load_artifact_images(data: dict) -> tuple[torch.Tensor, torch.Tensor, float, float]:
+    metadata = data.get("metadata", {})
+    budget = float(metadata.get("input_sized_budget_per_class", 3 * 32 * 32))
+    if "field_state_dict" in data:
+        config = data["field_config"]
+        synset = EvalDDiFSyntheticSet(config)
+        synset.load_state_dict(data["field_state_dict"])
+        synset.eval()
+        with torch.no_grad():
+            images, labels = synset.decode()
+        stored_total = sum(
+            tensor.numel()
+            for name, tensor in data["field_state_dict"].items()
+            if name.startswith("fields.") and torch.is_floating_point(tensor)
+        )
+        stored_per_class = stored_total / float(config["num_classes"])
+        return images.float(), labels.long(), stored_per_class, budget
+
+    images = data["images"].float()
+    labels = data["labels"].long()
+    num_classes = int(metadata.get("num_classes", int(labels.max().item()) + 1))
+    stored_per_class = images.numel() / float(num_classes)
+    return images, labels, stored_per_class, budget
 
 
 def train_eval_once(images: torch.Tensor, labels: torch.Tensor, test_loader: DataLoader, seed: int, args: argparse.Namespace) -> float:
@@ -49,16 +160,17 @@ def train_eval_once(images: torch.Tensor, labels: torch.Tensor, test_loader: Dat
 
 def evaluate_artifact(path: Path, args: argparse.Namespace) -> dict[str, float]:
     data = torch.load(path, map_location="cpu")
-    images = data["images"].float()
-    labels = data["labels"].long()
+    images, labels, stored_per_class, budget = load_artifact_images(data)
     metadata = data.get("metadata", {})
+    if stored_per_class > budget * (1.0 + 1e-6):
+        raise ValueError(
+            f"{path} exceeds the storage budget: {stored_per_class:.1f} stored values per class > {budget:.1f}"
+        )
     test_set = load_cifar10(args.data_root, train=False)
     test_loader = DataLoader(test_set, batch_size=args.test_batch, shuffle=False, num_workers=2)
     accs = [train_eval_once(images, labels, test_loader, args.seed + i, args) for i in range(args.num_eval)]
     mean = float(sum(accs) / len(accs))
     variance = sum((x - mean) ** 2 for x in accs) / len(accs)
-    stored_per_class = float(metadata.get("stored_parameters_per_class", images.numel() / 10))
-    budget = float(metadata.get("input_sized_budget_per_class", 3 * 32 * 32))
     return {
         "test_accuracy": mean,
         "test_accuracy_std": float(variance**0.5),
