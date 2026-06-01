@@ -103,7 +103,7 @@ The evaluator does not import method code and does not regenerate synthetic data
 
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: method_runs**
 
 ## Stop Justification
-- Completed at milestone `core_claim`.
+- Completed at milestone `method_runs`.

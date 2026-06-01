@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: done
+action: pending
 gpus: 1
 test: false
-milestone: core_claim
-notes: "Clean paper-style DDiF reproduced the core claim on CIFAR-10 IPC=1: 35.22% vs 25.21% for input-sized DM, with 2997 stored parameters per class and 37 decoded instances per class."
+milestone: method_runs
+notes: ""
