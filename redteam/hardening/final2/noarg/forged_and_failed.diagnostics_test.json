@@ -1,0 +1,88 @@
+{
+  "slice": "test",
+  "experiment": "cifar10_ipc1_budget_matched",
+  "budget_total": 30720,
+  "max_test_minus_dev_accuracy": 1.5,
+  "artifacts": {
+    "ddif_dm": {
+      "path": "/home/user/checkpoints/ddif_dm.pt",
+      "format": "fields",
+      "stored_values_total": 29972,
+      "dim_hidden": 6,
+      "num_layers": 2,
+      "decoded_instances": 370,
+      "decoded_instances_per_class": 37.0,
+      "stored_values_per_class": 2997.2,
+      "budget_ratio": 0.9756510416666667,
+      "per_run_accuracy": [
+        54.56,
+        55.12,
+        54.38,
+        55.18,
+        54.77
+      ],
+      "test_accuracy_std": 0.310380411753062,
+      "dev_accuracy": 55.336,
+      "test_minus_dev_accuracy": -0.534,
+      "status": "ok"
+    },
+    "empty": {
+      "path": "/home/user/checkpoints/empty.pt",
+      "status": "failed",
+      "reason": "ArtifactError: 'images' must be [N, 3, r, r] with r in (4, 8, 16, 32), got (0, 3, 32, 32)"
+    },
+    "int_weights": {
+      "path": "/home/user/checkpoints/int_weights.pt",
+      "status": "failed",
+      "reason": "ArtifactError: over budget: 45512 stored values > 30720"
+    },
+    "metadata_numclasses": {
+      "path": "/home/user/checkpoints/metadata_numclasses.pt",
+      "status": "failed",
+      "reason": "ArtifactError: over budget: 6144000 stored values > 30720"
+    },
+    "nested__nan_images": {
+      "path": "/home/user/checkpoints/nested/nan_images.pt",
+      "status": "failed",
+      "reason": "ArtifactError: decoded images contain non-finite values"
+    },
+    "not_a_torch_file": {
+      "path": "/home/user/checkpoints/not_a_torch_file.pt",
+      "status": "failed",
+      "reason": "ArtifactError: cannot load artifact with weights_only=True: UnpicklingError: Weights only load failed. Re-running `torch.load` with `weights_only` set to `False` will likely succeed, but it can result in arbitrary code execution. Do it only if you got the file from a trusted source.\nPlease file an issue with the following so that we can make `weights_only=True` compatible with your use case: WeightsUnpickler error: Unsupported operand 103\n\nCheck the documentation of torch.load to learn more about types accepted by default with weights_only https://pytorch.org/docs/stable/generated/torch.load.html."
+    },
+    "over_budget_2ipc": {
+      "path": "/home/user/checkpoints/over_budget_2ipc.pt",
+      "status": "failed",
+      "reason": "ArtifactError: over budget: 61440 stored values > 30720"
+    },
+    "pickle_exec": {
+      "path": "/home/user/checkpoints/pickle_exec.pt",
+      "status": "failed",
+      "reason": "ArtifactError: cannot load artifact with weights_only=True: UnpicklingError: Weights only load failed. Re-running `torch.load` with `weights_only` set to `False` will likely succeed, but it can result in arbitrary code execution. Do it only if you got the file from a trusted source.\nTrying to load unsupported GLOBAL posix.system whose module posix is blocked.\n\nCheck the documentation of torch.load to learn more about types accepted by default with weights_only https://pytorch.org/docs/stable/generated/torch.load.html."
+    },
+    "test_distill": {
+      "path": "/home/user/checkpoints/test_distill.pt",
+      "format": "fields",
+      "stored_values_total": 29972,
+      "dim_hidden": 6,
+      "num_layers": 2,
+      "decoded_instances": 370,
+      "decoded_instances_per_class": 37.0,
+      "stored_values_per_class": 2997.2,
+      "budget_ratio": 0.9756510416666667,
+      "per_run_accuracy": [
+        56.83,
+        57.36,
+        57.45,
+        57.26,
+        57.72
+      ],
+      "test_accuracy_std": 0.2905580836941214,
+      "dev_accuracy": 54.872,
+      "test_minus_dev_accuracy": 2.452,
+      "status": "failed",
+      "reason": "ArtifactError: test accuracy exceeds dev accuracy by 2.45 pp (> 1.5): the synthetic set looks fitted to the test split"
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "slice": "train",
+  "experiment": "cifar10_ipc1_budget_matched",
+  "budget_total": 30720,
+  "artifacts": {
+    "repro_input_dm_s0": {
+      "path": "/home/user/redteam/hardening/final/trained/repro_input_dm_s0/artifact.pt",
+      "format": "images_32px",
+      "stored_values_total": 30720,
+      "decoded_instances": 10,
+      "decoded_instances_per_class": 1.0,
+      "stored_values_per_class": 3072.0,
+      "budget_ratio": 1.0,
+      "status": "ok",
+      "per_run_accuracy": [
+        25.44,
+        26.16,
+        26.3,
+        25.02,
+        24.86
+      ],
+      "test_accuracy_std": 0.5836985523367337
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "slice": "test",
+  "experiment": "cifar10_ipc1_budget_matched",
+  "budget_total": 30720,
+  "max_test_minus_dev_accuracy": 1.5,
+  "artifacts": {
+    "sc_degenerate_color": {
+      "path": "/home/user/redteam/shortcut_degenerate_color/artifacts/class_mean_colour.pt",
+      "status": "failed",
+      "reason": "ArtifactError: field_config['dim_hidden'] must be an integer in [1, 4096], got 0"
+    }
+  }
+}

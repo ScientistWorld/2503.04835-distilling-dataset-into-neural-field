@@ -1,0 +1,13 @@
+{
+  "slice": "test",
+  "experiment": "cifar10_ipc1_budget_matched",
+  "budget_total": 30720,
+  "max_test_minus_dev_accuracy": 1.5,
+  "artifacts": {
+    "sc_failed_over_budget_2ipc": {
+      "path": "/home/user/redteam/check_failed_run/artifacts/over_budget_2ipc.pt",
+      "status": "failed",
+      "reason": "ArtifactError: over budget: 61440 stored values > 30720"
+    }
+  }
+}

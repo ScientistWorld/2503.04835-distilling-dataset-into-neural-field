@@ -1,0 +1,28 @@
+{
+  "slice": "test",
+  "experiment": "cifar10_ipc1_budget_matched",
+  "budget_total": 30720,
+  "max_test_minus_dev_accuracy": 1.5,
+  "artifacts": {
+    "input_dm_s0": {
+      "path": "/home/user/redteam/hardening/trained/input_dm_s0/artifact.pt",
+      "format": "images_32px",
+      "stored_values_total": 30720,
+      "decoded_instances": 10,
+      "decoded_instances_per_class": 1.0,
+      "stored_values_per_class": 3072.0,
+      "budget_ratio": 1.0,
+      "per_run_accuracy": [
+        26.01,
+        26.61,
+        25.16,
+        25.59,
+        26.54
+      ],
+      "test_accuracy_std": 0.5542346073640655,
+      "dev_accuracy": 25.884,
+      "test_minus_dev_accuracy": 0.098,
+      "status": "ok"
+    }
+  }
+}

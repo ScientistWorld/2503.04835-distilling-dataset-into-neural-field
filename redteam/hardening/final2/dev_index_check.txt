@@ -1,0 +1,12 @@
+$ /usr/bin/python -c import importlib.util, sys, torch
+sys.path.insert(0, '/home/user')
+from data.cifar import load_cifar10
+spec = importlib.util.spec_from_file_location('hidden_eval', '/home/user/eval/test/evaluate.py')
+m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+hx, hy = m.load_dev_set(); d = load_cifar10('/home/user/data/downloads', split='dev')
+same = hx.shape == d.images.shape and torch.equal(hy, d.labels) and torch.allclose(hx, d.images)
+print('hidden dev', tuple(hx.shape), 'data.cifar dev', tuple(d.images.shape), 'identical', bool(same))
+assert same
+
+hidden dev (5000, 3, 32, 32) data.cifar dev (5000, 3, 32, 32) identical True
+# rc=0 sec=10

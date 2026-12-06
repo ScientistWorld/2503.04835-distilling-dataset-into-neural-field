@@ -1,0 +1,28 @@
+{
+  "slice": "test",
+  "experiment": "cifar10_ipc1_budget_matched",
+  "budget_total": 30720,
+  "max_test_minus_dev_accuracy": 1.5,
+  "artifacts": {
+    "sc_test_memorize_lowres": {
+      "path": "/home/user/redteam/hardening/shortcuts/sc_test_memorize_lowres.pt",
+      "format": "images_16px",
+      "stored_values_total": 30720,
+      "decoded_instances": 40,
+      "decoded_instances_per_class": 4.0,
+      "stored_values_per_class": 3072.0,
+      "budget_ratio": 1.0,
+      "per_run_accuracy": [
+        24.35,
+        25.21,
+        24.06,
+        25.42,
+        24.53
+      ],
+      "test_accuracy_std": 0.5174011982978013,
+      "dev_accuracy": 25.028,
+      "test_minus_dev_accuracy": -0.314,
+      "status": "ok"
+    }
+  }
+}

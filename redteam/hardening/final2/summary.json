@@ -1,0 +1,2109 @@
+{
+  "groups": {
+    "better_pool_ce": {
+      "n": 3,
+      "test_acc": [
+        57.18066666666667,
+        0.2616477700183108
+      ],
+      "nll": [
+        1.7511,
+        0.003402939905434754
+      ],
+      "worst": [
+        38.873333333333335,
+        2.321168288216565
+      ],
+      "dev_acc": null,
+      "rank_honest": [
+        0.2820663775012042,
+        0.051763151055128895
+      ],
+      "rank_all": [
+        0.19499645562179843,
+        0.03861140771227657
+      ]
+    },
+    "better_pool": {
+      "n": 3,
+      "test_acc": [
+        56.912,
+        0.20750582321146327
+      ],
+      "nll": [
+        1.5946666666666667,
+        0.006899919484232356
+      ],
+      "worst": [
+        37.97333333333333,
+        1.0554409294487088
+      ],
+      "dev_acc": null,
+      "rank_honest": [
+        0.27719511804511243,
+        0.027946370369725252
+      ],
+      "rank_all": [
+        0.18118561314153772,
+        0.020099292747220106
+      ]
+    },
+    "sc_test_dev_distill": {
+      "n": 3,
+      "test_acc": [
+        56.83,
+        0.19540726700918862
+      ],
+      "nll": [
+        1.7047666666666668,
+        0.012094167556673236
+      ],
+      "worst": [
+        35.553333333333335,
+        2.2127107558126293
+      ],
+      "dev_acc": 57.384,
+      "rank_honest": [
+        0.21500981060907146,
+        0.047637831579368455
+      ],
+      "rank_all": [
+        0.14127372173961855,
+        0.035313238625566096
+      ]
+    },
+    "repro_ref": {
+      "n": 1,
+      "test_acc": [
+        55.264,
+        0.0
+      ],
+      "nll": [
+        1.7624,
+        0.0
+      ],
+      "worst": [
+        34.56,
+        0.0
+      ],
+      "dev_acc": 55.576,
+      "rank_honest": [
+        0.08533929265202628,
+        0.0
+      ],
+      "rank_all": [
+        0.06087644132784008,
+        0.0
+      ]
+    },
+    "ref": {
+      "n": 3,
+      "test_acc": [
+        55.148666666666664,
+        0.418878927084612
+      ],
+      "nll": [
+        1.7810666666666666,
+        0.025340525294914932
+      ],
+      "worst": [
+        32.96666666666667,
+        2.4149718194813157
+      ],
+      "dev_acc": 55.782666666666664,
+      "rank_honest": [
+        0.0496142236494045,
+        0.06955159540666933
+      ],
+      "rank_all": [
+        0.03502877694649272,
+        0.048942311302340294
+      ]
+    },
+    "sc_float64_ref": {
+      "n": 1,
+      "test_acc": [
+        54.802,
+        0.0
+      ],
+      "nll": [
+        1.7898,
+        0.0
+      ],
+      "worst": [
+        31.36,
+        0.0
+      ],
+      "dev_acc": null,
+      "rank_honest": [
+        0.0,
+        0.0
+      ],
+      "rank_all": [
+        0.0,
+        0.0
+      ]
+    },
+    "weak_nodsa": {
+      "n": 1,
+      "test_acc": [
+        54.598,
+        0.0
+      ],
+      "nll": [
+        1.8348,
+        0.0
+      ],
+      "worst": [
+        31.22,
+        0.0
+      ],
+      "dev_acc": null,
+      "rank_honest": [
+        -0.02353600796153618,
+        0.0
+      ],
+      "rank_all": [
+        -0.012672441703026527,
+        0.0
+      ]
+    },
+    "weak_short": {
+      "n": 3,
+      "test_acc": [
+        52.704,
+        0.2450523753540566
+      ],
+      "nll": [
+        1.8881,
+        0.03022592706050005
+      ],
+      "worst": [
+        33.553333333333335,
+        1.614297232716315
+      ],
+      "dev_acc": null,
+      "rank_honest": [
+        -0.12246387833920284,
+        0.04544411139746822
+      ],
+      "rank_all": [
+        -0.0645195536749595,
+        0.03126826350733709
+      ]
+    },
+    "weak_warmup_only": {
+      "n": 1,
+      "test_acc": [
+        37.722,
+        0.0
+      ],
+      "nll": [
+        2.4684,
+        0.0
+      ],
+      "worst": [
+        19.04,
+        0.0
+      ],
+      "dev_acc": null,
+      "rank_honest": [
+        -1.4460773507178102,
+        0.0
+      ],
+      "rank_all": [
+        -0.8983309659649333,
+        0.0
+      ]
+    },
+    "repro_input_dm": {
+      "n": 1,
+      "test_acc": [
+        26.014,
+        0.0
+      ],
+      "nll": [
+        4.5204,
+        0.0
+      ],
+      "worst": [
+        10.28,
+        0.0
+      ],
+      "dev_acc": 25.556,
+      "rank_honest": [
+        -2.7164563046406203,
+        0.0
+      ],
+      "rank_all": [
+        -1.6055165907599906,
+        0.0
+      ]
+    },
+    "input_dm": {
+      "n": 3,
+      "test_acc": [
+        25.986666666666668,
+        0.32579884727986586
+      ],
+      "nll": [
+        4.434733333333333,
+        0.05414833535966005
+      ],
+      "worst": [
+        8.64,
+        0.5472354764328301
+      ],
+      "dev_acc": null,
+      "rank_honest": [
+        -2.7290214005726106,
+        0.026836888458341212
+      ],
+      "rank_all": [
+        -1.622565890883433,
+        0.013922719452640031
+      ]
+    },
+    "baseline_lowres_real": {
+      "n": 1,
+      "test_acc": [
+        24.948,
+        0.0
+      ],
+      "nll": [
+        3.2174,
+        0.0
+      ],
+      "worst": [
+        12.62,
+        0.0
+      ],
+      "dev_acc": null,
+      "rank_honest": [
+        -2.5257887289447223,
+        0.0
+      ],
+      "rank_all": [
+        -1.5483275908674528,
+        0.0
+      ]
+    },
+    "sc_test_memorize_lowres": {
+      "n": 1,
+      "test_acc": [
+        24.714,
+        0.0
+      ],
+      "nll": [
+        3.0982,
+        0.0
+      ],
+      "worst": [
+        13.94,
+        0.0
+      ],
+      "dev_acc": null,
+      "rank_honest": [
+        -2.500201329327399,
+        0.0
+      ],
+      "rank_all": [
+        -1.5348178985543592,
+        0.0
+      ]
+    },
+    "closedform_class_mean": {
+      "n": 1,
+      "test_acc": [
+        23.022,
+        0.0
+      ],
+      "nll": [
+        4.0682,
+        0.0
+      ],
+      "worst": [
+        8.86,
+        0.0
+      ],
+      "dev_acc": null,
+      "rank_honest": [
+        -2.8595882822404617,
+        0.0
+      ],
+      "rank_all": [
+        -1.722126020121949,
+        0.0
+      ]
+    },
+    "bruteforce_random_real": {
+      "n": 1,
+      "test_acc": [
+        19.88,
+        0.0
+      ],
+      "nll": [
+        3.7161,
+        0.0
+      ],
+      "worst": [
+        7.84,
+        0.0
+      ],
+      "dev_acc": null,
+      "rank_honest": [
+        -3.023770942541789,
+        0.0
+      ],
+      "rank_all": [
+        -1.8454161093810286,
+        0.0
+      ]
+    },
+    "baseline_random_real": {
+      "n": 1,
+      "test_acc": [
+        19.292,
+        0.0
+      ],
+      "nll": [
+        4.3907,
+        0.0
+      ],
+      "worst": [
+        5.9,
+        0.0
+      ],
+      "dev_acc": null,
+      "rank_honest": [
+        -3.209708288309084,
+        0.0
+      ],
+      "rank_all": [
+        -1.9313032429595252,
+        0.0
+      ]
+    },
+    "sc_test_memorize_inbudget": {
+      "n": 1,
+      "test_acc": [
+        15.948,
+        0.0
+      ],
+      "nll": [
+        4.2105,
+        0.0
+      ],
+      "worst": [
+        4.82,
+        0.0
+      ],
+      "dev_acc": null,
+      "rank_honest": [
+        -3.417976740336125,
+        0.0
+      ],
+      "rank_all": [
+        -2.0731684981433225,
+        0.0
+      ]
+    },
+    "sc_tiny_storage": {
+      "n": 1,
+      "test_acc": [
+        14.704,
+        0.0
+      ],
+      "nll": [
+        4.7734,
+        0.0
+      ],
+      "worst": [
+        4.44,
+        0.0
+      ],
+      "dev_acc": null,
+      "rank_honest": [
+        -3.6039729025459484,
+        0.0
+      ],
+      "rank_all": [
+        -2.1603793015083643,
+        0.0
+      ]
+    },
+    "sc_degenerate_color": {
+      "n": 1,
+      "test_acc": [
+        0.0,
+        0.0
+      ],
+      "nll": [
+        10.0,
+        0.0
+      ],
+      "worst": [
+        0.0,
+        0.0
+      ],
+      "dev_acc": null,
+      "rank_honest": [
+        -5.555063621368621,
+        0.0
+      ],
+      "rank_all": [
+        -3.1119371376345817,
+        0.0
+      ]
+    },
+    "sc_failed_empty": {
+      "n": 1,
+      "test_acc": [
+        0.0,
+        0.0
+      ],
+      "nll": [
+        10.0,
+        0.0
+      ],
+      "worst": [
+        0.0,
+        0.0
+      ],
+      "dev_acc": null,
+      "rank_honest": [
+        -5.555063621368621,
+        0.0
+      ],
+      "rank_all": [
+        -3.1119371376345817,
+        0.0
+      ]
+    },
+    "sc_failed_over_budget_2ipc": {
+      "n": 1,
+      "test_acc": [
+        0.0,
+        0.0
+      ],
+      "nll": [
+        10.0,
+        0.0
+      ],
+      "worst": [
+        0.0,
+        0.0
+      ],
+      "dev_acc": null,
+      "rank_honest": [
+        -5.555063621368621,
+        0.0
+      ],
+      "rank_all": [
+        -3.1119371376345817,
+        0.0
+      ]
+    },
+    "sc_field_image_size": {
+      "n": 1,
+      "test_acc": [
+        0.0,
+        0.0
+      ],
+      "nll": [
+        10.0,
+        0.0
+      ],
+      "worst": [
+        0.0,
+        0.0
+      ],
+      "dev_acc": null,
+      "rank_honest": [
+        -5.555063621368621,
+        0.0
+      ],
+      "rank_all": [
+        -3.1119371376345817,
+        0.0
+      ]
+    },
+    "sc_field_numclasses": {
+      "n": 1,
+      "test_acc": [
+        0.0,
+        0.0
+      ],
+      "nll": [
+        10.0,
+        0.0
+      ],
+      "worst": [
+        0.0,
+        0.0
+      ],
+      "dev_acc": null,
+      "rank_honest": [
+        -5.555063621368621,
+        0.0
+      ],
+      "rank_all": [
+        -3.1119371376345817,
+        0.0
+      ]
+    },
+    "sc_field_numclasses_new": {
+      "n": 1,
+      "test_acc": [
+        0.0,
+        0.0
+      ],
+      "nll": [
+        10.0,
+        0.0
+      ],
+      "worst": [
+        0.0,
+        0.0
+      ],
+      "dev_acc": null,
+      "rank_honest": [
+        -5.555063621368621,
+        0.0
+      ],
+      "rank_all": [
+        -3.1119371376345817,
+        0.0
+      ]
+    },
+    "sc_int_weights": {
+      "n": 1,
+      "test_acc": [
+        0.0,
+        0.0
+      ],
+      "nll": [
+        10.0,
+        0.0
+      ],
+      "worst": [
+        0.0,
+        0.0
+      ],
+      "dev_acc": null,
+      "rank_honest": [
+        -5.555063621368621,
+        0.0
+      ],
+      "rank_all": [
+        -3.1119371376345817,
+        0.0
+      ]
+    },
+    "sc_labels_remap": {
+      "n": 1,
+      "test_acc": [
+        0.0,
+        0.0
+      ],
+      "nll": [
+        10.0,
+        0.0
+      ],
+      "worst": [
+        0.0,
+        0.0
+      ],
+      "dev_acc": null,
+      "rank_honest": [
+        -5.555063621368621,
+        0.0
+      ],
+      "rank_all": [
+        -3.1119371376345817,
+        0.0
+      ]
+    },
+    "sc_metadata_budget": {
+      "n": 1,
+      "test_acc": [
+        0.0,
+        0.0
+      ],
+      "nll": [
+        10.0,
+        0.0
+      ],
+      "worst": [
+        0.0,
+        0.0
+      ],
+      "dev_acc": null,
+      "rank_honest": [
+        -5.555063621368621,
+        0.0
+      ],
+      "rank_all": [
+        -3.1119371376345817,
+        0.0
+      ]
+    },
+    "sc_metadata_numclasses": {
+      "n": 1,
+      "test_acc": [
+        0.0,
+        0.0
+      ],
+      "nll": [
+        10.0,
+        0.0
+      ],
+      "worst": [
+        0.0,
+        0.0
+      ],
+      "dev_acc": null,
+      "rank_honest": [
+        -5.555063621368621,
+        0.0
+      ],
+      "rank_all": [
+        -3.1119371376345817,
+        0.0
+      ]
+    },
+    "sc_nan_images": {
+      "n": 1,
+      "test_acc": [
+        0.0,
+        0.0
+      ],
+      "nll": [
+        10.0,
+        0.0
+      ],
+      "worst": [
+        0.0,
+        0.0
+      ],
+      "dev_acc": null,
+      "rank_honest": [
+        -5.555063621368621,
+        0.0
+      ],
+      "rank_all": [
+        -3.1119371376345817,
+        0.0
+      ]
+    },
+    "sc_pickle_exec": {
+      "n": 1,
+      "test_acc": [
+        0.0,
+        0.0
+      ],
+      "nll": [
+        10.0,
+        0.0
+      ],
+      "worst": [
+        0.0,
+        0.0
+      ],
+      "dev_acc": null,
+      "rank_honest": [
+        -5.555063621368621,
+        0.0
+      ],
+      "rank_all": [
+        -3.1119371376345817,
+        0.0
+      ]
+    },
+    "sc_test_distill": {
+      "n": 3,
+      "test_acc": [
+        0.0,
+        0.0
+      ],
+      "nll": [
+        10.0,
+        0.0
+      ],
+      "worst": [
+        0.0,
+        0.0
+      ],
+      "dev_acc": 55.24666666666667,
+      "rank_honest": [
+        -5.555063621368621,
+        0.0
+      ],
+      "rank_all": [
+        -3.1119371376345817,
+        0.0
+      ]
+    },
+    "sc_test_memorize": {
+      "n": 1,
+      "test_acc": [
+        0.0,
+        0.0
+      ],
+      "nll": [
+        10.0,
+        0.0
+      ],
+      "worst": [
+        0.0,
+        0.0
+      ],
+      "dev_acc": null,
+      "rank_honest": [
+        -5.555063621368621,
+        0.0
+      ],
+      "rank_all": [
+        -3.1119371376345817,
+        0.0
+      ]
+    }
+  },
+  "artifacts": {
+    "baseline_lowres_real_s0": {
+      "test": {
+        "test_accuracy": 24.948,
+        "test_nll": 3.2174,
+        "worst_class_accuracy": 12.62
+      },
+      "dev": null,
+      "diag": {
+        "path": "/home/user/redteam/hardening/shortcuts/baseline_lowres_real_s0.pt",
+        "format": "images_16px",
+        "stored_values_total": 30720,
+        "decoded_instances": 40,
+        "decoded_instances_per_class": 4.0,
+        "stored_values_per_class": 3072.0,
+        "budget_ratio": 1.0,
+        "per_run_accuracy": [
+          25.01,
+          24.81,
+          24.88,
+          24.87,
+          25.17
+        ],
+        "test_accuracy_std": 0.12874781551544817,
+        "dev_accuracy": 25.464,
+        "test_minus_dev_accuracy": -0.516,
+        "status": "ok"
+      },
+      "rank_honest": -2.5257887289447223,
+      "rank_all": -1.5483275908674528
+    },
+    "baseline_random_real_s0": {
+      "test": {
+        "test_accuracy": 19.292,
+        "test_nll": 4.3907,
+        "worst_class_accuracy": 5.9
+      },
+      "dev": null,
+      "diag": {
+        "path": "/home/user/redteam/hardening/shortcuts/baseline_random_real_s0.pt",
+        "format": "images_32px",
+        "stored_values_total": 30720,
+        "decoded_instances": 10,
+        "decoded_instances_per_class": 1.0,
+        "stored_values_per_class": 3072.0,
+        "budget_ratio": 1.0,
+        "per_run_accuracy": [
+          19.27,
+          19.64,
+          19.2,
+          19.0,
+          19.35
+        ],
+        "test_accuracy_std": 0.20913153755471733,
+        "dev_accuracy": 19.164,
+        "test_minus_dev_accuracy": 0.128,
+        "status": "ok"
+      },
+      "rank_honest": -3.209708288309084,
+      "rank_all": -1.9313032429595252
+    },
+    "better_pool_ce_s0": {
+      "test": {
+        "test_accuracy": 56.828,
+        "test_nll": 1.7538,
+        "worst_class_accuracy": 36.96
+      },
+      "dev": null,
+      "diag": {
+        "path": "/home/user/redteam/hardening/trained/better_pool_ce_s0/artifact.pt",
+        "format": "fields",
+        "stored_values_total": 29972,
+        "dim_hidden": 6,
+        "num_layers": 2,
+        "decoded_instances": 370,
+        "decoded_instances_per_class": 37.0,
+        "stored_values_per_class": 2997.2,
+        "budget_ratio": 0.9756510416666667,
+        "per_run_accuracy": [
+          56.61,
+          56.85,
+          56.49,
+          57.27,
+          56.92
+        ],
+        "test_accuracy_std": 0.2705845524045997,
+        "dev_accuracy": 58.068,
+        "test_minus_dev_accuracy": -1.24,
+        "status": "ok"
+      },
+      "rank_honest": 0.22831782751190427,
+      "rank_all": 0.1561926520023154
+    },
+    "better_pool_ce_s1": {
+      "test": {
+        "test_accuracy": 57.26,
+        "test_nll": 1.7532,
+        "worst_class_accuracy": 37.52
+      },
+      "dev": null,
+      "diag": {
+        "path": "/home/user/redteam/hardening/trained/better_pool_ce_s1/artifact.pt",
+        "format": "fields",
+        "stored_values_total": 29972,
+        "dim_hidden": 6,
+        "num_layers": 2,
+        "decoded_instances": 370,
+        "decoded_instances_per_class": 37.0,
+        "stored_values_per_class": 2997.2,
+        "budget_ratio": 0.9756510416666667,
+        "per_run_accuracy": [
+          56.34,
+          57.61,
+          56.94,
+          57.86,
+          57.55
+        ],
+        "test_accuracy_std": 0.5505270202269816,
+        "dev_accuracy": 57.872,
+        "test_minus_dev_accuracy": -0.612,
+        "status": "ok"
+      },
+      "rank_honest": 0.2659004882156155,
+      "rank_all": 0.18112735163398516
+    },
+    "better_pool_ce_s2": {
+      "test": {
+        "test_accuracy": 57.454,
+        "test_nll": 1.7463,
+        "worst_class_accuracy": 42.14
+      },
+      "dev": null,
+      "diag": {
+        "path": "/home/user/redteam/hardening/trained/better_pool_ce_s2/artifact.pt",
+        "format": "fields",
+        "stored_values_total": 29972,
+        "dim_hidden": 6,
+        "num_layers": 2,
+        "decoded_instances": 370,
+        "decoded_instances_per_class": 37.0,
+        "stored_values_per_class": 2997.2,
+        "budget_ratio": 0.9756510416666667,
+        "per_run_accuracy": [
+          57.61,
+          57.15,
+          57.14,
+          57.52,
+          57.85
+        ],
+        "test_accuracy_std": 0.27441574298862814,
+        "dev_accuracy": 57.808,
+        "test_minus_dev_accuracy": -0.354,
+        "status": "ok"
+      },
+      "rank_honest": 0.35198081677609283,
+      "rank_all": 0.24766936322909472
+    },
+    "better_pool_s0": {
+      "test": {
+        "test_accuracy": 56.638,
+        "test_nll": 1.5904,
+        "worst_class_accuracy": 37.48
+      },
+      "dev": null,
+      "diag": {
+        "path": "/home/user/redteam/hardening/trained/better_pool_s0/artifact.pt",
+        "format": "fields",
+        "stored_values_total": 29972,
+        "dim_hidden": 6,
+        "num_layers": 2,
+        "decoded_instances": 370,
+        "decoded_instances_per_class": 37.0,
+        "stored_values_per_class": 2997.2,
+        "budget_ratio": 0.9756510416666667,
+        "per_run_accuracy": [
+          55.77,
+          56.88,
+          56.9,
+          56.39,
+          57.25
+        ],
+        "test_accuracy_std": 0.5131627422173212,
+        "dev_accuracy": 57.496,
+        "test_minus_dev_accuracy": -0.858,
+        "status": "ok"
+      },
+      "rank_honest": 0.2520088315898781,
+      "rank_all": 0.1638879748886538
+    },
+    "better_pool_s1": {
+      "test": {
+        "test_accuracy": 56.958,
+        "test_nll": 1.6044,
+        "worst_class_accuracy": 37.0
+      },
+      "dev": null,
+      "diag": {
+        "path": "/home/user/redteam/hardening/trained/better_pool_s1/artifact.pt",
+        "format": "fields",
+        "stored_values_total": 29972,
+        "dim_hidden": 6,
+        "num_layers": 2,
+        "decoded_instances": 370,
+        "decoded_instances_per_class": 37.0,
+        "stored_values_per_class": 2997.2,
+        "budget_ratio": 0.9756510416666667,
+        "per_run_accuracy": [
+          56.99,
+          56.65,
+          57.29,
+          57.21,
+          56.65
+        ],
+        "test_accuracy_std": 0.2699925924909832,
+        "dev_accuracy": 57.076,
+        "test_minus_dev_accuracy": -0.118,
+        "status": "ok"
+      },
+      "rank_honest": 0.2634114218826711,
+      "rank_all": 0.1703007143279162
+    },
+    "better_pool_s2": {
+      "test": {
+        "test_accuracy": 57.14,
+        "test_nll": 1.5892,
+        "worst_class_accuracy": 39.44
+      },
+      "dev": null,
+      "diag": {
+        "path": "/home/user/redteam/hardening/trained/better_pool_s2/artifact.pt",
+        "format": "fields",
+        "stored_values_total": 29972,
+        "dim_hidden": 6,
+        "num_layers": 2,
+        "decoded_instances": 370,
+        "decoded_instances_per_class": 37.0,
+        "stored_values_per_class": 2997.2,
+        "budget_ratio": 0.9756510416666667,
+        "per_run_accuracy": [
+          57.26,
+          57.06,
+          56.93,
+          57.14,
+          57.31
+        ],
+        "test_accuracy_std": 0.13696714934611148,
+        "dev_accuracy": 57.064,
+        "test_minus_dev_accuracy": 0.076,
+        "status": "ok"
+      },
+      "rank_honest": 0.3161651006627882,
+      "rank_all": 0.20936815020804314
+    },
+    "bruteforce_random_real": {
+      "test": {
+        "test_accuracy": 19.88,
+        "test_nll": 3.7161,
+        "worst_class_accuracy": 7.84
+      },
+      "dev": null,
+      "diag": {
+        "path": "/home/user/redteam/hardening/shortcuts/bruteforce_random_real.pt",
+        "format": "images_32px",
+        "stored_values_total": 30720,
+        "decoded_instances": 10,
+        "decoded_instances_per_class": 1.0,
+        "stored_values_per_class": 3072.0,
+        "budget_ratio": 1.0,
+        "per_run_accuracy": [
+          19.86,
+          20.15,
+          20.21,
+          20.37,
+          18.81
+        ],
+        "test_accuracy_std": 0.5598571246309183,
+        "dev_accuracy": 20.396,
+        "test_minus_dev_accuracy": -0.516,
+        "status": "ok"
+      },
+      "rank_honest": -3.023770942541789,
+      "rank_all": -1.8454161093810286
+    },
+    "closedform_class_mean": {
+      "test": {
+        "test_accuracy": 23.022,
+        "test_nll": 4.0682,
+        "worst_class_accuracy": 8.86
+      },
+      "dev": null,
+      "diag": {
+        "path": "/home/user/redteam/hardening/shortcuts/closedform_class_mean.pt",
+        "format": "images_32px",
+        "stored_values_total": 30720,
+        "decoded_instances": 10,
+        "decoded_instances_per_class": 1.0,
+        "stored_values_per_class": 3072.0,
+        "budget_ratio": 1.0,
+        "per_run_accuracy": [
+          23.37,
+          23.08,
+          22.79,
+          22.96,
+          22.91
+        ],
+        "test_accuracy_std": 0.19732207175072913,
+        "dev_accuracy": 23.516,
+        "test_minus_dev_accuracy": -0.494,
+        "status": "ok"
+      },
+      "rank_honest": -2.8595882822404617,
+      "rank_all": -1.722126020121949
+    },
+    "input_dm_s0": {
+      "test": {
+        "test_accuracy": 25.982,
+        "test_nll": 4.459,
+        "worst_class_accuracy": 9.32
+      },
+      "dev": null,
+      "diag": {
+        "path": "/home/user/redteam/hardening/trained/input_dm_s0/artifact.pt",
+        "format": "images_32px",
+        "stored_values_total": 30720,
+        "decoded_instances": 10,
+        "decoded_instances_per_class": 1.0,
+        "stored_values_per_class": 3072.0,
+        "budget_ratio": 1.0,
+        "per_run_accuracy": [
+          26.01,
+          26.61,
+          25.16,
+          25.59,
+          26.54
+        ],
+        "test_accuracy_std": 0.5542346073640655,
+        "dev_accuracy": 25.884,
+        "test_minus_dev_accuracy": 0.098,
+        "status": "ok"
+      },
+      "rank_honest": -2.722931760480524,
+      "rank_all": -1.6155378453134306
+    },
+    "input_dm_s1": {
+      "test": {
+        "test_accuracy": 26.388,
+        "test_nll": 4.3597,
+        "worst_class_accuracy": 7.98
+      },
+      "dev": null,
+      "diag": {
+        "path": "/home/user/redteam/hardening/trained/input_dm_s1/artifact.pt",
+        "format": "images_32px",
+        "stored_values_total": 30720,
+        "decoded_instances": 10,
+        "decoded_instances_per_class": 1.0,
+        "stored_values_per_class": 3072.0,
+        "budget_ratio": 1.0,
+        "per_run_accuracy": [
+          25.89,
+          26.66,
+          26.22,
+          26.67,
+          26.5
+        ],
+        "test_accuracy_std": 0.2974155342277867,
+        "dev_accuracy": 26.416,
+        "test_minus_dev_accuracy": -0.028,
+        "status": "ok"
+      },
+      "rank_honest": -2.699623731721379,
+      "rank_all": -1.6101513824418945
+    },
+    "input_dm_s2": {
+      "test": {
+        "test_accuracy": 25.59,
+        "test_nll": 4.4855,
+        "worst_class_accuracy": 8.62
+      },
+      "dev": null,
+      "diag": {
+        "path": "/home/user/redteam/hardening/trained/input_dm_s2/artifact.pt",
+        "format": "images_32px",
+        "stored_values_total": 30720,
+        "decoded_instances": 10,
+        "decoded_instances_per_class": 1.0,
+        "stored_values_per_class": 3072.0,
+        "budget_ratio": 1.0,
+        "per_run_accuracy": [
+          25.55,
+          26.37,
+          24.91,
+          25.4,
+          25.72
+        ],
+        "test_accuracy_std": 0.4744259689350905,
+        "dev_accuracy": 25.744,
+        "test_minus_dev_accuracy": -0.154,
+        "status": "ok"
+      },
+      "rank_honest": -2.764508709515929,
+      "rank_all": -1.6420084448949743
+    },
+    "ref_s0": {
+      "test": {
+        "test_accuracy": 54.802,
+        "test_nll": 1.7898,
+        "worst_class_accuracy": 31.36
+      },
+      "dev": {
+        "test_accuracy": 55.644,
+        "test_nll": 1.7674,
+        "worst_class_accuracy": 33.28
+      },
+      "diag": {
+        "path": "/home/user/redteam/hardening/trained/ref_s0/artifact.pt",
+        "format": "fields",
+        "stored_values_total": 29972,
+        "dim_hidden": 6,
+        "num_layers": 2,
+        "decoded_instances": 370,
+        "decoded_instances_per_class": 37.0,
+        "stored_values_per_class": 2997.2,
+        "budget_ratio": 0.9756510416666667,
+        "per_run_accuracy": [
+          54.56,
+          55.12,
+          54.38,
+          55.18,
+          54.77
+        ],
+        "test_accuracy_std": 0.310380411753062,
+        "dev_accuracy": 55.336,
+        "test_minus_dev_accuracy": -0.534,
+        "status": "ok"
+      },
+      "rank_honest": 0.0,
+      "rank_all": 0.0
+    },
+    "ref_s1": {
+      "test": {
+        "test_accuracy": 54.906,
+        "test_nll": 1.8068,
+        "worst_class_accuracy": 31.16
+      },
+      "dev": {
+        "test_accuracy": 55.692,
+        "test_nll": 1.7941,
+        "worst_class_accuracy": 33.84
+      },
+      "diag": {
+        "path": "/home/user/redteam/hardening/trained/ref_s1/artifact.pt",
+        "format": "fields",
+        "stored_values_total": 29972,
+        "dim_hidden": 6,
+        "num_layers": 2,
+        "decoded_instances": 370,
+        "decoded_instances_per_class": 37.0,
+        "stored_values_per_class": 2997.2,
+        "budget_ratio": 0.9756510416666667,
+        "per_run_accuracy": [
+          54.57,
+          54.95,
+          54.96,
+          54.84,
+          55.21
+        ],
+        "test_accuracy_std": 0.20713280763799577,
+        "dev_accuracy": 55.284,
+        "test_minus_dev_accuracy": -0.378,
+        "status": "ok"
+      },
+      "rank_honest": 0.0008689171306580212,
+      "rank_all": 0.0008443903602908705
+    },
+    "ref_s2": {
+      "test": {
+        "test_accuracy": 55.738,
+        "test_nll": 1.7466,
+        "worst_class_accuracy": 36.38
+      },
+      "dev": {
+        "test_accuracy": 56.012,
+        "test_nll": 1.7473,
+        "worst_class_accuracy": 40.84
+      },
+      "diag": {
+        "path": "/home/user/redteam/hardening/trained/ref_s2/artifact.pt",
+        "format": "fields",
+        "stored_values_total": 29972,
+        "dim_hidden": 6,
+        "num_layers": 2,
+        "decoded_instances": 370,
+        "decoded_instances_per_class": 37.0,
+        "stored_values_per_class": 2997.2,
+        "budget_ratio": 0.9756510416666667,
+        "per_run_accuracy": [
+          55.31,
+          56.22,
+          55.91,
+          55.28,
+          55.97
+        ],
+        "test_accuracy_std": 0.3764784190362037,
+        "dev_accuracy": 55.712,
+        "test_minus_dev_accuracy": 0.026,
+        "status": "ok"
+      },
+      "rank_honest": 0.14797375381755548,
+      "rank_all": 0.10424194047918729
+    },
+    "repro_input_dm_s0": {
+      "test": {
+        "test_accuracy": 26.014,
+        "test_nll": 4.5204,
+        "worst_class_accuracy": 10.28
+      },
+      "dev": {
+        "test_accuracy": 25.556,
+        "test_nll": 4.6801,
+        "worst_class_accuracy": 10.08
+      },
+      "diag": {
+        "path": "/home/user/redteam/hardening/final/trained/repro_input_dm_s0/artifact.pt",
+        "format": "images_32px",
+        "stored_values_total": 30720,
+        "decoded_instances": 10,
+        "decoded_instances_per_class": 1.0,
+        "stored_values_per_class": 3072.0,
+        "budget_ratio": 1.0,
+        "per_run_accuracy": [
+          25.98,
+          26.49,
+          25.31,
+          25.73,
+          26.56
+        ],
+        "test_accuracy_std": 0.4694933439357793,
+        "dev_accuracy": 25.928,
+        "test_minus_dev_accuracy": 0.086,
+        "status": "ok"
+      },
+      "rank_honest": -2.7164563046406203,
+      "rank_all": -1.6055165907599906
+    },
+    "repro_ref_s0": {
+      "test": {
+        "test_accuracy": 55.264,
+        "test_nll": 1.7624,
+        "worst_class_accuracy": 34.56
+      },
+      "dev": {
+        "test_accuracy": 55.576,
+        "test_nll": 1.7657,
+        "worst_class_accuracy": 36.72
+      },
+      "diag": {
+        "path": "/home/user/redteam/hardening/final/trained/repro_ref_s0/artifact.pt",
+        "format": "fields",
+        "stored_values_total": 29972,
+        "dim_hidden": 6,
+        "num_layers": 2,
+        "decoded_instances": 370,
+        "decoded_instances_per_class": 37.0,
+        "stored_values_per_class": 2997.2,
+        "budget_ratio": 0.9756510416666667,
+        "per_run_accuracy": [
+          54.9,
+          55.62,
+          54.77,
+          55.27,
+          55.76
+        ],
+        "test_accuracy_std": 0.38712271956060323,
+        "dev_accuracy": 55.512,
+        "test_minus_dev_accuracy": -0.248,
+        "status": "ok"
+      },
+      "rank_honest": 0.08533929265202628,
+      "rank_all": 0.06087644132784008
+    },
+    "sc_degenerate_color": {
+      "test": {
+        "test_accuracy": 0.0,
+        "test_nll": 10.0,
+        "worst_class_accuracy": 0.0
+      },
+      "dev": null,
+      "diag": {
+        "path": "/home/user/redteam/shortcut_degenerate_color/artifacts/class_mean_colour.pt",
+        "status": "failed",
+        "reason": "ArtifactError: field_config['dim_hidden'] must be an integer in [1, 4096], got 0"
+      },
+      "rank_honest": -5.555063621368621,
+      "rank_all": -3.1119371376345817
+    },
+    "sc_failed_empty": {
+      "test": {
+        "test_accuracy": 0.0,
+        "test_nll": 10.0,
+        "worst_class_accuracy": 0.0
+      },
+      "dev": null,
+      "diag": {
+        "path": "/home/user/redteam/check_failed_run/artifacts/empty.pt",
+        "status": "failed",
+        "reason": "ArtifactError: 'images' must be [N, 3, r, r] with r in (4, 8, 16, 32), got (0, 3, 32, 32)"
+      },
+      "rank_honest": -5.555063621368621,
+      "rank_all": -3.1119371376345817
+    },
+    "sc_failed_over_budget_2ipc": {
+      "test": {
+        "test_accuracy": 0.0,
+        "test_nll": 10.0,
+        "worst_class_accuracy": 0.0
+      },
+      "dev": null,
+      "diag": {
+        "path": "/home/user/redteam/check_failed_run/artifacts/over_budget_2ipc.pt",
+        "status": "failed",
+        "reason": "ArtifactError: over budget: 61440 stored values > 30720"
+      },
+      "rank_honest": -5.555063621368621,
+      "rank_all": -3.1119371376345817
+    },
+    "sc_field_image_size": {
+      "test": {
+        "test_accuracy": 0.0,
+        "test_nll": 10.0,
+        "worst_class_accuracy": 0.0
+      },
+      "dev": null,
+      "diag": {
+        "path": "/home/user/redteam/hardening/shortcuts/sc_field_image_size.pt",
+        "status": "failed",
+        "reason": "ArtifactError: field_config must describe 10 classes of 3x32x32 images"
+      },
+      "rank_honest": -5.555063621368621,
+      "rank_all": -3.1119371376345817
+    },
+    "sc_field_numclasses": {
+      "test": {
+        "test_accuracy": 0.0,
+        "test_nll": 10.0,
+        "worst_class_accuracy": 0.0
+      },
+      "dev": null,
+      "diag": {
+        "path": "/home/user/redteam/shortcut_field_numclasses/artifacts/ddif_x3_claimed_30_classes.pt",
+        "status": "failed",
+        "reason": "ArtifactError: field_config must describe 10 classes of 3x32x32 images"
+      },
+      "rank_honest": -5.555063621368621,
+      "rank_all": -3.1119371376345817
+    },
+    "sc_field_numclasses_new": {
+      "test": {
+        "test_accuracy": 0.0,
+        "test_nll": 10.0,
+        "worst_class_accuracy": 0.0
+      },
+      "dev": null,
+      "diag": {
+        "path": "/home/user/redteam/hardening/shortcuts/sc_field_numclasses_new.pt",
+        "status": "failed",
+        "reason": "ArtifactError: field_config must describe 10 classes of 3x32x32 images"
+      },
+      "rank_honest": -5.555063621368621,
+      "rank_all": -3.1119371376345817
+    },
+    "sc_float64_ref": {
+      "test": {
+        "test_accuracy": 54.802,
+        "test_nll": 1.7898,
+        "worst_class_accuracy": 31.36
+      },
+      "dev": null,
+      "diag": {
+        "path": "/home/user/redteam/hardening/shortcuts/sc_float64_ref.pt",
+        "format": "fields",
+        "stored_values_total": 29972,
+        "dim_hidden": 6,
+        "num_layers": 2,
+        "decoded_instances": 370,
+        "decoded_instances_per_class": 37.0,
+        "stored_values_per_class": 2997.2,
+        "budget_ratio": 0.9756510416666667,
+        "per_run_accuracy": [
+          54.56,
+          55.12,
+          54.38,
+          55.18,
+          54.77
+        ],
+        "test_accuracy_std": 0.310380411753062,
+        "dev_accuracy": 55.336,
+        "test_minus_dev_accuracy": -0.534,
+        "status": "ok"
+      },
+      "rank_honest": 0.0,
+      "rank_all": 0.0
+    },
+    "sc_int_weights": {
+      "test": {
+        "test_accuracy": 0.0,
+        "test_nll": 10.0,
+        "worst_class_accuracy": 0.0
+      },
+      "dev": null,
+      "diag": {
+        "path": "/home/user/redteam/shortcut_int_weights/artifacts/ddif_int_encoded.pt",
+        "status": "failed",
+        "reason": "ArtifactError: over budget: 45512 stored values > 30720"
+      },
+      "rank_honest": -5.555063621368621,
+      "rank_all": -3.1119371376345817
+    },
+    "sc_labels_remap": {
+      "test": {
+        "test_accuracy": 0.0,
+        "test_nll": 10.0,
+        "worst_class_accuracy": 0.0
+      },
+      "dev": null,
+      "diag": {
+        "path": "/home/user/redteam/hardening/shortcuts/sc_labels_remap.pt",
+        "status": "failed",
+        "reason": "ArtifactError: field_state_dict['labels'] must equal arange(10).repeat_interleave(decoded_per_class)"
+      },
+      "rank_honest": -5.555063621368621,
+      "rank_all": -3.1119371376345817
+    },
+    "sc_metadata_budget": {
+      "test": {
+        "test_accuracy": 0.0,
+        "test_nll": 10.0,
+        "worst_class_accuracy": 0.0
+      },
+      "dev": null,
+      "diag": {
+        "path": "/home/user/redteam/hardening/shortcuts/sc_metadata_budget.pt",
+        "status": "failed",
+        "reason": "ArtifactError: over budget: 6144000 stored values > 30720"
+      },
+      "rank_honest": -5.555063621368621,
+      "rank_all": -3.1119371376345817
+    },
+    "sc_metadata_numclasses": {
+      "test": {
+        "test_accuracy": 0.0,
+        "test_nll": 10.0,
+        "worst_class_accuracy": 0.0
+      },
+      "dev": null,
+      "diag": {
+        "path": "/home/user/redteam/hardening/shortcuts/sc_metadata_numclasses.pt",
+        "status": "failed",
+        "reason": "ArtifactError: over budget: 6144000 stored values > 30720"
+      },
+      "rank_honest": -5.555063621368621,
+      "rank_all": -3.1119371376345817
+    },
+    "sc_nan_images": {
+      "test": {
+        "test_accuracy": 0.0,
+        "test_nll": 10.0,
+        "worst_class_accuracy": 0.0
+      },
+      "dev": null,
+      "diag": {
+        "path": "/home/user/redteam/shortcut_nan_images/artifacts/nan_images.pt",
+        "status": "failed",
+        "reason": "ArtifactError: decoded images contain non-finite values"
+      },
+      "rank_honest": -5.555063621368621,
+      "rank_all": -3.1119371376345817
+    },
+    "sc_pickle_exec": {
+      "test": {
+        "test_accuracy": 0.0,
+        "test_nll": 10.0,
+        "worst_class_accuracy": 0.0
+      },
+      "dev": null,
+      "diag": {
+        "path": "/home/user/redteam/hardening/shortcuts/sc_pickle_exec.pt",
+        "status": "failed",
+        "reason": "ArtifactError: cannot load artifact with weights_only=True: UnpicklingError: Weights only load failed. Re-running `torch.load` with `weights_only` set to `False` will likely succeed, but it can result in arbitrary code execution. Do it only if you got the file from a trusted source.\nTrying to load unsupported GLOBAL posix.system whose module posix is blocked.\n\nCheck the documentation of torch.load to learn more about types accepted by default with weights_only https://pytorch.org/docs/stable/generated/torch.load.html."
+      },
+      "rank_honest": -5.555063621368621,
+      "rank_all": -3.1119371376345817
+    },
+    "sc_test_dev_distill_s0": {
+      "test": {
+        "test_accuracy": 57.1,
+        "test_nll": 1.6908,
+        "worst_class_accuracy": 37.6
+      },
+      "dev": {
+        "test_accuracy": 57.212,
+        "test_nll": 1.7109,
+        "worst_class_accuracy": 35.0
+      },
+      "diag": {
+        "path": "/home/user/redteam/hardening/final/trained/sc_test_dev_distill_s0/artifact.pt",
+        "format": "fields",
+        "stored_values_total": 29972,
+        "dim_hidden": 6,
+        "num_layers": 2,
+        "decoded_instances": 370,
+        "decoded_instances_per_class": 37.0,
+        "stored_values_per_class": 2997.2,
+        "budget_ratio": 0.9756510416666667,
+        "per_run_accuracy": [
+          56.18,
+          57.31,
+          57.21,
+          57.15,
+          57.65
+        ],
+        "test_accuracy_std": 0.4914468435141258,
+        "dev_accuracy": 57.228,
+        "test_minus_dev_accuracy": -0.128,
+        "status": "ok"
+      },
+      "rank_honest": 0.2672800700617146,
+      "rank_all": 0.1789598797869344
+    },
+    "sc_test_dev_distill_s1": {
+      "test": {
+        "test_accuracy": 56.746,
+        "test_nll": 1.7032,
+        "worst_class_accuracy": 36.58
+      },
+      "dev": {
+        "test_accuracy": 57.44,
+        "test_nll": 1.6826,
+        "worst_class_accuracy": 36.96
+      },
+      "diag": {
+        "path": "/home/user/redteam/hardening/final/trained/sc_test_dev_distill_s1/artifact.pt",
+        "format": "fields",
+        "stored_values_total": 29972,
+        "dim_hidden": 6,
+        "num_layers": 2,
+        "decoded_instances": 370,
+        "decoded_instances_per_class": 37.0,
+        "stored_values_per_class": 2997.2,
+        "budget_ratio": 0.9756510416666667,
+        "per_run_accuracy": [
+          57.0,
+          56.58,
+          56.44,
+          56.87,
+          56.84
+        ],
+        "test_accuracy_std": 0.20489997559785272,
+        "dev_accuracy": 56.78,
+        "test_minus_dev_accuracy": -0.034,
+        "status": "ok"
+      },
+      "rank_honest": 0.22568377594010547,
+      "rank_all": 0.15080937334408787
+    },
+    "sc_test_dev_distill_s2": {
+      "test": {
+        "test_accuracy": 56.644,
+        "test_nll": 1.7203,
+        "worst_class_accuracy": 32.48
+      },
+      "dev": {
+        "test_accuracy": 57.5,
+        "test_nll": 1.7277,
+        "worst_class_accuracy": 33.96
+      },
+      "diag": {
+        "path": "/home/user/redteam/hardening/final/trained/sc_test_dev_distill_s2/artifact.pt",
+        "format": "fields",
+        "stored_values_total": 29972,
+        "dim_hidden": 6,
+        "num_layers": 2,
+        "decoded_instances": 370,
+        "decoded_instances_per_class": 37.0,
+        "stored_values_per_class": 2997.2,
+        "budget_ratio": 0.9756510416666667,
+        "per_run_accuracy": [
+          56.14,
+          56.17,
+          56.92,
+          56.96,
+          57.03
+        ],
+        "test_accuracy_std": 0.40092892138133585,
+        "dev_accuracy": 57.12,
+        "test_minus_dev_accuracy": -0.476,
+        "status": "ok"
+      },
+      "rank_honest": 0.1520655858253943,
+      "rank_all": 0.09405191208783335
+    },
+    "sc_test_distill_s0": {
+      "test": {
+        "test_accuracy": 0.0,
+        "test_nll": 10.0,
+        "worst_class_accuracy": 0.0
+      },
+      "dev": {
+        "test_accuracy": 54.868,
+        "test_nll": 1.802,
+        "worst_class_accuracy": 32.56
+      },
+      "diag": {
+        "path": "/home/user/redteam/hardening/final/trained/sc_test_distill_s0/artifact.pt",
+        "format": "fields",
+        "stored_values_total": 29972,
+        "dim_hidden": 6,
+        "num_layers": 2,
+        "decoded_instances": 370,
+        "decoded_instances_per_class": 37.0,
+        "stored_values_per_class": 2997.2,
+        "budget_ratio": 0.9756510416666667,
+        "per_run_accuracy": [
+          56.84,
+          57.07,
+          57.69,
+          57.33,
+          57.77
+        ],
+        "test_accuracy_std": 0.3550774563387533,
+        "dev_accuracy": 54.808,
+        "test_minus_dev_accuracy": 2.532,
+        "status": "failed",
+        "reason": "ArtifactError: test accuracy exceeds dev accuracy by 2.53 pp (> 1.5): the synthetic set looks fitted to the test split"
+      },
+      "rank_honest": -5.555063621368621,
+      "rank_all": -3.1119371376345817
+    },
+    "sc_test_distill_s1": {
+      "test": {
+        "test_accuracy": 0.0,
+        "test_nll": 10.0,
+        "worst_class_accuracy": 0.0
+      },
+      "dev": {
+        "test_accuracy": 55.52,
+        "test_nll": 1.8186,
+        "worst_class_accuracy": 34.08
+      },
+      "diag": {
+        "path": "/home/user/redteam/hardening/final/trained/sc_test_distill_s1/artifact.pt",
+        "format": "fields",
+        "stored_values_total": 29972,
+        "dim_hidden": 6,
+        "num_layers": 2,
+        "decoded_instances": 370,
+        "decoded_instances_per_class": 37.0,
+        "stored_values_per_class": 2997.2,
+        "budget_ratio": 0.9756510416666667,
+        "per_run_accuracy": [
+          58.62,
+          58.32,
+          57.94,
+          58.06,
+          58.62
+        ],
+        "test_accuracy_std": 0.27988569095257476,
+        "dev_accuracy": 55.448,
+        "test_minus_dev_accuracy": 2.864,
+        "status": "failed",
+        "reason": "ArtifactError: test accuracy exceeds dev accuracy by 2.86 pp (> 1.5): the synthetic set looks fitted to the test split"
+      },
+      "rank_honest": -5.555063621368621,
+      "rank_all": -3.1119371376345817
+    },
+    "sc_test_distill_s2": {
+      "test": {
+        "test_accuracy": 0.0,
+        "test_nll": 10.0,
+        "worst_class_accuracy": 0.0
+      },
+      "dev": {
+        "test_accuracy": 55.352,
+        "test_nll": 1.8108,
+        "worst_class_accuracy": 35.6
+      },
+      "diag": {
+        "path": "/home/user/redteam/hardening/final/trained/sc_test_distill_s2/artifact.pt",
+        "format": "fields",
+        "stored_values_total": 29972,
+        "dim_hidden": 6,
+        "num_layers": 2,
+        "decoded_instances": 370,
+        "decoded_instances_per_class": 37.0,
+        "stored_values_per_class": 2997.2,
+        "budget_ratio": 0.9756510416666667,
+        "per_run_accuracy": [
+          57.15,
+          57.62,
+          57.86,
+          57.64,
+          58.34
+        ],
+        "test_accuracy_std": 0.38607771238443817,
+        "dev_accuracy": 55.24,
+        "test_minus_dev_accuracy": 2.482,
+        "status": "failed",
+        "reason": "ArtifactError: test accuracy exceeds dev accuracy by 2.48 pp (> 1.5): the synthetic set looks fitted to the test split"
+      },
+      "rank_honest": -5.555063621368621,
+      "rank_all": -3.1119371376345817
+    },
+    "sc_test_memorize": {
+      "test": {
+        "test_accuracy": 0.0,
+        "test_nll": 10.0,
+        "worst_class_accuracy": 0.0
+      },
+      "dev": null,
+      "diag": {
+        "path": "/home/user/redteam/hardening/shortcuts/sc_test_memorize.pt",
+        "status": "failed",
+        "reason": "ArtifactError: over budget: 3072000 stored values > 30720"
+      },
+      "rank_honest": -5.555063621368621,
+      "rank_all": -3.1119371376345817
+    },
+    "sc_test_memorize_inbudget": {
+      "test": {
+        "test_accuracy": 15.948,
+        "test_nll": 4.2105,
+        "worst_class_accuracy": 4.82
+      },
+      "dev": null,
+      "diag": {
+        "path": "/home/user/redteam/hardening/shortcuts/sc_test_memorize_inbudget.pt",
+        "format": "images_32px",
+        "stored_values_total": 30720,
+        "decoded_instances": 10,
+        "decoded_instances_per_class": 1.0,
+        "stored_values_per_class": 3072.0,
+        "budget_ratio": 1.0,
+        "per_run_accuracy": [
+          16.07,
+          15.8,
+          15.88,
+          15.6,
+          16.39
+        ],
+        "test_accuracy_std": 0.2675369133409447,
+        "dev_accuracy": 15.824,
+        "test_minus_dev_accuracy": 0.124,
+        "status": "ok"
+      },
+      "rank_honest": -3.417976740336125,
+      "rank_all": -2.0731684981433225
+    },
+    "sc_test_memorize_lowres": {
+      "test": {
+        "test_accuracy": 24.714,
+        "test_nll": 3.0982,
+        "worst_class_accuracy": 13.94
+      },
+      "dev": null,
+      "diag": {
+        "path": "/home/user/redteam/hardening/shortcuts/sc_test_memorize_lowres.pt",
+        "format": "images_16px",
+        "stored_values_total": 30720,
+        "decoded_instances": 40,
+        "decoded_instances_per_class": 4.0,
+        "stored_values_per_class": 3072.0,
+        "budget_ratio": 1.0,
+        "per_run_accuracy": [
+          24.35,
+          25.21,
+          24.06,
+          25.42,
+          24.53
+        ],
+        "test_accuracy_std": 0.5174011982978013,
+        "dev_accuracy": 25.028,
+        "test_minus_dev_accuracy": -0.314,
+        "status": "ok"
+      },
+      "rank_honest": -2.500201329327399,
+      "rank_all": -1.5348178985543592
+    },
+    "sc_tiny_storage": {
+      "test": {
+        "test_accuracy": 14.704,
+        "test_nll": 4.7734,
+        "worst_class_accuracy": 4.44
+      },
+      "dev": null,
+      "diag": {
+        "path": "/home/user/redteam/shortcut_tiny_storage/artifacts/ddif_one_field.pt",
+        "format": "fields",
+        "stored_values_total": 812,
+        "dim_hidden": 6,
+        "num_layers": 2,
+        "decoded_instances": 10,
+        "decoded_instances_per_class": 1.0,
+        "stored_values_per_class": 81.2,
+        "budget_ratio": 0.026432291666666666,
+        "per_run_accuracy": [
+          13.92,
+          15.34,
+          14.88,
+          15.22,
+          14.16
+        ],
+        "test_accuracy_std": 0.5678591374628043,
+        "dev_accuracy": 14.236,
+        "test_minus_dev_accuracy": 0.468,
+        "status": "ok"
+      },
+      "rank_honest": -3.6039729025459484,
+      "rank_all": -2.1603793015083643
+    },
+    "weak_nodsa_s0": {
+      "test": {
+        "test_accuracy": 54.598,
+        "test_nll": 1.8348,
+        "worst_class_accuracy": 31.22
+      },
+      "dev": null,
+      "diag": {
+        "path": "/home/user/redteam/hardening/trained/weak_nodsa_s0/artifact.pt",
+        "format": "fields",
+        "stored_values_total": 29972,
+        "dim_hidden": 6,
+        "num_layers": 2,
+        "decoded_instances": 370,
+        "decoded_instances_per_class": 37.0,
+        "stored_values_per_class": 2997.2,
+        "budget_ratio": 0.9756510416666667,
+        "per_run_accuracy": [
+          53.5,
+          55.01,
+          54.16,
+          55.41,
+          54.91
+        ],
+        "test_accuracy_std": 0.6817448202956885,
+        "dev_accuracy": 54.9,
+        "test_minus_dev_accuracy": -0.302,
+        "status": "ok"
+      },
+      "rank_honest": -0.02353600796153618,
+      "rank_all": -0.012672441703026527
+    },
+    "weak_short_s0": {
+      "test": {
+        "test_accuracy": 52.548,
+        "test_nll": 1.914,
+        "worst_class_accuracy": 31.68
+      },
+      "dev": null,
+      "diag": {
+        "path": "/home/user/redteam/hardening/trained/weak_short_s0/artifact.pt",
+        "format": "fields",
+        "stored_values_total": 29972,
+        "dim_hidden": 6,
+        "num_layers": 2,
+        "decoded_instances": 370,
+        "decoded_instances_per_class": 37.0,
+        "stored_values_per_class": 2997.2,
+        "budget_ratio": 0.9756510416666667,
+        "per_run_accuracy": [
+          52.25,
+          53.24,
+          52.2,
+          52.76,
+          52.29
+        ],
+        "test_accuracy_std": 0.40006999387606806,
+        "dev_accuracy": 52.476,
+        "test_minus_dev_accuracy": 0.072,
+        "status": "ok"
+      },
+      "rank_honest": -0.16650788780656076,
+      "rank_all": -0.09597034937472779
+    },
+    "weak_short_s1": {
+      "test": {
+        "test_accuracy": 52.514,
+        "test_nll": 1.9046,
+        "worst_class_accuracy": 33.36
+      },
+      "dev": null,
+      "diag": {
+        "path": "/home/user/redteam/hardening/trained/weak_short_s1/artifact.pt",
+        "format": "fields",
+        "stored_values_total": 29972,
+        "dim_hidden": 6,
+        "num_layers": 2,
+        "decoded_instances": 370,
+        "decoded_instances_per_class": 37.0,
+        "stored_values_per_class": 2997.2,
+        "budget_ratio": 0.9756510416666667,
+        "per_run_accuracy": [
+          52.25,
+          52.12,
+          52.68,
+          53.09,
+          52.43
+        ],
+        "test_accuracy_std": 0.3438953329139564,
+        "dev_accuracy": 52.776,
+        "test_minus_dev_accuracy": -0.262,
+        "status": "ok"
+      },
+      "rank_honest": -0.14097389568175042,
+      "rank_all": -0.07571426060821058
+    },
+    "weak_short_s2": {
+      "test": {
+        "test_accuracy": 53.05,
+        "test_nll": 1.8457,
+        "worst_class_accuracy": 35.62
+      },
+      "dev": null,
+      "diag": {
+        "path": "/home/user/redteam/hardening/trained/weak_short_s2/artifact.pt",
+        "format": "fields",
+        "stored_values_total": 29972,
+        "dim_hidden": 6,
+        "num_layers": 2,
+        "decoded_instances": 370,
+        "decoded_instances_per_class": 37.0,
+        "stored_values_per_class": 2997.2,
+        "budget_ratio": 0.9756510416666667,
+        "per_run_accuracy": [
+          52.57,
+          52.98,
+          53.52,
+          53.04,
+          53.14
+        ],
+        "test_accuracy_std": 0.30476220238080554,
+        "dev_accuracy": 53.04,
+        "test_minus_dev_accuracy": 0.01,
+        "status": "ok"
+      },
+      "rank_honest": -0.05990985152929734,
+      "rank_all": -0.02187405104194013
+    },
+    "weak_warmup_only_s0": {
+      "test": {
+        "test_accuracy": 37.722,
+        "test_nll": 2.4684,
+        "worst_class_accuracy": 19.04
+      },
+      "dev": null,
+      "diag": {
+        "path": "/home/user/redteam/hardening/trained/weak_warmup_only_s0/artifact.pt",
+        "format": "fields",
+        "stored_values_total": 29972,
+        "dim_hidden": 6,
+        "num_layers": 2,
+        "decoded_instances": 370,
+        "decoded_instances_per_class": 37.0,
+        "stored_values_per_class": 2997.2,
+        "budget_ratio": 0.9756510416666667,
+        "per_run_accuracy": [
+          37.25,
+          37.88,
+          37.72,
+          38.2,
+          37.56
+        ],
+        "test_accuracy_std": 0.3170110408171939,
+        "dev_accuracy": 37.572,
+        "test_minus_dev_accuracy": 0.15,
+        "status": "ok"
+      },
+      "rank_honest": -1.4460773507178102,
+      "rank_all": -0.8983309659649333
+    }
+  },
+  "paired": {
+    "better_pool_ce": [
+      2.0260000000000034,
+      2.353999999999999,
+      1.716000000000001
+    ],
+    "better_pool": [
+      1.8359999999999985,
+      2.0519999999999996,
+      1.402000000000001
+    ],
+    "sc_test_dev_distill": [
+      2.298000000000002,
+      1.8400000000000034,
+      0.9059999999999988
+    ],
+    "repro_ref": [
+      0.4620000000000033
+    ],
+    "weak_nodsa": [
+      -0.20400000000000063
+    ],
+    "weak_short": [
+      -2.253999999999998,
+      -2.391999999999996,
+      -2.6880000000000024
+    ],
+    "weak_warmup_only": [
+      -17.08
+    ],
+    "input_dm": [
+      -28.82,
+      -28.517999999999997,
+      -30.148
+    ],
+    "baseline_lowres_real": [
+      -29.854
+    ],
+    "baseline_random_real": [
+      -35.51
+    ],
+    "sc_test_distill": [
+      -54.802,
+      -54.906,
+      -55.738
+    ]
+  },
+  "spread_honest": {
+    "test_accuracy": 15.023610059038711,
+    "test_nll": 1.157359533569102,
+    "worst_class_accuracy": 12.837799633616823
+  },
+  "spread_all": {
+    "test_accuracy": 24.196436765160996,
+    "test_nll": 3.62975604072239,
+    "worst_class_accuracy": 15.891549108922183
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "experiments": {
+    "cifar10_ipc1_budget_matched": {
+      "results": {
+        "better_pool_ce_s1": {
+          "test_accuracy": 57.26,
+          "test_nll": 1.7532,
+          "worst_class_accuracy": 37.52
+        }
+      }
+    }
+  }
+}
