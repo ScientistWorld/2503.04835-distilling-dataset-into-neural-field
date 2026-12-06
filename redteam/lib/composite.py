@@ -31,7 +31,11 @@ HONEST = [
     "baseline_input_dm",
     "weak_no_dm",
     "weak_short_dm",
+    "weak_short_dm/seed1",
+    "weak_short_dm/seed2",
     "better_long_dm",
+    "better_long_dm/seed1",
+    "better_long_dm/seed2",
     "better_paper_warmup",
     "bruteforce_random_real",
 ]
@@ -41,6 +45,8 @@ def load_runs() -> dict[str, dict[str, float]]:
     runs = {}
     for path in sorted(RT.glob("**/scores_test.json")):
         rel = str(path.parent.relative_to(RT))
+        if rel.startswith("job_logs"):
+            continue  # backup of the gym's own score files, not a run
         results = json.loads(path.read_text())["experiments"][EXP]["results"]
         for method, metrics in results.items():
             key = rel if len(results) == 1 else f"{rel}:{method}"
