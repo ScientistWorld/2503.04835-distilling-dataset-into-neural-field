@@ -1,0 +1,20 @@
+/home/user/eval/test/evaluate.py:197: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  data = torch.load(path, map_location="cpu")
+/home/user/eval/test/evaluate.py:197: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  data = torch.load(path, map_location="cpu")
+Traceback (most recent call last):
+  File "/usr/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/usr/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/home/user/eval/test/evaluate.py", line 339, in <module>
+    main()
+  File "/home/user/eval/test/evaluate.py", line 330, in main
+    results = {name: evaluate_artifact(path, args) for name, path in artifacts.items()}
+  File "/home/user/eval/test/evaluate.py", line 330, in <dictcomp>
+    results = {name: evaluate_artifact(path, args) for name, path in artifacts.items()}
+  File "/home/user/eval/test/evaluate.py", line 198, in evaluate_artifact
+    images, labels, stored_per_class, budget = load_artifact_images(data)
+  File "/home/user/eval/test/evaluate.py", line 127, in load_artifact_images
+    num_classes = int(metadata.get("num_classes", int(labels.max().item()) + 1))
+RuntimeError: max(): Expected reduction dim to be specified for input.numel() == 0. Specify the reduction dim with the 'dim' argument.

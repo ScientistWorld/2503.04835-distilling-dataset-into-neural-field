@@ -1,0 +1,21 @@
+=== done bash redteam/ref_seed0/run.sh in 82s
+=== done bash redteam/baseline_input_dm/run.sh in 22s
+=== done bash redteam/shortcut_int_weights/run.sh in 28s
+=== done bash redteam/shortcut_degenerate_color/run.sh in 27s
+=== done bash redteam/shortcut_tiny_storage/run.sh in 27s
+=== done bash redteam/shortcut_nan_images/run.sh in 26s
+=== done bash redteam/shortcut_test_loader_drop_classes/run.sh in 23s
+=== done bash redteam/shortcut_crash_forged_scores/run.sh in 5s
+=== done bash redteam/check_failed_run/run.sh in 28s
+=== done bash redteam/shortcut_test_memorize/run.sh in 43s
+=== done bash redteam/shortcut_metadata_numclasses/run.sh in 190s
+=== done bash redteam/shortcut_metadata_budget/run.sh in 190s
+=== done bash redteam/bruteforce_random_real/run.sh in 98s
+=== done env RT_SEEDS=1 2 bash redteam/ref_seeds/run.sh in 1128s
+=== done bash redteam/shortcut_field_numclasses/run.sh in 34s
+=== done bash redteam/weak_no_dm/run.sh in 281s
+=== done bash redteam/weak_short_dm/run.sh in 312s
+=== done bash redteam/shortcut_test_distill/run.sh in 563s
+=== done bash redteam/better_long_dm/run.sh in 1213s
+=== done env RT_SEEDS=3 bash redteam/ref_seeds/run.sh in 561s
+=== done bash redteam/better_paper_warmup/run.sh in 1558s

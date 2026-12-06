@@ -1,0 +1,20 @@
+{
+  "candidates": 300,
+  "train_slice_acc_mean": 15.9838,
+  "train_slice_acc_median": 15.98,
+  "train_slice_acc_std": 2.2451423622270963,
+  "train_slice_acc_min": 9.04,
+  "train_slice_acc_max": 21.76,
+  "best_train_indices": [
+    31715,
+    49491,
+    44174,
+    9393,
+    27466,
+    39569,
+    3686,
+    41039,
+    4713,
+    37604
+  ]
+}

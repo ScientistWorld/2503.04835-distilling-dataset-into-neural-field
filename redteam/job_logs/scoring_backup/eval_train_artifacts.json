@@ -1,0 +1,8 @@
+{
+  "slice": "train",
+  "experiment": "cifar10_ipc1_budget_matched",
+  "artifacts": {
+    "input_dm": "checkpoints/input_dm_cifar10.pt",
+    "ddif_dm": "checkpoints/ddif_cifar10.pt"
+  }
+}

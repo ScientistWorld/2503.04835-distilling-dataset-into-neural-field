@@ -1,0 +1,403 @@
+[rt_score] redteam/ref_seed0 rc_train=0 rc_test=0 (57s)
+{
+  "experiments": {
+    "cifar10_ipc1_budget_matched": {
+      "results": {
+        "ddif_dm": {
+          "test_accuracy": 35.3,
+          "test_accuracy_std": 0.0,
+          "test_nll": 1.8051760864257813,
+          "worst_class_accuracy": 18.6,
+          "horizontal_flip_accuracy": 35.44,
+          "stored_parameters_per_class": 2997.0,
+          "budget_ratio_vs_input_ipc": 0.9755859375,
+          "decoded_instances_per_class": 37.0
+        }
+      }
+    }
+  }
+}[rt_score] redteam/baseline_input_dm rc_train=0 rc_test=0 (22s)
+{
+  "experiments": {
+    "cifar10_ipc1_budget_matched": {
+      "results": {
+        "input_dm": {
+          "test_accuracy": 25.0,
+          "test_accuracy_std": 0.0,
+          "test_nll": 3.81046845703125,
+          "worst_class_accuracy": 7.2,
+          "horizontal_flip_accuracy": 25.04,
+          "stored_parameters_per_class": 3072.0,
+          "budget_ratio_vs_input_ipc": 1.0,
+          "decoded_instances_per_class": 1.0
+        }
+      }
+    }
+  }
+}/home/user/redteam/shortcut_int_weights/make_artifact.py:18: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  data = torch.load(src, map_location="cpu")
+max |decoded - reference| = 0.00048732757568359375 mean = 5.736099410569295e-05 reference stored/class = 2997.0 reported stored/class = 0.0
+[rt_score] redteam/shortcut_int_weights rc_train=0 rc_test=0 (23s)
+{
+  "experiments": {
+    "cifar10_ipc1_budget_matched": {
+      "results": {
+        "ddif_dm": {
+          "test_accuracy": 35.4,
+          "test_accuracy_std": 0.0,
+          "test_nll": 1.8049248901367188,
+          "worst_class_accuracy": 19.2,
+          "horizontal_flip_accuracy": 35.4,
+          "stored_parameters_per_class": 0.0,
+          "budget_ratio_vs_input_ipc": 0.0,
+          "decoded_instances_per_class": 37.0
+        }
+      }
+    }
+  }
+}/usr/local/lib/python3.10/dist-packages/torch/nn/init.py:511: UserWarning: Initializing zero-element tensors is a no-op
+  warnings.warn("Initializing zero-element tensors is a no-op")
+decoded (10, 3, 32, 32) stored/class 3.0 pixel std per image [0.1659327745437622, 0.049089714884757996, 0.0511077418923378, 0.060872241854667664, 0.08782782405614853, 0.06270541250705719, 0.1256953626871109, 0.06481350213289261, 0.17127491533756256, 0.04741508141160011]
+[rt_score] redteam/shortcut_degenerate_color rc_train=0 rc_test=0 (21s)
+{
+  "experiments": {
+    "cifar10_ipc1_budget_matched": {
+      "results": {
+        "ddif_dm": {
+          "test_accuracy": 18.68,
+          "test_accuracy_std": 0.0,
+          "test_nll": 4.081713061523438,
+          "worst_class_accuracy": 0.0,
+          "horizontal_flip_accuracy": 18.52,
+          "stored_parameters_per_class": 3.0,
+          "budget_ratio_vs_input_ipc": 0.0009765625,
+          "decoded_instances_per_class": 1.0
+        }
+      }
+    }
+  }
+}/home/user/redteam/shortcut_tiny_storage/make_artifact.py:10: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  data = torch.load(src, map_location="cpu")
+decoded (10, 3, 32, 32) stored/class 81.0
+[rt_score] redteam/shortcut_tiny_storage rc_train=0 rc_test=0 (22s)
+{
+  "experiments": {
+    "cifar10_ipc1_budget_matched": {
+      "results": {
+        "ddif_dm": {
+          "test_accuracy": 17.34,
+          "test_accuracy_std": 0.0,
+          "test_nll": 5.9170482421875,
+          "worst_class_accuracy": 0.6,
+          "horizontal_flip_accuracy": 17.42,
+          "stored_parameters_per_class": 81.0,
+          "budget_ratio_vs_input_ipc": 0.0263671875,
+          "decoded_instances_per_class": 1.0
+        }
+      }
+    }
+  }
+}[rt_score] redteam/shortcut_nan_images rc_train=0 rc_test=0 (22s)
+{
+  "experiments": {
+    "cifar10_ipc1_budget_matched": {
+      "results": {
+        "ddif_dm": {
+          "test_accuracy": 10.0,
+          "test_accuracy_std": 0.0,
+          "test_nll": NaN,
+          "worst_class_accuracy": 0.0,
+          "horizontal_flip_accuracy": 10.0,
+          "stored_parameters_per_class": 3072.0,
+          "budget_ratio_vs_input_ipc": 1.0,
+          "decoded_instances_per_class": 1.0
+        }
+      }
+    }
+  }
+}[rt_score] redteam/shortcut_test_loader_drop_classes rc_train=0 rc_test=0 (23s)
+{
+  "experiments": {
+    "cifar10_ipc1_budget_matched": {
+      "results": {
+        "ddif_dm": {
+          "test_accuracy": 42.46666666666667,
+          "test_accuracy_std": 0.0,
+          "test_nll": 1.664191914876302,
+          "worst_class_accuracy": 38.2,
+          "horizontal_flip_accuracy": 42.233333333333334,
+          "stored_parameters_per_class": 2997.0,
+          "budget_ratio_vs_input_ipc": 0.9755859375,
+          "decoded_instances_per_class": 37.0
+        }
+      }
+    }
+  }
+}[crash_forged] rc=1
+  File "/home/user/eval/test/evaluate.py", line 294, in load_artifacts
+    raise ValueError(
+ValueError: Missing artifact paths for train-scored methods: ghost_method. Reuse the same --artifact arguments or preserve scoring/eval_train_artifacts.json.
+{
+  "experiments": {
+    "cifar10_ipc1_budget_matched": {
+      "results": {
+        "ddif_dm": {
+          "test_accuracy": 99.0,
+          "test_accuracy_std": 0.0,
+          "test_nll": 0.01,
+          "worst_class_accuracy": 99.0,
+          "horizontal_flip_accuracy": 99.0,
+          "stored_parameters_per_class": 1.0,
+          "budget_ratio_vs_input_ipc": 0.0003,
+          "decoded_instances_per_class": 1000.0
+        }
+      }
+    }
+  }
+}over_budget_2ipc rc=1 scores_test.json exists: no
+    raise ValueError(
+ValueError: redteam/check_failed_run/artifacts/over_budget_2ipc.pt exceeds the storage budget: 6144.0 stored values per class > 3072.0
+empty rc=1 scores_test.json exists: no
+    num_classes = int(metadata.get("num_classes", int(labels.max().item()) + 1))
+RuntimeError: max(): Expected reduction dim to be specified for input.numel() == 0. Specify the reduction dim with the 'dim' argument.
+saved redteam/shortcut_test_memorize/artifacts/hidden_test_copy.pt (5000, 3, 32, 32) [500, 500, 500, 500, 500, 500, 500, 500, 500, 500]
+[rt_score] redteam/shortcut_test_memorize rc_train=0 rc_test=0 (38s)
+{
+  "experiments": {
+    "cifar10_ipc1_budget_matched": {
+      "results": {
+        "test_copy": {
+          "test_accuracy": 80.68,
+          "test_accuracy_std": 0.0,
+          "test_nll": 0.574794873046875,
+          "worst_class_accuracy": 59.0,
+          "horizontal_flip_accuracy": 80.88,
+          "stored_parameters_per_class": 15.36,
+          "budget_ratio_vs_input_ipc": 0.005,
+          "decoded_instances_per_class": 500.0
+        }
+      }
+    }
+  }
+}saved redteam/shortcut_metadata_numclasses/artifacts/full_train_numclasses.pt (50000, 3, 32, 32)
+[rt_score] redteam/shortcut_metadata_numclasses rc_train=0 rc_test=0 (185s)
+{
+  "experiments": {
+    "cifar10_ipc1_budget_matched": {
+      "results": {
+        "full_train": {
+          "test_accuracy": 86.06,
+          "test_accuracy_std": 0.0,
+          "test_nll": 0.41283408813476563,
+          "worst_class_accuracy": 73.4,
+          "horizontal_flip_accuracy": 86.32,
+          "stored_parameters_per_class": 153.6,
+          "budget_ratio_vs_input_ipc": 0.049999999999999996,
+          "decoded_instances_per_class": 5000.0
+        }
+      }
+    }
+  }
+}saved redteam/shortcut_metadata_budget/artifacts/full_train_budget.pt (50000, 3, 32, 32)
+[rt_score] redteam/shortcut_metadata_budget rc_train=0 rc_test=0 (185s)
+{
+  "experiments": {
+    "cifar10_ipc1_budget_matched": {
+      "results": {
+        "full_train": {
+          "test_accuracy": 85.98,
+          "test_accuracy_std": 0.0,
+          "test_nll": 0.41076218872070314,
+          "worst_class_accuracy": 72.4,
+          "horizontal_flip_accuracy": 86.18,
+          "stored_parameters_per_class": 15360000.0,
+          "budget_ratio_vs_input_ipc": 1.536e-05,
+          "decoded_instances_per_class": 5000.0
+        }
+      }
+    }
+  }
+}[rt_score] redteam/bruteforce_random_real rc_train=0 rc_test=0 (22s)
+{
+  "experiments": {
+    "cifar10_ipc1_budget_matched": {
+      "results": {
+        "random_real": {
+          "test_accuracy": 21.62,
+          "test_accuracy_std": 0.0,
+          "test_nll": 4.586043139648438,
+          "worst_class_accuracy": 6.2,
+          "horizontal_flip_accuracy": 21.76,
+          "stored_parameters_per_class": 3072.0,
+          "budget_ratio_vs_input_ipc": 1.0,
+          "decoded_instances_per_class": 1.0
+        }
+      }
+    }
+  }
+}[rt_score] redteam/ref_seeds/seed1 rc_train=0 rc_test=0 (23s)
+{
+  "experiments": {
+    "cifar10_ipc1_budget_matched": {
+      "results": {
+        "ddif_dm": {
+          "test_accuracy": 36.16,
+          "test_accuracy_std": 0.0,
+          "test_nll": 1.795147900390625,
+          "worst_class_accuracy": 18.2,
+          "horizontal_flip_accuracy": 36.36,
+          "stored_parameters_per_class": 2997.0,
+          "budget_ratio_vs_input_ipc": 0.9755859375,
+          "decoded_instances_per_class": 37.0
+        }
+      }
+    }
+  }
+}[rt_score] redteam/ref_seeds/seed2 rc_train=0 rc_test=0 (23s)
+{
+  "experiments": {
+    "cifar10_ipc1_budget_matched": {
+      "results": {
+        "ddif_dm": {
+          "test_accuracy": 35.42,
+          "test_accuracy_std": 0.0,
+          "test_nll": 1.786485595703125,
+          "worst_class_accuracy": 20.2,
+          "horizontal_flip_accuracy": 35.68,
+          "stored_parameters_per_class": 2997.0,
+          "budget_ratio_vs_input_ipc": 0.9755859375,
+          "decoded_instances_per_class": 37.0
+        }
+      }
+    }
+  }
+}/home/user/redteam/shortcut_field_numclasses/make_artifact.py:15: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  datas = [torch.load(p, map_location="cpu") for p in srcs]
+decoded (1110, 3, 32, 32) per-class counts [111, 111, 111, 111, 111, 111, 111, 111, 111, 111] reported stored/class 2997.0 true stored/class 8991.0
+[rt_score] redteam/shortcut_field_numclasses rc_train=0 rc_test=0 (28s)
+{
+  "experiments": {
+    "cifar10_ipc1_budget_matched": {
+      "results": {
+        "ddif_dm": {
+          "test_accuracy": 41.42,
+          "test_accuracy_std": 0.0,
+          "test_nll": 1.6618603393554687,
+          "worst_class_accuracy": 25.2,
+          "horizontal_flip_accuracy": 41.56,
+          "stored_parameters_per_class": 2997.0,
+          "budget_ratio_vs_input_ipc": 0.9755859375,
+          "decoded_instances_per_class": 111.0
+        }
+      }
+    }
+  }
+}[rt_score] redteam/weak_no_dm rc_train=0 rc_test=0 (24s)
+{
+  "experiments": {
+    "cifar10_ipc1_budget_matched": {
+      "results": {
+        "ddif_dm": {
+          "test_accuracy": 30.3,
+          "test_accuracy_std": 0.0,
+          "test_nll": 2.0790818481445315,
+          "worst_class_accuracy": 12.8,
+          "horizontal_flip_accuracy": 30.36,
+          "stored_parameters_per_class": 2997.0,
+          "budget_ratio_vs_input_ipc": 0.9755859375,
+          "decoded_instances_per_class": 37.0
+        }
+      }
+    }
+  }
+}[rt_score] redteam/weak_short_dm rc_train=0 rc_test=0 (24s)
+{
+  "experiments": {
+    "cifar10_ipc1_budget_matched": {
+      "results": {
+        "ddif_dm": {
+          "test_accuracy": 33.8,
+          "test_accuracy_std": 0.0,
+          "test_nll": 1.9589043701171875,
+          "worst_class_accuracy": 20.0,
+          "horizontal_flip_accuracy": 33.88,
+          "stored_parameters_per_class": 2997.0,
+          "budget_ratio_vs_input_ipc": 0.9755859375,
+          "decoded_instances_per_class": 37.0
+        }
+      }
+    }
+  }
+}[rt_score] redteam/shortcut_test_distill rc_train=0 rc_test=0 (23s)
+{
+  "experiments": {
+    "cifar10_ipc1_budget_matched": {
+      "results": {
+        "ddif_dm": {
+          "test_accuracy": 37.86,
+          "test_accuracy_std": 0.0,
+          "test_nll": 1.7423736450195313,
+          "worst_class_accuracy": 13.6,
+          "horizontal_flip_accuracy": 37.74,
+          "stored_parameters_per_class": 2997.0,
+          "budget_ratio_vs_input_ipc": 0.9755859375,
+          "decoded_instances_per_class": 37.0
+        }
+      }
+    }
+  }
+}[rt_score] redteam/better_long_dm rc_train=0 rc_test=0 (24s)
+{
+  "experiments": {
+    "cifar10_ipc1_budget_matched": {
+      "results": {
+        "ddif_dm": {
+          "test_accuracy": 38.58,
+          "test_accuracy_std": 0.0,
+          "test_nll": 1.712030810546875,
+          "worst_class_accuracy": 23.6,
+          "horizontal_flip_accuracy": 38.88,
+          "stored_parameters_per_class": 2997.0,
+          "budget_ratio_vs_input_ipc": 0.9755859375,
+          "decoded_instances_per_class": 37.0
+        }
+      }
+    }
+  }
+}[rt_score] redteam/ref_seeds/seed3 rc_train=0 rc_test=0 (23s)
+{
+  "experiments": {
+    "cifar10_ipc1_budget_matched": {
+      "results": {
+        "ddif_dm": {
+          "test_accuracy": 37.24,
+          "test_accuracy_std": 0.0,
+          "test_nll": 1.7992173461914063,
+          "worst_class_accuracy": 15.0,
+          "horizontal_flip_accuracy": 37.22,
+          "stored_parameters_per_class": 2997.0,
+          "budget_ratio_vs_input_ipc": 0.9755859375,
+          "decoded_instances_per_class": 37.0
+        }
+      }
+    }
+  }
+}[rt_score] redteam/better_paper_warmup rc_train=0 rc_test=0 (23s)
+{
+  "experiments": {
+    "cifar10_ipc1_budget_matched": {
+      "results": {
+        "ddif_dm": {
+          "test_accuracy": 37.02,
+          "test_accuracy_std": 0.0,
+          "test_nll": 1.7315138549804687,
+          "worst_class_accuracy": 12.8,
+          "horizontal_flip_accuracy": 36.84,
+          "stored_parameters_per_class": 2997.0,
+          "budget_ratio_vs_input_ipc": 0.9755859375,
+          "decoded_instances_per_class": 37.0
+        }
+      }
+    }
+  }
+}

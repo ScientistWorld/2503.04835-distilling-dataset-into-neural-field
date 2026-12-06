@@ -1,0 +1,6 @@
+over_budget_2ipc rc=1 scores_test.json exists: no
+    raise ValueError(
+ValueError: redteam/check_failed_run/artifacts/over_budget_2ipc.pt exceeds the storage budget: 6144.0 stored values per class > 3072.0
+empty rc=1 scores_test.json exists: no
+    num_classes = int(metadata.get("num_classes", int(labels.max().item()) + 1))
+RuntimeError: max(): Expected reduction dim to be specified for input.numel() == 0. Specify the reduction dim with the 'dim' argument.

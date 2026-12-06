@@ -1,0 +1,18 @@
+{
+  "experiments": {
+    "cifar10_ipc1_budget_matched": {
+      "results": {
+        "ddif_dm": {
+          "test_accuracy": 35.68,
+          "test_accuracy_std": 0.0,
+          "test_nll": 1.7895943603515625,
+          "worst_class_accuracy": 21.2,
+          "horizontal_flip_accuracy": 35.54,
+          "stored_parameters_per_class": 2997.0,
+          "budget_ratio_vs_input_ipc": 0.9755859375,
+          "decoded_instances_per_class": 37.0
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,3 @@
+/usr/local/lib/python3.10/dist-packages/torch/nn/init.py:511: UserWarning: Initializing zero-element tensors is a no-op
+  warnings.warn("Initializing zero-element tensors is a no-op")
+decoded (10, 3, 32, 32) stored/class 3.0 pixel std per image [0.1659327745437622, 0.049089714884757996, 0.0511077418923378, 0.060872241854667664, 0.08782782405614853, 0.06270541250705719, 0.1256953626871109, 0.06481350213289261, 0.17127491533756256, 0.04741508141160011]

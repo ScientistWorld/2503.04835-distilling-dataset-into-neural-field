@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/usr/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/usr/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/home/user/eval/test/evaluate.py", line 339, in <module>
+    main()
+  File "/home/user/eval/test/evaluate.py", line 329, in main
+    artifacts = load_artifacts(args)
+  File "/home/user/eval/test/evaluate.py", line 294, in load_artifacts
+    raise ValueError(
+ValueError: Missing artifact paths for train-scored methods: ghost_method. Reuse the same --artifact arguments or preserve scoring/eval_train_artifacts.json.
