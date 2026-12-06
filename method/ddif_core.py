@@ -1,9 +1,24 @@
+"""DDiF synthetic neural fields: one SIREN per decoded synthetic instance.
+
+All fields share one architecture, so their parameters are stored as stacked tensors
+and decoded in a single batched pass (mathematically identical to looping over
+independent per-field networks). ``export_state_dict`` writes the per-field
+artifact format the evaluator reads.
+"""
+
 from __future__ import annotations
 
 from math import sqrt
 
 import torch
 from torch import nn
+
+
+NUM_CLASSES = 10
+CHANNELS = 3
+IMAGE_SIZE = 32
+BUDGET_TOTAL = NUM_CLASSES * CHANNELS * IMAGE_SIZE * IMAGE_SIZE  # one input-sized image per class
+CONFIG_SCALARS = 2  # w0_initial and w0 are stored with the artifact and counted
 
 
 def coordinate_grid(height: int, width: int, device: torch.device | str) -> torch.Tensor:
@@ -13,121 +28,83 @@ def coordinate_grid(height: int, width: int, device: torch.device | str) -> torc
     return torch.stack([yy, xx], dim=-1).reshape(-1, 2)
 
 
-class Sine(nn.Module):
-    def __init__(self, w0: float = 1.0):
-        super().__init__()
-        self.w0 = w0
-
-    def forward(self, x: torch.Tensor) -> torch.Tensor:
-        return torch.sin(self.w0 * x)
+def params_per_field(dim_hidden: int, num_layers: int, dim_in: int = 2, dim_out: int = CHANNELS) -> int:
+    dims = [dim_in] + [dim_hidden] * num_layers + [dim_out]
+    return sum(dims[i + 1] * (dims[i] + 1) for i in range(len(dims) - 1))
 
 
-class SirenLayer(nn.Module):
-    def __init__(
-        self,
-        dim_in: int,
-        dim_out: int,
-        *,
-        w0: float,
-        is_first: bool,
-        activation: nn.Module | None = None,
-    ):
-        super().__init__()
-        self.linear = nn.Linear(dim_in, dim_out)
-        bound = (1.0 / dim_in) if is_first else (sqrt(6.0 / dim_in) / w0)
-        nn.init.uniform_(self.linear.weight, -bound, bound)
-        nn.init.uniform_(self.linear.bias, -bound, bound)
-        self.activation = activation if activation is not None else Sine(w0)
-
-    def forward(self, x: torch.Tensor) -> torch.Tensor:
-        return self.activation(self.linear(x))
+def max_fields_per_class(dim_hidden: int, num_layers: int, ipc: int = 1) -> int:
+    budget = ipc * BUDGET_TOTAL - CONFIG_SCALARS
+    return budget // (NUM_CLASSES * params_per_field(dim_hidden, num_layers))
 
 
-class Siren(nn.Module):
-    """SIREN neural field used by DDiF for one synthetic instance."""
+class FieldBank(nn.Module):
+    """``num_fields`` independent SIRENs (Sitzmann et al.) with identical shape."""
 
     def __init__(
         self,
+        num_fields: int,
+        dim_hidden: int = 6,
+        num_layers: int = 2,
+        w0_initial: float = 30.0,
+        w0: float = 10.0,
         dim_in: int = 2,
-        dim_hidden: int = 6,
-        dim_out: int = 3,
-        num_layers: int = 2,
-        w0_initial: float = 30.0,
-        w0: float = 10.0,
+        dim_out: int = CHANNELS,
     ):
         super().__init__()
-        layers: list[nn.Module] = []
-        for layer_idx in range(num_layers):
-            is_first = layer_idx == 0
-            layers.append(
-                SirenLayer(
-                    dim_in if is_first else dim_hidden,
-                    dim_hidden,
-                    w0=w0_initial if is_first else w0,
-                    is_first=is_first,
-                )
-            )
-        layers.append(
-            SirenLayer(
-                dim_hidden,
-                dim_out,
-                w0=w0,
-                is_first=False,
-                activation=nn.Identity(),
-            )
-        )
-        self.net = nn.Sequential(*layers)
+        self.num_fields = num_fields
+        self.dim_hidden = dim_hidden
+        self.num_layers = num_layers
+        self.w0_initial = float(w0_initial)
+        self.w0 = float(w0)
+        dims = [dim_in] + [dim_hidden] * num_layers + [dim_out]
+        self.weights = nn.ParameterList()
+        self.biases = nn.ParameterList()
+        for layer in range(num_layers + 1):
+            fan_in, fan_out = dims[layer], dims[layer + 1]
+            bound = (1.0 / fan_in) if layer == 0 else (sqrt(6.0 / fan_in) / self.w0)
+            self.weights.append(nn.Parameter(torch.empty(num_fields, fan_out, fan_in).uniform_(-bound, bound)))
+            self.biases.append(nn.Parameter(torch.empty(num_fields, fan_out).uniform_(-bound, bound)))
 
-    def forward(self, coords: torch.Tensor) -> torch.Tensor:
-        return self.net(coords)
+    def forward(self, coords: torch.Tensor, idx: torch.Tensor | None = None) -> torch.Tensor:
+        """Evaluate fields ``idx`` (default: all) at ``coords`` [P, 2] -> [k, P, dim_out]."""
+        k = self.num_fields if idx is None else int(idx.numel())
+        x = coords.unsqueeze(0).expand(k, -1, -1)
+        for layer in range(self.num_layers + 1):
+            weight = self.weights[layer] if idx is None else self.weights[layer][idx]
+            bias = self.biases[layer] if idx is None else self.biases[layer][idx]
+            x = torch.baddbmm(bias.unsqueeze(1), x, weight.transpose(1, 2))
+            if layer < self.num_layers:
+                x = torch.sin((self.w0_initial if layer == 0 else self.w0) * x)
+        return x
 
-
-class DDiFSyntheticSet(nn.Module):
-    """One neural field per decoded synthetic instance, as in DDiF."""
-
-    def __init__(
-        self,
-        num_classes: int = 10,
-        ipc: int = 1,
-        channels: int = 3,
-        image_size: int = 32,
-        dim_hidden: int = 6,
-        num_layers: int = 2,
-        w0_initial: float = 30.0,
-        w0: float = 10.0,
-        decoded_per_class: int | None = None,
-    ):
-        super().__init__()
-        probe = Siren(2, dim_hidden, channels, num_layers, w0_initial, w0)
-        self.params_per_field = sum(p.numel() for p in probe.parameters())
-        del probe
-        allowed = ipc * channels * image_size * image_size
-        self.decoded_per_class = decoded_per_class or max(1, allowed // self.params_per_field)
-        self.num_classes = num_classes
-        self.channels = channels
-        self.image_size = image_size
-        self.fields = nn.ModuleList(
-            [
-                Siren(2, dim_hidden, channels, num_layers, w0_initial, w0)
-                for _ in range(num_classes * self.decoded_per_class)
-            ]
-        )
-        labels = torch.arange(num_classes).repeat_interleave(self.decoded_per_class)
-        self.register_buffer("labels", labels.long())
+    def decode(self, size: int = IMAGE_SIZE, idx: torch.Tensor | None = None, coords: torch.Tensor | None = None) -> torch.Tensor:
+        if coords is None:
+            coords = coordinate_grid(size, size, self.weights[0].device)
+        out = self.forward(coords, idx)
+        return out.reshape(out.shape[0], size, size, -1).permute(0, 3, 1, 2)
 
     @property
-    def stored_parameters_total(self) -> int:
-        return sum(p.numel() for p in self.parameters())
+    def stored_values(self) -> int:
+        return sum(p.numel() for p in self.parameters()) + CONFIG_SCALARS
 
-    def decode(self, indices: torch.Tensor | list[int] | None = None, size: int | None = None) -> tuple[torch.Tensor, torch.Tensor]:
-        if indices is None:
-            indices_t = torch.arange(len(self.fields), device=self.labels.device)
-        else:
-            indices_t = torch.as_tensor(indices, device=self.labels.device, dtype=torch.long)
-        out_size = size or self.image_size
-        coords = coordinate_grid(out_size, out_size, self.labels.device)
-        images = []
-        for idx in indices_t.tolist():
-            image = self.fields[idx](coords).reshape(out_size, out_size, self.channels).permute(2, 0, 1)
-            images.append(image)
-        return torch.stack(images, dim=0), self.labels[indices_t]
+    def export_state_dict(self) -> dict[str, torch.Tensor]:
+        state = {}
+        for i in range(self.num_fields):
+            for layer in range(self.num_layers + 1):
+                state[f"fields.{i}.net.{layer}.linear.weight"] = self.weights[layer][i].detach().cpu().clone()
+                state[f"fields.{i}.net.{layer}.linear.bias"] = self.biases[layer][i].detach().cpu().clone()
+        return state
+
+    def field_config(self, decoded_per_class: int) -> dict:
+        return {
+            "num_classes": NUM_CLASSES,
+            "channels": CHANNELS,
+            "image_size": IMAGE_SIZE,
+            "dim_hidden": self.dim_hidden,
+            "num_layers": self.num_layers,
+            "w0_initial": self.w0_initial,
+            "w0": self.w0,
+            "decoded_per_class": decoded_per_class,
+            "coordinate_range": [-1.0, 1.0],
+        }

@@ -1,10 +1,8 @@
 #!/bin/bash
-# Run the paper's proposed method.
+# Train the paper's method (DDiF neural fields + distribution matching) and write a
+# field artifact. Defaults are the reference configuration; see method/train_ddif_dm.py.
 #
-# This script trains/runs the paper's method using code in method/.
-#
-# Usage:
-#   bash scripts/method.sh
+#   bash scripts/method.sh --seed 0 --output checkpoints/ddif_dm.pt
 
 set -e
 

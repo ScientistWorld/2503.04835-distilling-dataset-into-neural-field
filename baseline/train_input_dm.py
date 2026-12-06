@@ -1,86 +1,93 @@
+"""Input-sized ("Vanilla") distribution-matching baseline: one optimised 3x32x32 image per
+class, same DM objective as the DDiF run (fresh ConvNetD3 per iteration, 256 real images
+per class, Siamese DSA), with the original DM optimiser (SGD, lr 1.0, momentum 0.5,
+20,000 iterations)."""
+
 from __future__ import annotations
 
 import argparse
 import json
+import time
 from pathlib import Path
 
 import torch
 
+from data.augment import dsa
 from data.cifar import class_indices, load_cifar10
-from data.training_utils import random_crop_flip, sample_by_class, set_seed
-from eval.models import ConvNet
+from method.networks import ConvNet
+
+NUM_CLASSES = 10
 
 
 def train(args: argparse.Namespace) -> None:
-    set_seed(args.seed)
-    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    train_set = load_cifar10(args.data_root, train=True)
-    train_images = train_set.images.to(device)
-    train_labels = train_set.labels.to(device)
-    indices_by_class = [idx.to(device) for idx in class_indices(train_labels.cpu())]
+    torch.manual_seed(args.seed)
+    torch.cuda.manual_seed_all(args.seed)
+    torch.backends.cudnn.benchmark = True
+    device = torch.device(args.device)
+    t0 = time.time()
+    train_set = load_cifar10(args.data_root, split="train")
+    images = train_set.images.to(device)
+    by_class = [idx.to(device) for idx in class_indices(train_set.labels)]
+    n_min = min(len(idx) for idx in by_class)
+    class_idx_mat = torch.stack([idx[:n_min] for idx in by_class])
 
-    init = []
-    for cls in range(10):
-        picks = indices_by_class[cls][torch.randperm(len(indices_by_class[cls]), device=device)[: args.ipc]]
-        init.append(train_images[picks])
-    synthetic = torch.nn.Parameter(torch.cat(init, dim=0).clone())
-    labels = torch.arange(10, device=device).repeat_interleave(args.ipc)
-    optimizer = torch.optim.Adam([synthetic], lr=args.lr)
+    init = torch.cat([images[idx[torch.randperm(len(idx), device=device)[: args.ipc]]] for idx in by_class])
+    synthetic = torch.nn.Parameter(init.clone())
+    labels = torch.arange(NUM_CLASSES).repeat_interleave(args.ipc)
+    optimizer = torch.optim.SGD([synthetic], lr=args.lr, momentum=0.5)
+    rb = args.real_batch
+    groups = torch.cat([torch.arange(NUM_CLASSES).repeat_interleave(rb), labels])
+    use_dsa = args.dsa != "none"
 
     for it in range(1, args.iterations + 1):
         net = ConvNet(width=args.net_width).to(device)
-        net.eval()
-        for param in net.parameters():
-            param.requires_grad_(False)
-
-        loss = torch.zeros((), device=device)
-        for cls in range(10):
-            real = sample_by_class(train_images, indices_by_class, cls, args.real_batch)
-            syn = synthetic[labels == cls]
-            aug_seed = int(torch.randint(0, 2**30, (1,), device=device).item())
-            real_aug = random_crop_flip(real, aug_seed)
-            syn_aug = random_crop_flip(syn, aug_seed)
-            loss = loss + (net.embed(real_aug).detach().mean(0) - net.embed(syn_aug).mean(0)).pow(2).sum()
+        for p in net.parameters():
+            p.requires_grad_(False)
+        perm = torch.rand(NUM_CLASSES, n_min, device=device).argsort(dim=1)[:, :rb]
+        real = images[class_idx_mat.gather(1, perm).reshape(-1)]
+        batch = torch.cat([real, synthetic], dim=0)
+        if use_dsa:
+            batch = dsa(batch, groups, NUM_CLASSES)
+        with torch.no_grad():
+            f_real = net.embed(batch[: real.shape[0]])
+        f_syn = net.embed(batch[real.shape[0]:])
+        mean_real = f_real.view(NUM_CLASSES, rb, -1).mean(dim=1)
+        mean_syn = f_syn.view(NUM_CLASSES, args.ipc, -1).mean(dim=1)
+        loss = (mean_real - mean_syn).pow(2).sum()
         optimizer.zero_grad(set_to_none=True)
-        (loss / 10.0).backward()
+        loss.backward()
         optimizer.step()
         if it % args.log_every == 0 or it == 1:
-            print(json.dumps({"iteration": it, "dm_loss": float(loss.detach().cpu() / 10.0)}), flush=True)
+            print(json.dumps({"iteration": it, "dm_loss": float(loss.detach().cpu()), "sec": round(time.time() - t0, 1)}), flush=True)
 
     output = Path(args.output)
     output.parent.mkdir(parents=True, exist_ok=True)
-    stored = int(synthetic.numel())
     torch.save(
         {
             "images": synthetic.detach().cpu(),
-            "labels": labels.detach().cpu(),
-            "metadata": {
-                "method": "input_dm",
-                "dataset": "cifar10",
-                "ipc": args.ipc,
-                "decoded_instances_per_class": args.ipc,
-                "stored_parameters_total": stored,
-                "stored_parameters_per_class": stored / 10,
-                "input_sized_budget_per_class": args.ipc * 3 * 32 * 32,
-            },
+            "labels": labels.cpu(),
+            "metadata": {"method": "input_dm", "dataset": "cifar10", "ipc": args.ipc,
+                         "args": {k: v for k, v in vars(args).items() if isinstance(v, (int, float, str))}},
         },
         output,
     )
-    print(f"saved {output}", flush=True)
+    print(json.dumps({"saved": str(output), "sec": round(time.time() - t0, 1)}), flush=True)
 
 
-def parse_args() -> argparse.Namespace:
+def parse_args(argv=None) -> argparse.Namespace:
     parser = argparse.ArgumentParser()
     parser.add_argument("--data-root", default="data/downloads")
-    parser.add_argument("--output", default="checkpoints/input_dm_cifar10.pt")
+    parser.add_argument("--output", default="checkpoints/input_dm.pt")
+    parser.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--ipc", type=int, default=1)
-    parser.add_argument("--net-width", type=int, default=64)
-    parser.add_argument("--iterations", type=int, default=500)
-    parser.add_argument("--lr", type=float, default=0.1)
-    parser.add_argument("--real-batch", type=int, default=64)
-    parser.add_argument("--log-every", type=int, default=25)
-    return parser.parse_args()
+    parser.add_argument("--net-width", type=int, default=128)
+    parser.add_argument("--iterations", type=int, default=20000)
+    parser.add_argument("--lr", type=float, default=1.0)
+    parser.add_argument("--real-batch", type=int, default=256)
+    parser.add_argument("--dsa", default="color_crop_cutout_flip_scale_rotate")
+    parser.add_argument("--log-every", type=int, default=1000)
+    return parser.parse_args(argv)
 
 
 if __name__ == "__main__":

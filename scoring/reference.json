@@ -1,68 +1,53 @@
 {
   "experiments": {
     "cifar10_ipc1_budget_matched": {
-      "description": "CIFAR-10 IPC=1 dataset distillation under the input-sized storage budget. The paper reports CIFAR-10 Table 10 TM numbers; this workspace uses a scaled DDiF+DM run on the same dataset and budget for the core reproduction, so the reference accuracy is an orientation point rather than an exact protocol match.",
+      "description": "CIFAR-10 dataset distillation under a storage budget of one input-sized image per class (3x32x32 = 3,072 stored values per class, 30,720 in total). A fresh ConvNetD3 is trained on the decoded synthetic set (DSA augmentation, 1,000 epochs, 5 evaluator seeds) and tested on the 10,000-image CIFAR-10 test split. The budget is a pass/fail gate: an over-budget or invalid artifact is a failed run and gets the worst value of every metric. Scaled setting: the paper's CIFAR-10 numbers (Table 10) use trajectory matching with ZCA whitening; this gym distills with the paper's distribution-matching loss (the loss of its 256-resolution ImageNet results and Table 4) at the official DM settings, so `results.ddif_dm`/`results.input_dm` are this gym's measured values and the paper's TM numbers are kept under `_paper_*` keys for orientation only.",
       "weight": 1.0,
       "primary_metric": "test_accuracy",
       "metrics": {
         "test_accuracy": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "Headline utility: accuracy of a fresh classifier trained on the submitted synthetic artifact."
-        },
-        "test_accuracy_std": {
-          "higher_is_better": false,
-          "coefficient": -0.05,
-          "description": "Penalizes methods whose synthetic artifact gives unstable accuracy across evaluator training seeds."
+          "description": "Top-1 accuracy (%) on the hidden test split of a classifier trained from scratch on the decoded synthetic set, mean over 5 evaluator seeds. The paper's headline quantity."
         },
         "test_nll": {
           "higher_is_better": false,
-          "coefficient": -0.2,
-          "description": "Penalizes confidently wrong classifiers trained from artifacts that only optimize hard-label accuracy."
+          "coefficient": 0.2,
+          "description": "Mean test negative log-likelihood of the same classifiers (capped at 10.0, the value a failed run receives). Secondary: penalises synthetic sets that train confidently wrong classifiers."
         },
         "worst_class_accuracy": {
           "higher_is_better": true,
-          "coefficient": 0.35,
-          "description": "Rewards class coverage so a method cannot win by improving only easy CIFAR-10 classes."
-        },
-        "horizontal_flip_accuracy": {
-          "higher_is_better": true,
-          "coefficient": 0.25,
-          "description": "Checks label-preserving augmentation robustness for classifiers trained from the synthetic artifact."
-        },
-        "stored_parameters_per_class": {
-          "higher_is_better": false,
-          "coefficient": -0.2,
-          "description": "Machine-independent storage cost per class for the submitted artifact."
-        },
-        "budget_ratio_vs_input_ipc": {
-          "higher_is_better": false,
-          "coefficient": -0.2,
-          "description": "Penalizes artifacts that exceed the one-input-image-per-class storage budget."
-        },
-        "decoded_instances_per_class": {
-          "higher_is_better": true,
-          "coefficient": 0.05,
-          "description": "Tracks how many synthetic training instances the stored representation can decode per class."
+          "coefficient": 0.2,
+          "description": "Accuracy (%) on the hardest of the 10 classes, mean over evaluator seeds. Secondary: rewards synthetic sets that cover every class."
         }
       },
       "results": {
-        "input_dm": {
-          "type": "baseline",
-          "test_accuracy": 46.3,
-          "test_accuracy_std": 0.8,
-          "stored_parameters_per_class": 3072,
-          "budget_ratio_vs_input_ipc": 1.0,
-          "decoded_instances_per_class": 1
-        },
         "ddif_dm": {
           "type": "proposed",
-          "test_accuracy": 66.5,
-          "test_accuracy_std": 0.4,
-          "stored_parameters_per_class": 2997,
-          "budget_ratio_vs_input_ipc": 0.9756,
-          "decoded_instances_per_class": 37
+          "test_accuracy": 0.0,
+          "test_nll": 10.0,
+          "worst_class_accuracy": 0.0
+        },
+        "input_dm": {
+          "type": "baseline",
+          "test_accuracy": 0.0,
+          "test_nll": 10.0,
+          "worst_class_accuracy": 0.0
+        },
+        "_paper_ddif_tm_table10": {
+          "type": "proposed",
+          "test_accuracy": 66.5
+        },
+        "_paper_vanilla_tm_table10": {
+          "type": "baseline",
+          "test_accuracy": 46.3
         }
+      },
+      "_paper_reported": {
+        "source": "Shin et al., 'Distilling Dataset into Neural Field' (ICLR 2025), Table 10, CIFAR-10 IPC=1, trajectory matching + ZCA + DSA, ConvNetD3, 5 evaluation networks",
+        "ddif_tm": {"test_accuracy": 66.5, "test_accuracy_std": 0.4, "decoded_instances_per_class": 37, "stored_values_per_class": 2997},
+        "vanilla_tm": {"test_accuracy": 46.3, "test_accuracy_std": 0.8, "decoded_instances_per_class": 1, "stored_values_per_class": 3072},
+        "note": "Not on this gym's scale (different distillation loss and preprocessing); kept for orientation, not as targets."
       }
     }
   }
