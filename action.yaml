@@ -1,4 +1,2 @@
-action: submit
-gpus: 1
-test: false
-notes: "Red-team audit job 2: training seeds 1,2 for better_long_dm, weak_short_dm and shortcut_test_distill, scored by the no-arg hidden test"
+action: done
+notes: "Red-team audit done (REDTEAM.md). Scores track quality (better 38.6 vs ref 36.0±0.8 vs weaker 33.4). Major shortcuts: artifact metadata/decoder-config/int-dtype storage accounting (up to 86%, storage 0), hidden test rebuildable from shipped eval/train + test_batch (80.7%, in-budget +2.2pp), agent-owned data/cifar.py imported by hidden test (42.5%), storage metrics let failing methods outrank, crashes write no worst values and leave stale scores."
