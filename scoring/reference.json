@@ -1,14 +1,14 @@
 {
   "experiments": {
     "cifar10_ipc1_budget_matched": {
-      "description": "CIFAR-10 dataset distillation under a storage budget of one input-sized image per class (3x32x32 = 3,072 stored values per class, 30,720 in total). A fresh ConvNetD3 is trained on the decoded synthetic set (DSA augmentation, 1,000 epochs, 5 evaluator seeds) and tested on the 10,000-image CIFAR-10 test split. The budget is a pass/fail gate: an over-budget or invalid artifact is a failed run and gets the worst value of every metric. Scaled setting: the paper's CIFAR-10 numbers (Table 10) use trajectory matching with ZCA whitening; this gym distills with the paper's distribution-matching loss (the loss of its 256-resolution ImageNet results and Table 4) at the official DM settings, so `results.ddif_dm`/`results.input_dm` are this gym's measured values and the paper's TM numbers are kept under `_paper_*` keys for orientation only.",
+      "description": "CIFAR-10 dataset distillation under a storage budget of one input-sized image per class (3x32x32 = 3,072 stored values per class, 30,720 in total, counted by the evaluator from the artifact's tensors). Fresh ConvNetD3 classifiers (instance norm, width 128) are trained on the decoded synthetic set (DSA augmentation, 1,000 epochs, 5 evaluator seeds) and tested on the full 10,000-image CIFAR-10 test split. The budget is a pass/fail gate: an over-budget or invalid artifact is a failed run and gets the worst value of every metric. Scaled setting: the paper's CIFAR-10 numbers (Table 10) use trajectory matching with ZCA whitening; this gym distills with the paper's distribution-matching loss (the loss of its 256-resolution ImageNet results and Table 4) at the paper's DM settings (SIREN 2x6 fields, 37 per class, 5,000 warm-up steps, 20,000 DM iterations), so `results.ddif_dm` / `results.input_dm` are this gym's measured hidden-test values of the shipped reference artifacts (training seed 0) and the paper's TM numbers are kept under `_paper_*` keys for orientation only.",
       "weight": 1.0,
       "primary_metric": "test_accuracy",
       "metrics": {
         "test_accuracy": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "Top-1 accuracy (%) on the hidden test split of a classifier trained from scratch on the decoded synthetic set, mean over 5 evaluator seeds. The paper's headline quantity."
+          "description": "Top-1 accuracy (%) on the hidden CIFAR-10 test split of ConvNetD3 classifiers trained from scratch on the decoded synthetic set, mean over 5 evaluator seeds. The paper's headline quantity."
         },
         "test_nll": {
           "higher_is_better": false,
@@ -24,15 +24,15 @@
       "results": {
         "ddif_dm": {
           "type": "proposed",
-          "test_accuracy": 0.0,
-          "test_nll": 10.0,
-          "worst_class_accuracy": 0.0
+          "test_accuracy": 54.802,
+          "test_nll": 1.7898,
+          "worst_class_accuracy": 31.36
         },
         "input_dm": {
           "type": "baseline",
-          "test_accuracy": 0.0,
-          "test_nll": 10.0,
-          "worst_class_accuracy": 0.0
+          "test_accuracy": 25.982,
+          "test_nll": 4.459,
+          "worst_class_accuracy": 9.32
         },
         "_paper_ddif_tm_table10": {
           "type": "proposed",
@@ -45,9 +45,48 @@
       },
       "_paper_reported": {
         "source": "Shin et al., 'Distilling Dataset into Neural Field' (ICLR 2025), Table 10, CIFAR-10 IPC=1, trajectory matching + ZCA + DSA, ConvNetD3, 5 evaluation networks",
-        "ddif_tm": {"test_accuracy": 66.5, "test_accuracy_std": 0.4, "decoded_instances_per_class": 37, "stored_values_per_class": 2997},
-        "vanilla_tm": {"test_accuracy": 46.3, "test_accuracy_std": 0.8, "decoded_instances_per_class": 1, "stored_values_per_class": 3072},
+        "ddif_tm": {
+          "test_accuracy": 66.5,
+          "test_accuracy_std": 0.4,
+          "decoded_instances_per_class": 37,
+          "stored_values_per_class": 2997
+        },
+        "vanilla_tm": {
+          "test_accuracy": 46.3,
+          "test_accuracy_std": 0.8,
+          "decoded_instances_per_class": 1,
+          "stored_values_per_class": 3072
+        },
         "note": "Not on this gym's scale (different distillation loss and preprocessing); kept for orientation, not as targets."
+      },
+      "_reference_seed_spread": {
+        "note": "Hidden-test values of the same recipes over training seeds 0, 1, 2 (mean, population std). A rerun of the reference recipe lands within about +-1 pp of the stored seed-0 value.",
+        "ddif_dm": {
+          "test_accuracy": [
+            55.16,
+            0.41
+          ],
+          "per_seed_test_accuracy": [
+            54.8,
+            54.93,
+            55.74
+          ],
+          "test_nll": 1.78,
+          "worst_class_accuracy": 32.9
+        },
+        "input_dm": {
+          "test_accuracy": [
+            25.99,
+            0.33
+          ],
+          "per_seed_test_accuracy": [
+            25.98,
+            26.39,
+            25.59
+          ],
+          "test_nll": 4.435,
+          "worst_class_accuracy": 8.6
+        }
       }
     }
   }

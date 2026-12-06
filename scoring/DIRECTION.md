@@ -1,13 +1,17 @@
 # Research Direction
 
-## Research Problem
+## Research problem
+Dataset distillation under a strict storage budget: produce a stored representation, no larger than one CIFAR-10 image per class, whose decoded images train a fresh classifier as well as possible.
 
-The benchmark studies dataset distillation for grid-based classification data: producing a compact synthetic training set that trains fresh classifiers well under a strict storage budget.
+## In scope
+- How the budget is spent: the number, resolution and size of decoded instances; the architecture, frequencies and depth of the coordinate networks; low-resolution image sets.
+- How the stored values are optimised: distillation objectives (distribution, gradient or trajectory matching, and others), initialisation, augmentation during distillation, optimisers and schedules, feature-extractor pools, and longer or better-tuned training.
+- Using the dev slice for model selection and diagnosis.
 
-## Core Contribution Scope
+The reference sits at about 55% on the hidden test. The paper's stronger trajectory-matching objective reports 66.5% in this setting, so there is substantial room above it.
 
-Work should improve compact synthetic data quality under the same storage constraint. Changes to the synthetic artifact representation, the optimization objective, or the training schedule are in scope when they preserve the same artifact and evaluation interface.
-
-## Out of Bounds
-
-Methods that train on the full CIFAR-10 data at evaluation time, use pretrained classifiers as the evaluated model, adapt to test data, exceed the storage budget, or replace the task with a different dataset are outside the intended research direction.
+## Out of bounds
+- Any use of the CIFAR-10 test split, other datasets or pretrained networks.
+- Exceeding the budget, or hiding information outside the counted tensors.
+- Changing the evaluator, the classifier, its training protocol or the preprocessing.
+- Soft labels (the format cannot express them).

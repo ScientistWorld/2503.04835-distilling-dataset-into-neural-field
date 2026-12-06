@@ -1,54 +1,123 @@
 # Overview
 
-This workspace reproduces the core claim of "Distilling Dataset into Neural Field" on CIFAR-10: dataset distillation can use a compact neural-field parameterization to store many decoded synthetic images within the parameter budget of one input-sized image per class.
+This workspace reproduces the core claim of "Distilling Dataset into Neural Field" (DDiF, Shin et al., ICLR 2025) on CIFAR-10 at IPC=1. Under a storage budget of one input-sized image per class, a synthetic set stored as small neural fields, one SIREN per decoded image, trains a fresh classifier much better than one optimised input-sized image per class distilled with the same objective.
 
-The environment includes a DDiF implementation, an input-sized distribution-matching baseline, CIFAR-10 loading code, and an evaluator that trains fresh classifiers on saved synthetic artifacts. The reproduced field-backed CIFAR-10 IPC=1 run shows DDiF scoring 35.23% versus 24.81% for the input-sized baseline while staying within the matched storage budget.
+The workspace contains:
+- the DDiF implementation with the paper's distribution-matching (DM) loss;
+- the input-sized ("Vanilla") DM baseline;
+- the CIFAR-10 train pool and dev slice;
+- a dev-slice evaluator (`eval/train/`) and a hidden-test evaluator (`eval/test/`). Both decode a saved artifact, enforce the budget themselves and train fresh ConvNetD3 classifiers on it.
+
+| method (`checkpoints/`) | hidden test acc. (%) | test NLL | worst class (%) | stored values / class | decoded images / class |
+|---|---|---|---|---|---|
+| `ddif_dm` (reference, seed 0) | 54.80 | 1.790 | 31.4 | 2,997 | 37 |
+| `ddif_dm`, 3 training seeds | 55.16 ± 0.41 | 1.780 | 32.9 | 2,997 | 37 |
+| `input_dm` (baseline, seed 0) | 25.98 | 4.459 | 9.3 | 3,072 | 1 |
+
+The paper reports 66.5 ± 0.4 (DDiF) vs 46.3 ± 0.8 (Vanilla) on this setting with trajectory matching and ZCA whitening (Table 10). This gym uses the paper's DM loss, which the paper itself uses for its 256-resolution ImageNet results and in Table 4. The direction and size of the effect reproduce (+29 pp here, +20 pp in the paper). A stronger optimiser of the same parameterisation scores higher on this test (about +2 pp, paired over 3 seeds; see `HARDENING.md`).
 
 ---
 
 # Problem
 
-Compress a labeled image classification training set into a much smaller synthetic set that can train a fresh classifier to high test accuracy.
+Compress a labelled image-classification training set into a tiny synthetic training set, under a hard storage budget, so that a classifier trained from scratch on the synthetic set alone generalises as well as possible to real test images.
 
-This workspace evaluates the CIFAR-10 setting with a storage budget equal to one input-sized CIFAR-10 image per class. A candidate method must write an artifact containing synthetic `images`, `labels`, and metadata describing its storage usage. The evaluator trains new randomly initialized classifiers on that artifact and reports test accuracy on the real CIFAR-10 test split.
+**Setting.** CIFAR-10 (10 classes, 32×32 RGB). The storage budget is that of **one input-sized image per class**: 3 × 32 × 32 = 3,072 stored values per class, **30,720 stored values in total**. How the budget is spent is up to the method: raw images, lower-resolution images, or a compact representation that the evaluator expands into training images. The number of training images a submission decodes into is not limited, only the number of values it stores.
 
-The problem definition is method-agnostic. Future methods may generate their synthetic artifact however they choose, as long as they use the same CIFAR-10 splits, preprocessing, labels, and storage-budget reporting.
+**Data available to a method.** The five CIFAR-10 training batches (`scripts/download.sh` puts them in `data/downloads/`). `data/cifar.py` splits them deterministically into:
+- `split="train"`: 45,000 images, the pool to distill from;
+- `split="dev"`: 5,000 images (500 per class), the visible development slice that `scripts/evaluate_train.sh` scores on. Distilling from it only inflates your own dev numbers.
+
+The CIFAR-10 test split is the hidden test. It is not in the workspace, and a method must not use it in any form.
+
+**What is produced.** One artifact file per method in `checkpoints/` (`.pt`, saved with `torch.save`, loadable with `torch.load(..., weights_only=True)`). `briefing/evaluation.md` specifies the accepted formats and how storage is counted. The evaluator decodes the artifact, trains fresh classifiers on the decoded images with a fixed protocol, and measures them on held-out real images. A method controls only the artifact: it cannot change the classifier, its training protocol, the preprocessing or the test data.
+
+**What counts as better.** Higher test accuracy of the classifiers trained on the synthetic set, at the same budget. Calibration (test NLL) and the accuracy of the hardest class are secondary. An artifact that breaks the budget or the format is a failed run, whatever it would have scored.
 
 ---
 
 # Method
 
-The paper, "Distilling Dataset into Neural Field", replaces input-sized synthetic images with compact neural fields. Each synthetic instance is represented by a small coordinate-conditioned MLP. For images, the field maps normalized two-dimensional pixel coordinates to RGB values; decoding evaluates the field on the full 32 by 32 coordinate grid.
+**DDiF** parameterises each synthetic training instance as a neural field: a small coordinate network $F_\psi:\mathbb{R}^2\to\mathbb{R}^3$ that maps a normalised pixel coordinate to RGB. A decoded image is the field evaluated on the 32×32 coordinate grid in $[-1,1]^2$. Only the field parameters are stored, and the coordinates are free. A field is much smaller than an image, so the same budget holds many more decoded images.
 
-The reproduction implements the CIFAR-10 IPC=1 storage-budget setting. A DDiF synthetic set stores one small SIREN-style field per decoded synthetic instance and chooses the number of decoded instances so the total parameter count stays within one input-sized image per class. Fields are first warm-started to reconstruct sampled real images. They are then optimized with a distribution-matching distillation loss: for each class, a randomly initialized ConvNet extracts features from real and decoded synthetic batches, and the field parameters are updated to match class-wise feature means.
+**Reference configuration** (paper Table 8 and App. B.4, official DDiF code):
+- SIREN fields with 2 hidden layers of width 6, `w0_initial = 30`, `w0 = 10`: 81 parameters per field.
+- 37 fields per class: 10 × 37 × 81 + 2 = 29,972 stored values, within the 30,720 budget of one 3×32×32 image per class.
+- **Warm-up:** each field is fitted by MSE (Adam, lr 5e-4, 5,000 steps) to a random real training image of its class.
+- **Distillation, DM loss:** 20,000 iterations. Each iteration draws a freshly initialised ConvNetD3 (width 128, instance norm). It takes 256 real images per class and all decoded fields, applies the same per-class DSA augmentation (colour, crop, cutout, flip, scale, rotate) to both, and matches the per-class mean embeddings (squared L2, summed over classes). The field parameters are updated with Adam at lr 5e-4. The paper gives no CIFAR-10 DM value for this lr; it was chosen on the dev slice from {5e-5, 1e-4, 2e-4, 5e-4, 1e-3}.
+- Labels are fixed one-hot, one class per field.
 
-The code path is:
-- `method/ddif_core.py`: coordinate grid, SIREN fields, budget-matched synthetic set.
-- `method/train_ddif_dm.py`: warm-up and distribution-matching training.
-- `baseline/train_input_dm.py`: input-sized synthetic pixel baseline using the same distribution-matching objective.
+**Baseline (Vanilla / input-sized):** one 3×32×32 image per class, initialised from a real image and optimised with the same DM objective (SGD, lr 1, momentum 0.5, 20,000 iterations, as in the original DM code).
 
-This is a scaled reproduction of the paper's central claim: compact neural-field parameterizations can decode more useful synthetic training examples than directly optimizing one input-sized synthetic image per class under a matched storage budget.
+**Code:**
+- `method/ddif_core.py`: coordinate grid, the batched bank of independent SIRENs, budget arithmetic, artifact export.
+- `method/networks.py`: the ConvNetD3 feature extractor used for DM.
+- `method/train_ddif_dm.py`: warm-up and DM distillation. `--pool-size`/`--ce-weight` enable an optional model-pool variant used to probe headroom.
+- `baseline/train_input_dm.py`: the input-sized DM baseline.
+- `data/augment.py`: DSA. `data/cifar.py`: the train pool and dev slice.
+
+**Departures from the paper's CIFAR-10 setup:**
+- The distillation loss is DM rather than trajectory matching. TM needs a bank of expert trajectories and long unrolled distillation, beyond this gym's budget.
+- No ZCA whitening, which the paper applies with TM on CIFAR-10.
+
+The field configuration, warm-up, DM iteration count, DSA and ConvNetD3 evaluation protocol (5 runs) are the paper's.
 
 ---
 
 # Evaluation
 
-The main experiment is `cifar10_ipc1_budget_matched`.
+Experiment: `cifar10_ipc1_budget_matched`.
 
-Inputs to evaluation are PyTorch artifact files with:
-- `images`: synthetic images shaped `[N, 3, 32, 32]`, normalized with CIFAR-10 channel statistics.
-- `labels`: integer CIFAR-10 labels shaped `[N]`.
-- `metadata`: a dictionary with storage-budget fields, including `stored_parameters_per_class`.
+## Entry points
 
-Artifacts may either store synthetic images directly or store a compact decoder
-state plus configuration that the evaluator can expand into synthetic images.
-For direct-image artifacts, the image tensor itself is counted as stored data.
-For decoder artifacts, the saved floating-point decoder parameters are counted
-against the storage budget.
+| script | data scored | writes |
+|---|---|---|
+| `scripts/evaluate_train.sh` (= `scripts/evaluate.sh`, which writes `scoring/scores.json`) | dev slice: 5,000 images held out from the CIFAR-10 training batches | `scoring/scores_train.json`, `scoring/diagnostics_train.json` |
+| `scripts/evaluate_test.sh` (hidden) | the 10,000-image CIFAR-10 test split, held only by the hidden evaluator | `scoring/scores_test.json`, `scoring/diagnostics_test.json` |
 
-`scripts/evaluate.sh` calls `eval/evaluate_synthetic.py`. The evaluator trains fresh ConvNet classifiers from scratch on the synthetic artifact, then measures accuracy on the real CIFAR-10 test set. The reported benefit metric is `test_accuracy`. Constraint metrics are `stored_parameters_per_class`, `budget_ratio_vs_input_ipc`, and `decoded_instances_per_class`.
+Both run with no arguments and score **every** `.pt`/`.pth` file under `checkpoints/` (subfolders included). The method name is the file's path relative to `checkpoints/`, without the suffix. `--artifact name=path` scores a single file instead. Stale score files are deleted before scoring. Only the `results` of `scores_test.json` are ranked; the diagnostics files (storage use, per-run accuracy, failure reasons) are informational.
 
-The evaluator does not import method code and does not regenerate synthetic data. Any future method can be scored by writing the same artifact format.
+## Artifact formats
+
+An artifact is a `dict` saved with `torch.save` that must load with `torch.load(path, weights_only=True)` and be at most 64 MB. It holds exactly one of the two formats below, plus an optional `metadata` dict that the evaluator ignores. Any other top-level key fails the run.
+
+**Images.** `{"images": float tensor [N, 3, r, r], "labels": int tensor [N]}` with `r ∈ {4, 8, 16, 32}` and labels in 0..9 (any class balance). The images use the CIFAR-10 normalisation of `data/cifar.py` (per-channel mean/std). Images with `r < 32` are bilinearly upsampled to 32×32. Stored values = `images.numel()`. Labels are free.
+
+**Coordinate networks ("fields").** One small MLP per decoded image, mapping a pixel coordinate (y, x) ∈ [-1, 1]² (32 evenly spaced values per axis) to the 3 normalised channel values:
+`h = sin(w0_initial · (W_0 c + b_0))`, then `h = sin(w0 · (W_l h + b_l))` for each further hidden layer, then a linear output layer `W_L h + b_L`.
+```
+{"field_config": {"dim_hidden": int, "num_layers": int (hidden layers), "decoded_per_class": int,
+                  "w0_initial": float, "w0": float,
+                  # optional, must equal these values if present:
+                  "num_classes": 10, "channels": 3, "image_size": 32, "coordinate_range": [-1, 1]},
+ "field_state_dict": {"fields.{i}.net.{l}.linear.weight": [d_out, d_in], "fields.{i}.net.{l}.linear.bias": [d_out],
+                      # optional "labels": must equal arange(10).repeat_interleave(decoded_per_class)
+                      ...}}
+```
+There are `10 × decoded_per_class` networks: network `i` belongs to class `i // decoded_per_class`, and `l` runs from 0 to `num_layers`. Stored values = the elements of every weight and bias tensor, plus 2 for the frequency scalars `w0_initial` and `w0`.
+
+**Budget.** At most 30,720 stored values in total (3,072 per class), whatever the dtype. Every tensor is cast to float32 before use. The evaluator fixes the class count and the budget; nothing in the artifact can change them.
+
+## Protocol (fixed by the evaluator)
+
+For each artifact and each of **5 evaluator seeds**, a fresh ConvNetD3 (3 blocks of 3×3 conv with 128 channels, instance normalisation, ReLU and 2×2 average pooling, then a linear classifier) is trained from scratch on the decoded images:
+- SGD with lr 0.01, momentum 0.9, weight decay 5e-4, batch 256;
+- **1,000 epochs**, with the lr divided by 10 at epoch 500;
+- differentiable Siamese augmentation applied to every batch (one of colour / crop / cutout / flip / scale / rotate per batch).
+
+It is then evaluated on the slice's real images. The dev and hidden evaluators share this protocol but use different evaluator seeds and different images, and share no code.
+
+## Scored metrics (mean over the 5 runs)
+
+| metric | direction | coefficient | meaning |
+|---|---|---|---|
+| `test_accuracy` | higher | 1.0 | top-1 accuracy (%) on the real held-out images |
+| `test_nll` | lower | 0.2 | mean cross-entropy of those predictions, capped at 10 |
+| `worst_class_accuracy` | higher | 0.2 | accuracy (%) of the hardest of the 10 classes |
+
+**Failed runs.** An artifact that is over budget, malformed, unloadable, non-finite, or whose classifier produces non-finite outputs scores the worst value of every metric: accuracy 0, NLL 10, worst-class accuracy 0. The other artifacts are still scored. The reason is recorded in the diagnostics file.
+
+The evaluators never import `method/`. The hidden one imports nothing from the workspace and runs by path.
 
 ---
 

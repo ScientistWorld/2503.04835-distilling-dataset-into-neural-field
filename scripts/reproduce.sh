@@ -1,28 +1,24 @@
 #!/bin/bash
-# Reproduce the paper's results end-to-end.
+# Reproduce the paper's results end-to-end (reference configuration, training seed 0).
 #
-# This script runs inside the compute container and should call
-# scripts/baseline.sh and scripts/method.sh to run baselines and
-# the paper's method, each of which calls scripts/evaluate.sh.
+# Runs inside the compute container (GPU), working directory /home/user, after
+# scripts/download.sh has fetched CIFAR-10. Steps:
+#   1. input-sized DM baseline  -> checkpoints/input_dm.pt   (~5 min on one GPU)
+#   2. DDiF (SIREN fields) + DM -> checkpoints/ddif_dm.pt    (~6 min on one GPU)
+#   3. dev-slice scores         -> scoring/scores.json, scoring/scores_train.json
+#   4. hidden-test scores       -> scoring/scores_test.json  (only where eval/test/ is present)
 #
-# Assumes:
-#   - Container is built (environment/container.sif)
-#   - Data and models are downloaded (via scripts/download.sh)
-#   - Working directory is /home/user
-#
-# This is the "gold standard" reproduction — 
-# You do not need to run this, but keep this in good shape
-# so other agents can easily run a full loop of reproduction and get the paper's numbers.
+# Expected (hidden test, mean of 5 evaluator runs): DDiF ~55% (3 training seeds:
+# 55.16 +- 0.41), input-sized baseline ~26% (25.99 +- 0.33).
 
 set -e
 
 cd /home/user
 
-bash scripts/baseline.sh --iterations 500 --output checkpoints/input_dm_cifar10.pt
-bash scripts/method.sh --iterations 1500 --warmup-steps 1000 --width 6 \
-  --lr 0.0002 --syn-batch 37 \
-  --output checkpoints/ddif_cifar10.pt
-bash scripts/evaluate.sh \
-  --artifact input_dm=checkpoints/input_dm_cifar10.pt \
-  --artifact ddif_dm=checkpoints/ddif_cifar10.pt \
-  --num-eval 1 --epochs 160
+bash scripts/baseline.sh --seed 0 --output checkpoints/input_dm.pt
+bash scripts/method.sh --seed 0 --output checkpoints/ddif_dm.pt
+bash scripts/evaluate.sh
+bash scripts/evaluate_train.sh
+if [ -f eval/test/evaluate.py ]; then
+  bash scripts/evaluate_test.sh
+fi

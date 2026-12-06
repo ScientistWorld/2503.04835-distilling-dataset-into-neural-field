@@ -63,10 +63,9 @@ STD = torch.tensor([0.2470, 0.2435, 0.2616]).view(1, 3, 1, 1)
 HERE = Path(__file__).resolve().parent
 WORKSPACE = HERE.parents[1]
 TEST_SHA256 = "f53d8d457504f7cff4ea9e021afcf0e0ad8e24a91f3fc42091b8adef61157831"  # CIFAR-10 python test_batch
-TEST_CANDIDATES = (
-    HERE / "data" / "test_batch",
-    WORKSPACE / "data" / "downloads" / "cifar-10-batches-py" / "test_batch",
-)
+# The test split lives only next to this file (fetched by scripts/download.sh); it is
+# never looked up anywhere in the agent's workspace.
+TEST_CANDIDATES = (HERE / "data" / "test_batch",)
 
 
 class ArtifactError(Exception):

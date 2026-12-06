@@ -9,7 +9,7 @@ Paper setting reproduced here (CIFAR-10, IPC=1, budget = one 3x32x32 image per c
     initialised ConvNetD3; per class, the mean embedding of 256 real images is matched to
     the mean embedding of all decoded fields of that class, both passed through the same
     differentiable Siamese augmentation (DSA); Adam on the field parameters;
-    20,000 iterations (App. B.4).
+    20,000 iterations (App. B.4), field lr 5e-4 (chosen on the dev slice).
 
 Optional ``--pool-size > 0`` turns on a model pool of partially trained ConvNets as the
 feature extractors (an improved-DM variant used to probe the benchmark's headroom).
@@ -183,7 +183,10 @@ def parse_args(argv=None) -> argparse.Namespace:
     parser.add_argument("--warmup-steps", type=int, default=5000)
     parser.add_argument("--warmup-lr", type=float, default=5e-4)
     parser.add_argument("--iterations", type=int, default=20000)
-    parser.add_argument("--lr", type=float, default=1e-4)
+    # Adam lr of the field parameters during distillation. The paper gives no DM value for
+    # CIFAR-10; 5e-4 was chosen on the dev slice from {5e-5, 1e-4, 2e-4, 5e-4, 1e-3}
+    # (redteam/hardening/chosen_lr.json) and is the reference configuration.
+    parser.add_argument("--lr", type=float, default=5e-4)
     parser.add_argument("--real-batch", type=int, default=256)
     parser.add_argument("--syn-batch", type=int, default=0, help="0 = all decoded fields of a class")
     parser.add_argument("--dsa", default="color_crop_cutout_flip_scale_rotate", help="'none' disables augmentation")

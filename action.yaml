@@ -1,8 +1,6 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
-# Do NOT sleep, poll, or wait for jobs. The system reads this file
-# only after your turn ends.
 action: submit
 gpus: 2
 test: false
 milestone: core_claim
-notes: "Hardening job: smoke tests, paper-scale DDiF+DM reference (dev-selected lr), 3-seed reference/better/weak variants, input-sized baseline, shortcuts and old artifacts rescored on the hardened dev/hidden evaluators, no-arg hidden-test checks, final reference scoring."
+notes: "Final hardening check: rebuild reference+baseline from shipped defaults, test-split distillation probe (3 seeds), rescore reference/variants/shortcuts through final evaluators, no-arg forged/failed/loader checks, final reference scoring alone."

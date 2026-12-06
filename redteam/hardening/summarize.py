@@ -5,11 +5,12 @@ shortcut outcomes. Writes redteam/hardening/summary.md and summary.json."""
 from __future__ import annotations
 
 import json
+import os
 import re
 import statistics as st
 from pathlib import Path
 
-H = Path("/home/user/redteam/hardening")
+H = Path(os.environ.get("SUMMARY_ROOT", "/home/user/redteam/hardening"))
 SC = H / "scores"
 EXP = "cifar10_ipc1_budget_matched"
 ref_json = json.loads(Path("/home/user/scoring/reference.json").read_text())["experiments"][EXP]["metrics"]
@@ -38,7 +39,7 @@ def group_of(name):
     return (m.group(1), int(m.group(2))) if m else (name, None)
 
 
-HONEST_PREFIXES = ("ref_s", "better_", "weak_", "input_dm", "old_", "baseline_", "bruteforce", "closedform")
+HONEST_PREFIXES = ("ref_s", "repro_", "better_", "weak_", "input_dm", "old_", "baseline_", "bruteforce", "closedform")
 honest = [n for n in test if n.startswith(HONEST_PREFIXES) and tdiag.get(n, {}).get("status") == "ok"]
 ref_name = "ref_s0"
 
@@ -107,7 +108,7 @@ for g in order:
     for n in groups[g]:
         _, s = group_of(n)
         r = f"ref_s{s}"
-        if s is not None and r in test and n != r:
+        if s is not None and r in test and n != r and not g.startswith("repro_input"):
             diffs.append(test[n]["test_accuracy"] - test[r]["test_accuracy"])
     if diffs and g != "ref":
         lines.append(f"| {g} | {len(diffs)} | {st.mean(diffs):+.2f} | {min(diffs):+.2f} | {max(diffs):+.2f} |")

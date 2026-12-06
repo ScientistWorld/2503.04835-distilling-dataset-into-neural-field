@@ -1,3 +1,5 @@
+> **Historical record of an earlier iteration.** The evaluator, splits, metrics and reference described below were replaced during hardening; `HARDENING.md`, `briefing/` and `scoring/` describe the current gym.
+
 # Progress
 
 ## What Works

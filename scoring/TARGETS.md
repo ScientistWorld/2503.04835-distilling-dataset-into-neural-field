@@ -2,15 +2,18 @@
 
 ## cifar10_ipc1_budget_matched
 
-Primary target:
-- `test_accuracy`: higher is better. Measures how well a fresh classifier trained on the synthetic artifact generalizes to CIFAR-10 test images.
+Scored (the `results` of `scoring/scores_test.json`; coefficients from `scoring/reference.json`):
 
-Constraint targets:
-- `test_nll`: lower is better. Penalizes classifiers that achieve accuracy by making brittle or overconfident predictions.
-- `worst_class_accuracy`: higher is better. Ensures the synthetic artifact covers all CIFAR-10 classes rather than only easy classes.
-- `horizontal_flip_accuracy`: higher is better. Checks robustness to a label-preserving image transformation.
-- `budget_ratio_vs_input_ipc`: lower is better, and values at or below 1.0 satisfy the main storage budget.
-- `stored_parameters_per_class`: lower is better under matched accuracy, and must be reported for every artifact.
-- `decoded_instances_per_class`: reported to show how many trainable examples the stored representation provides to the evaluator.
+| metric | direction | coefficient | reference (hidden test) | input-sized baseline |
+|---|---|---|---|---|
+| `test_accuracy` (%) | higher is better | 1.0 | 54.80 | 25.98 |
+| `test_nll` | lower is better | 0.2 | 1.790 | 4.459 |
+| `worst_class_accuracy` (%) | higher is better | 0.2 | 31.36 | 9.32 |
 
-Run with `scripts/evaluate.sh --artifact <method_name>=<artifact.pt>`.
+- **Benefit:** `test_accuracy`, the accuracy of fresh ConvNetD3 classifiers trained only on the decoded synthetic set and tested on the real CIFAR-10 test split. It is the mean of 5 evaluator runs.
+- **Coverage and calibration:** `test_nll` and `worst_class_accuracy` (same runs).
+- **Constraint (pass/fail gate):** storage of at most 3,072 values per class (30,720 in total), counted by the evaluator from the artifact's tensors in any dtype. An artifact over budget, malformed, unloadable or non-finite is a failed run and gets accuracy 0, NLL 10 and worst-class accuracy 0.
+
+Unscored, in `scoring/diagnostics_test.json`: stored values per class, decoded images per class, per-run accuracies and their standard deviation, and failure reasons.
+
+Run `bash scripts/evaluate_train.sh` (dev slice) to score every artifact in `checkpoints/`. The hidden test runs `bash scripts/evaluate_test.sh` with no arguments.
