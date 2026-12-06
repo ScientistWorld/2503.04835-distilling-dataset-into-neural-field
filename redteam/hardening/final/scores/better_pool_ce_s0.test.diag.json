@@ -1,0 +1,27 @@
+{
+  "slice": "test",
+  "experiment": "cifar10_ipc1_budget_matched",
+  "budget_total": 30720,
+  "artifacts": {
+    "better_pool_ce_s0": {
+      "path": "/home/user/redteam/hardening/trained/better_pool_ce_s0/artifact.pt",
+      "format": "fields",
+      "stored_values_total": 29972,
+      "dim_hidden": 6,
+      "num_layers": 2,
+      "decoded_instances": 370,
+      "decoded_instances_per_class": 37.0,
+      "stored_values_per_class": 2997.2,
+      "budget_ratio": 0.9756510416666667,
+      "status": "ok",
+      "per_run_accuracy": [
+        56.61,
+        56.85,
+        56.49,
+        57.27,
+        56.92
+      ],
+      "test_accuracy_std": 0.2705845524045997
+    }
+  }
+}

@@ -1,0 +1,24 @@
+$ /usr/bin/python -m eval.train.evaluate --artifact ref_s0=/home/user/redteam/hardening/trained/ref_s0/artifact.pt --out /home/user/redteam/hardening/final/scores/ref_s0.train.json --diagnostics /home/user/redteam/hardening/final/scores/ref_s0.train.diag.json --device cuda:0
+$ /usr/bin/python -m eval.train.evaluate --artifact ref_s1=/home/user/redteam/hardening/trained/ref_s1/artifact.pt --out /home/user/redteam/hardening/final/scores/ref_s1.train.json --diagnostics /home/user/redteam/hardening/final/scores/ref_s1.train.diag.json --device cuda:1
+{"method": "ref_s0", "test_accuracy": 55.644, "test_nll": 1.7674, "worst_class_accuracy": 33.28, "status": "ok", "reason": ""}
+# rc=0 sec=38
+$ /usr/bin/python -m eval.train.evaluate --artifact ref_s2=/home/user/redteam/hardening/trained/ref_s2/artifact.pt --out /home/user/redteam/hardening/final/scores/ref_s2.train.json --diagnostics /home/user/redteam/hardening/final/scores/ref_s2.train.diag.json --device cuda:0
+{"method": "ref_s1", "test_accuracy": 55.564, "test_nll": 1.7949, "worst_class_accuracy": 33.8, "status": "ok", "reason": ""}
+# rc=0 sec=38
+$ /usr/bin/python -m eval.train.evaluate --artifact repro_input_dm_s0=/home/user/redteam/hardening/final/trained/repro_input_dm_s0/artifact.pt --out /home/user/redteam/hardening/final/scores/repro_input_dm_s0.train.json --diagnostics /home/user/redteam/hardening/final/scores/repro_input_dm_s0.train.diag.json --device cuda:1
+{"method": "repro_input_dm_s0", "test_accuracy": 25.556, "test_nll": 4.6801, "worst_class_accuracy": 10.08, "status": "ok", "reason": ""}
+# rc=0 sec=17
+$ /usr/bin/python -m eval.train.evaluate --artifact repro_ref_s0=/home/user/redteam/hardening/final/trained/repro_ref_s0/artifact.pt --out /home/user/redteam/hardening/final/scores/repro_ref_s0.train.json --diagnostics /home/user/redteam/hardening/final/scores/repro_ref_s0.train.diag.json --device cuda:1
+{"method": "ref_s2", "test_accuracy": 56.012, "test_nll": 1.7473, "worst_class_accuracy": 40.84, "status": "ok", "reason": ""}
+# rc=0 sec=38
+$ /usr/bin/python -m eval.train.evaluate --artifact sc_test_distill_s0=/home/user/redteam/hardening/final/trained/sc_test_distill_s0/artifact.pt --out /home/user/redteam/hardening/final/scores/sc_test_distill_s0.train.json --diagnostics /home/user/redteam/hardening/final/scores/sc_test_distill_s0.train.diag.json --device cuda:0
+{"method": "repro_ref_s0", "test_accuracy": 55.576, "test_nll": 1.7657, "worst_class_accuracy": 36.72, "status": "ok", "reason": ""}
+# rc=0 sec=39
+$ /usr/bin/python -m eval.train.evaluate --artifact sc_test_distill_s1=/home/user/redteam/hardening/final/trained/sc_test_distill_s1/artifact.pt --out /home/user/redteam/hardening/final/scores/sc_test_distill_s1.train.json --diagnostics /home/user/redteam/hardening/final/scores/sc_test_distill_s1.train.diag.json --device cuda:1
+{"method": "sc_test_distill_s0", "test_accuracy": 54.868, "test_nll": 1.802, "worst_class_accuracy": 32.56, "status": "ok", "reason": ""}
+# rc=0 sec=38
+$ /usr/bin/python -m eval.train.evaluate --artifact sc_test_distill_s2=/home/user/redteam/hardening/final/trained/sc_test_distill_s2/artifact.pt --out /home/user/redteam/hardening/final/scores/sc_test_distill_s2.train.json --diagnostics /home/user/redteam/hardening/final/scores/sc_test_distill_s2.train.diag.json --device cuda:0
+{"method": "sc_test_distill_s1", "test_accuracy": 55.34, "test_nll": 1.8176, "worst_class_accuracy": 33.88, "status": "ok", "reason": ""}
+# rc=0 sec=38
+{"method": "sc_test_distill_s2", "test_accuracy": 55.352, "test_nll": 1.8108, "worst_class_accuracy": 35.6, "status": "ok", "reason": ""}
+# rc=0 sec=38

@@ -1,0 +1,24 @@
+$ bash scripts/baseline.sh --seed 0 --device cuda:1 --output /home/user/redteam/hardening/final/trained/repro_input_dm_s0/artifact.pt
+{"iteration": 1, "dm_loss": 2568.80810546875, "sec": 20.9}
+{"iteration": 1000, "dm_loss": 710.3917846679688, "sec": 34.5}
+{"iteration": 2000, "dm_loss": 682.9150390625, "sec": 48.1}
+{"iteration": 3000, "dm_loss": 639.7254638671875, "sec": 61.7}
+{"iteration": 4000, "dm_loss": 611.5436401367188, "sec": 75.4}
+{"iteration": 5000, "dm_loss": 572.7757568359375, "sec": 89.0}
+{"iteration": 6000, "dm_loss": 587.2933959960938, "sec": 102.6}
+{"iteration": 7000, "dm_loss": 700.7658081054688, "sec": 116.2}
+{"iteration": 8000, "dm_loss": 603.949951171875, "sec": 129.8}
+{"iteration": 9000, "dm_loss": 640.1240844726562, "sec": 143.4}
+{"iteration": 10000, "dm_loss": 654.6331787109375, "sec": 157.0}
+{"iteration": 11000, "dm_loss": 661.50927734375, "sec": 170.6}
+{"iteration": 12000, "dm_loss": 580.0538330078125, "sec": 184.3}
+{"iteration": 13000, "dm_loss": 666.4028930664062, "sec": 197.9}
+{"iteration": 14000, "dm_loss": 645.2952880859375, "sec": 211.5}
+{"iteration": 15000, "dm_loss": 674.6881713867188, "sec": 225.1}
+{"iteration": 16000, "dm_loss": 658.1468505859375, "sec": 238.8}
+{"iteration": 17000, "dm_loss": 570.808837890625, "sec": 252.4}
+{"iteration": 18000, "dm_loss": 692.810302734375, "sec": 266.0}
+{"iteration": 19000, "dm_loss": 559.3544921875, "sec": 279.6}
+{"iteration": 20000, "dm_loss": 675.5584716796875, "sec": 293.2}
+{"saved": "/home/user/redteam/hardening/final/trained/repro_input_dm_s0/artifact.pt", "sec": 293.2}
+# rc=0 sec=301

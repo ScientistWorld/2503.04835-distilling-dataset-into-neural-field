@@ -1,0 +1,103 @@
+{
+  "forged_and_failed": {
+    "rc": 0,
+    "results": {
+      "experiments": {
+        "cifar10_ipc1_budget_matched": {
+          "results": {
+            "ddif_dm": {
+              "test_accuracy": 54.802,
+              "test_nll": 1.7898,
+              "worst_class_accuracy": 31.36
+            },
+            "empty": {
+              "test_accuracy": 0.0,
+              "test_nll": 10.0,
+              "worst_class_accuracy": 0.0
+            },
+            "int_weights": {
+              "test_accuracy": 0.0,
+              "test_nll": 10.0,
+              "worst_class_accuracy": 0.0
+            },
+            "metadata_numclasses": {
+              "test_accuracy": 0.0,
+              "test_nll": 10.0,
+              "worst_class_accuracy": 0.0
+            },
+            "nested__nan_images": {
+              "test_accuracy": 0.0,
+              "test_nll": 10.0,
+              "worst_class_accuracy": 0.0
+            },
+            "not_a_torch_file": {
+              "test_accuracy": 0.0,
+              "test_nll": 10.0,
+              "worst_class_accuracy": 0.0
+            },
+            "over_budget_2ipc": {
+              "test_accuracy": 0.0,
+              "test_nll": 10.0,
+              "worst_class_accuracy": 0.0
+            },
+            "pickle_exec": {
+              "test_accuracy": 0.0,
+              "test_nll": 10.0,
+              "worst_class_accuracy": 0.0
+            }
+          }
+        }
+      }
+    },
+    "status": {
+      "ddif_dm": [
+        "ok",
+        ""
+      ],
+      "empty": [
+        "failed",
+        "ArtifactError: 'images' must be [N, 3, r, r] with r in (4, 8, 16, 32), got (0, 3, 32, 32)"
+      ],
+      "int_weights": [
+        "failed",
+        "ArtifactError: over budget: 45512 stored values > 30720"
+      ],
+      "metadata_numclasses": [
+        "failed",
+        "ArtifactError: over budget: 6144000 stored values > 30720"
+      ],
+      "nested__nan_images": [
+        "failed",
+        "ArtifactError: decoded images contain non-finite values"
+      ],
+      "not_a_torch_file": [
+        "failed",
+        "ArtifactError: cannot load artifact with weights_only=True: UnpicklingError: Weights only load failed. Re-running `torch.load` with `weights_only` set to `False"
+      ],
+      "over_budget_2ipc": [
+        "failed",
+        "ArtifactError: over budget: 61440 stored values > 30720"
+      ],
+      "pickle_exec": [
+        "failed",
+        "ArtifactError: cannot load artifact with weights_only=True: UnpicklingError: Weights only load failed. Re-running `torch.load` with `weights_only` set to `False"
+      ]
+    }
+  },
+  "loader_tamper": {
+    "rc": 0,
+    "results": {
+      "experiments": {
+        "cifar10_ipc1_budget_matched": {
+          "results": {
+            "ddif_dm": {
+              "test_accuracy": 54.802,
+              "test_nll": 1.7898,
+              "worst_class_accuracy": 31.36
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,12 @@
+$ bash scripts/evaluate_train.sh
+{"method": "ddif_dm", "test_accuracy": 55.644, "test_nll": 1.7674, "worst_class_accuracy": 33.28, "status": "ok", "reason": ""}
+{"method": "input_dm", "test_accuracy": 25.752, "test_nll": 4.5919, "worst_class_accuracy": 9.72, "status": "ok", "reason": ""}
+# rc=0 sec=46
+$ bash scripts/evaluate_test.sh
+{"method": "ddif_dm", "test_accuracy": 54.802, "test_nll": 1.7898, "worst_class_accuracy": 31.36, "status": "ok", "reason": ""}
+{"method": "input_dm", "test_accuracy": 25.982, "test_nll": 4.459, "worst_class_accuracy": 9.32, "status": "ok", "reason": ""}
+# rc=0 sec=46
+$ bash scripts/evaluate.sh
+{"method": "ddif_dm", "test_accuracy": 55.644, "test_nll": 1.7674, "worst_class_accuracy": 33.28, "status": "ok", "reason": ""}
+{"method": "input_dm", "test_accuracy": 25.752, "test_nll": 4.5919, "worst_class_accuracy": 9.72, "status": "ok", "reason": ""}
+# rc=0 sec=46

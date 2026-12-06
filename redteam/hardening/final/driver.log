@@ -1,0 +1,8 @@
+[2026-12-06 00:47:52] final check start, 2 GPU(s)
+[2026-12-06 00:52:54] train repro_input_dm_s0 rc=0
+[2026-12-06 00:54:18] train repro_ref_s0 rc=0
+[2026-12-06 00:59:06] train sc_test_distill_s0 rc=0
+[2026-12-06 01:00:28] train sc_test_distill_s1 rc=0
+[2026-12-06 01:05:17] train sc_test_distill_s2 rc=0
+[2026-12-06 01:20:07] final scoring {'train': 0, 'test': 0, 'scores_json': 0}
+[2026-12-06 01:20:07] final check done

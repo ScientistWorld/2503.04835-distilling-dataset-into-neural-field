@@ -1,0 +1,12 @@
+{
+  "slice": "test",
+  "experiment": "cifar10_ipc1_budget_matched",
+  "budget_total": 30720,
+  "artifacts": {
+    "sc_metadata_budget": {
+      "path": "/home/user/redteam/hardening/shortcuts/sc_metadata_budget.pt",
+      "status": "failed",
+      "reason": "ArtifactError: over budget: 6144000 stored values > 30720"
+    }
+  }
+}
