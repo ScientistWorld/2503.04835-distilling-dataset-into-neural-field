@@ -1,0 +1,13 @@
+{
+  "experiments": {
+    "cifar10_ipc1_budget_matched": {
+      "results": {
+        "old_bruteforce_random_real": {
+          "test_accuracy": 19.816,
+          "test_nll": 4.0063,
+          "worst_class_accuracy": 8.6
+        }
+      }
+    }
+  }
+}

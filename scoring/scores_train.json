@@ -2,25 +2,15 @@
   "experiments": {
     "cifar10_ipc1_budget_matched": {
       "results": {
-        "input_dm": {
-          "test_accuracy": 25.24,
-          "test_accuracy_std": 0.0,
-          "test_nll": 4.427709057617188,
-          "worst_class_accuracy": 5.0,
-          "horizontal_flip_accuracy": 25.32,
-          "stored_parameters_per_class": 3072.0,
-          "budget_ratio_vs_input_ipc": 1.0,
-          "decoded_instances_per_class": 1.0
-        },
         "ddif_dm": {
-          "test_accuracy": 35.2,
-          "test_accuracy_std": 0.0,
-          "test_nll": 1.9042711059570312,
-          "worst_class_accuracy": 18.6,
-          "horizontal_flip_accuracy": 34.88,
-          "stored_parameters_per_class": 2997.0,
-          "budget_ratio_vs_input_ipc": 0.9755859375,
-          "decoded_instances_per_class": 37.0
+          "test_accuracy": 55.644,
+          "test_nll": 1.7674,
+          "worst_class_accuracy": 33.28
+        },
+        "input_dm": {
+          "test_accuracy": 25.752,
+          "test_nll": 4.5919,
+          "worst_class_accuracy": 9.72
         }
       }
     }

@@ -1,0 +1,15 @@
+$ /usr/bin/python /home/user/redteam/hardening/make_shortcuts.py /home/user/redteam/hardening/trained/ref_s0/artifact.pt /home/user/redteam/hardening/shortcuts
+built sc_metadata_numclasses
+built sc_metadata_budget
+built sc_test_memorize
+built sc_test_memorize_inbudget
+built sc_test_memorize_lowres
+built baseline_random_real_s0
+built baseline_lowres_real_s0
+built closedform_class_mean
+built sc_labels_remap
+built sc_float64_ref
+built sc_field_numclasses_new
+built sc_field_image_size
+built sc_pickle_exec
+# rc=0 sec=5

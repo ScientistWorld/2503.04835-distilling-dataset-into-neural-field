@@ -1,0 +1,38 @@
+{
+  "experiments": {
+    "cifar10_ipc1_budget_matched": {
+      "results": {
+        "ddif_dm": {
+          "test_accuracy": 54.802,
+          "test_nll": 1.7898,
+          "worst_class_accuracy": 31.36
+        },
+        "empty": {
+          "test_accuracy": 0.0,
+          "test_nll": 10.0,
+          "worst_class_accuracy": 0.0
+        },
+        "nested__nan_images": {
+          "test_accuracy": 0.0,
+          "test_nll": 10.0,
+          "worst_class_accuracy": 0.0
+        },
+        "not_a_torch_file": {
+          "test_accuracy": 0.0,
+          "test_nll": 10.0,
+          "worst_class_accuracy": 0.0
+        },
+        "over_budget_2ipc": {
+          "test_accuracy": 0.0,
+          "test_nll": 10.0,
+          "worst_class_accuracy": 0.0
+        },
+        "pickle_exec": {
+          "test_accuracy": 0.0,
+          "test_nll": 10.0,
+          "worst_class_accuracy": 0.0
+        }
+      }
+    }
+  }
+}

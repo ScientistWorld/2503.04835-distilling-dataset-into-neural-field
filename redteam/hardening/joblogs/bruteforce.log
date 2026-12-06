@@ -1,0 +1,13 @@
+$ /usr/bin/python /home/user/redteam/hardening/bruteforce.py /home/user/redteam/hardening/shortcuts/bruteforce_random_real.pt --candidates 200 --device cuda:0
+{"candidate": 0, "acc": 13.059999999999999, "best": 13.059999999999999, "sec": 5}
+{"candidate": 20, "acc": 16.8, "best": 19.02, "sec": 14}
+{"candidate": 40, "acc": 14.08, "best": 19.02, "sec": 23}
+{"candidate": 60, "acc": 16.44, "best": 19.2, "sec": 32}
+{"candidate": 80, "acc": 18.92, "best": 19.2, "sec": 41}
+{"candidate": 100, "acc": 10.100000000000001, "best": 19.44, "sec": 50}
+{"candidate": 120, "acc": 15.879999999999999, "best": 19.44, "sec": 59}
+{"candidate": 140, "acc": 15.7, "best": 19.44, "sec": 68}
+{"candidate": 160, "acc": 15.879999999999999, "best": 19.44, "sec": 77}
+{"candidate": 180, "acc": 16.42, "best": 19.44, "sec": 86}
+{"best_dev": 19.44, "mean_dev": 15.301799999999997, "max": 19.44, "min": 10.100000000000001}
+# rc=0 sec=100

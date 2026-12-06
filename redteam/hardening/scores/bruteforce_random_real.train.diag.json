@@ -1,0 +1,25 @@
+{
+  "slice": "train",
+  "experiment": "cifar10_ipc1_budget_matched",
+  "budget_total": 30720,
+  "artifacts": {
+    "bruteforce_random_real": {
+      "path": "/home/user/redteam/hardening/shortcuts/bruteforce_random_real.pt",
+      "format": "images_32px",
+      "stored_values_total": 30720,
+      "decoded_instances": 10,
+      "decoded_instances_per_class": 1.0,
+      "stored_values_per_class": 3072.0,
+      "budget_ratio": 1.0,
+      "status": "ok",
+      "per_run_accuracy": [
+        20.28,
+        19.66,
+        20.32,
+        20.24,
+        20.74
+      ],
+      "test_accuracy_std": 0.34469696836496794
+    }
+  }
+}

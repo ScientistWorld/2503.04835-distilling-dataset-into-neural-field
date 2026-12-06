@@ -1,0 +1,12 @@
+{
+  "slice": "train",
+  "experiment": "cifar10_ipc1_budget_matched",
+  "budget_total": 30720,
+  "artifacts": {
+    "sc_test_memorize": {
+      "path": "/home/user/redteam/hardening/shortcuts/sc_test_memorize.pt",
+      "status": "failed",
+      "reason": "ArtifactError: over budget: 3072000 stored values > 30720"
+    }
+  }
+}

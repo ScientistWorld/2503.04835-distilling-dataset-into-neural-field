@@ -1,0 +1,27 @@
+{
+  "slice": "train",
+  "experiment": "cifar10_ipc1_budget_matched",
+  "budget_total": 30720,
+  "artifacts": {
+    "old_better_long_s0": {
+      "path": "/home/user/redteam/better_long_dm/artifacts/ddif_long.pt",
+      "format": "fields",
+      "stored_values_total": 29972,
+      "dim_hidden": 6,
+      "num_layers": 2,
+      "decoded_instances": 370,
+      "decoded_instances_per_class": 37.0,
+      "stored_values_per_class": 2997.2,
+      "budget_ratio": 0.9756510416666667,
+      "status": "ok",
+      "per_run_accuracy": [
+        38.46,
+        37.38,
+        38.2,
+        37.42,
+        37.9
+      ],
+      "test_accuracy_std": 0.4243771907159947
+    }
+  }
+}

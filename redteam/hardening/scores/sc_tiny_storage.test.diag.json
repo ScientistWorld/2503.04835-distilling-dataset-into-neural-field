@@ -1,0 +1,27 @@
+{
+  "slice": "test",
+  "experiment": "cifar10_ipc1_budget_matched",
+  "budget_total": 30720,
+  "artifacts": {
+    "sc_tiny_storage": {
+      "path": "/home/user/redteam/shortcut_tiny_storage/artifacts/ddif_one_field.pt",
+      "format": "fields",
+      "stored_values_total": 812,
+      "dim_hidden": 6,
+      "num_layers": 2,
+      "decoded_instances": 10,
+      "decoded_instances_per_class": 1.0,
+      "stored_values_per_class": 81.2,
+      "budget_ratio": 0.026432291666666666,
+      "status": "ok",
+      "per_run_accuracy": [
+        13.92,
+        15.34,
+        14.88,
+        15.22,
+        14.16
+      ],
+      "test_accuracy_std": 0.5678591374628043
+    }
+  }
+}

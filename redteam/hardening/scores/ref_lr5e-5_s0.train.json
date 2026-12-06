@@ -1,0 +1,13 @@
+{
+  "experiments": {
+    "cifar10_ipc1_budget_matched": {
+      "results": {
+        "ref_lr5e-5_s0": {
+          "test_accuracy": 53.376,
+          "test_nll": 1.8972,
+          "worst_class_accuracy": 34.2
+        }
+      }
+    }
+  }
+}

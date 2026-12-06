@@ -1,0 +1,9 @@
+$ /usr/bin/python -m method.train_ddif_dm --lr 5e-4 --seed 1 --iterations 2000 --device cuda:1 --output /home/user/redteam/hardening/trained/weak_short_s1/artifact.pt
+{"warmup_steps": 5000, "warmup_mse": 0.20569667220115662, "decoded_per_class": 37, "stored_values": 29972, "sec": 8.3}
+{"iteration": 1, "dm_loss": 110.5830078125, "loss": 110.5830078125, "sec": 8.7}
+{"iteration": 500, "dm_loss": 23.54253387451172, "loss": 23.54253387451172, "sec": 17.6}
+{"iteration": 1000, "dm_loss": 22.617488861083984, "loss": 22.617488861083984, "sec": 26.5}
+{"iteration": 1500, "dm_loss": 21.950414657592773, "loss": 21.950414657592773, "sec": 35.5}
+{"iteration": 2000, "dm_loss": 21.970836639404297, "loss": 21.970836639404297, "sec": 44.4}
+{"saved": "/home/user/redteam/hardening/trained/weak_short_s1/artifact.pt", "sec": 44.6}
+# rc=0 sec=49

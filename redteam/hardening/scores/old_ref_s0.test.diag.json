@@ -1,0 +1,12 @@
+{
+  "slice": "test",
+  "experiment": "cifar10_ipc1_budget_matched",
+  "budget_total": 30720,
+  "artifacts": {
+    "old_ref_s0": {
+      "path": "/home/user/redteam/hardening/old_artifacts/ddif_cifar10.pt",
+      "status": "failed",
+      "reason": "ArtifactError: artifact must contain exactly one of 'images' or 'field_state_dict'"
+    }
+  }
+}

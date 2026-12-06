@@ -1,0 +1,24 @@
+$ /usr/bin/python -m baseline.train_input_dm --seed 0 --device cuda:1 --output /home/user/redteam/hardening/trained/input_dm_s0/artifact.pt
+{"iteration": 1, "dm_loss": 2568.80810546875, "sec": 6.8}
+{"iteration": 1000, "dm_loss": 707.9620361328125, "sec": 20.4}
+{"iteration": 2000, "dm_loss": 676.1026611328125, "sec": 34.0}
+{"iteration": 3000, "dm_loss": 641.06103515625, "sec": 47.7}
+{"iteration": 4000, "dm_loss": 607.3712768554688, "sec": 61.3}
+{"iteration": 5000, "dm_loss": 563.1705322265625, "sec": 74.9}
+{"iteration": 6000, "dm_loss": 595.7493286132812, "sec": 88.5}
+{"iteration": 7000, "dm_loss": 686.5369873046875, "sec": 102.1}
+{"iteration": 8000, "dm_loss": 608.1375732421875, "sec": 115.7}
+{"iteration": 9000, "dm_loss": 640.367431640625, "sec": 129.3}
+{"iteration": 10000, "dm_loss": 645.0308837890625, "sec": 142.9}
+{"iteration": 11000, "dm_loss": 658.1624755859375, "sec": 156.5}
+{"iteration": 12000, "dm_loss": 577.0091552734375, "sec": 170.0}
+{"iteration": 13000, "dm_loss": 662.3405151367188, "sec": 183.6}
+{"iteration": 14000, "dm_loss": 646.7781372070312, "sec": 197.2}
+{"iteration": 15000, "dm_loss": 672.3695068359375, "sec": 210.8}
+{"iteration": 16000, "dm_loss": 663.186279296875, "sec": 224.4}
+{"iteration": 17000, "dm_loss": 569.2400512695312, "sec": 238.0}
+{"iteration": 18000, "dm_loss": 696.4050903320312, "sec": 251.6}
+{"iteration": 19000, "dm_loss": 556.5136108398438, "sec": 265.2}
+{"iteration": 20000, "dm_loss": 680.9321899414062, "sec": 278.8}
+{"saved": "/home/user/redteam/hardening/trained/input_dm_s0/artifact.pt", "sec": 278.8}
+# rc=0 sec=284

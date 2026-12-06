@@ -1,0 +1,71 @@
+$ /usr/bin/python -m method.train_ddif_dm --iterations 20 --warmup-steps 20 --log-every 5 --device cuda:0 --output /home/user/redteam/hardening/smoke/ddif.pt
+{"warmup_steps": 20, "warmup_mse": 0.9587926268577576, "decoded_per_class": 37, "stored_values": 29972, "sec": 12.8}
+{"iteration": 1, "dm_loss": 329.041015625, "loss": 329.041015625, "sec": 17.4}
+{"iteration": 5, "dm_loss": 523.12158203125, "loss": 523.12158203125, "sec": 17.6}
+{"iteration": 10, "dm_loss": 247.01632690429688, "loss": 247.01632690429688, "sec": 17.7}
+{"iteration": 15, "dm_loss": 334.7476501464844, "loss": 334.7476501464844, "sec": 17.8}
+{"iteration": 20, "dm_loss": 211.59671020507812, "loss": 211.59671020507812, "sec": 17.9}
+{"saved": "/home/user/redteam/hardening/smoke/ddif.pt", "sec": 18.1}
+# rc=0 sec=24
+$ /usr/bin/python -m method.train_ddif_dm --iterations 6 --warmup-steps 3 --pool-size 2 --pool-refresh 2 --ce-weight 0.5 --log-every 1 --device cuda:0 --output /home/user/redteam/hardening/smoke/ddif_pool.pt
+{"warmup_steps": 3, "warmup_mse": 0.9989258050918579, "decoded_per_class": 37, "stored_values": 29972, "sec": 4.5}
+{"iteration": 1, "dm_loss": 394.3446044921875, "loss": 405.9150085449219, "sec": 5.8}
+{"iteration": 2, "dm_loss": 253.67849731445312, "loss": 265.3208312988281, "sec": 5.8}
+{"iteration": 3, "dm_loss": 276.66046142578125, "loss": 288.36822509765625, "sec": 5.8}
+{"iteration": 4, "dm_loss": 250.2882843017578, "loss": 261.96209716796875, "sec": 5.9}
+{"iteration": 5, "dm_loss": 348.59991455078125, "loss": 360.32452392578125, "sec": 5.9}
+{"iteration": 6, "dm_loss": 383.0218505859375, "loss": 394.7891540527344, "sec": 5.9}
+{"saved": "/home/user/redteam/hardening/smoke/ddif_pool.pt", "sec": 6.1}
+# rc=0 sec=11
+$ /usr/bin/python -m method.train_ddif_dm --iterations 3 --warmup-steps 3 --syn-batch 8 --dsa none --device cuda:0 --output /home/user/redteam/hardening/smoke/ddif_sub.pt
+{"warmup_steps": 3, "warmup_mse": 0.9989258050918579, "decoded_per_class": 37, "stored_values": 29972, "sec": 4.5}
+{"iteration": 1, "dm_loss": 412.08294677734375, "loss": 412.08294677734375, "sec": 4.9}
+{"saved": "/home/user/redteam/hardening/smoke/ddif_sub.pt", "sec": 5.1}
+# rc=0 sec=10
+$ /usr/bin/python -m baseline.train_input_dm --iterations 20 --log-every 5 --device cuda:0 --output /home/user/redteam/hardening/smoke/input.pt
+{"iteration": 1, "dm_loss": 2568.80810546875, "sec": 4.9}
+{"iteration": 5, "dm_loss": 1562.07373046875, "sec": 5.0}
+{"iteration": 10, "dm_loss": 1169.821533203125, "sec": 5.0}
+{"iteration": 15, "dm_loss": 1122.66845703125, "sec": 5.1}
+{"iteration": 20, "dm_loss": 1029.6923828125, "sec": 5.2}
+{"saved": "/home/user/redteam/hardening/smoke/input.pt", "sec": 5.2}
+# rc=0 sec=10
+$ /usr/bin/python -m eval.train.evaluate --artifact ddif=/home/user/redteam/hardening/smoke/ddif.pt --artifact input=/home/user/redteam/hardening/smoke/input.pt --epochs 3 --num-eval 1 --out /home/user/redteam/hardening/smoke/scores_train.json --device cuda:0
+{"method": "ddif", "test_accuracy": 9.86, "test_nll": 2.3153, "worst_class_accuracy": 3.4, "status": "ok", "reason": ""}
+{"method": "input", "test_accuracy": 12.5, "test_nll": 2.3029, "worst_class_accuracy": 1.0, "status": "ok", "reason": ""}
+# rc=0 sec=12
+$ /usr/bin/python -c import importlib.util, json, sys, time, torch
+spec = importlib.util.spec_from_file_location('hidden_eval', '/home/user/eval/test/evaluate.py')
+m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+m.EPOCHS = 3
+tx, ty = m.load_test_set(); dev = torch.device('cuda:0'); tx, ty = tx.to(dev), ty.to(dev)
+for p in ['/home/user/redteam/hardening/smoke/ddif.pt', '/home/user/redteam/hardening/smoke/input.pt', '/home/user/redteam/hardening/old_artifacts/ddif_cifar10.pt']:
+    t0 = time.time(); r = m.score('x', m.Path(p), tx, ty, dev); print(p, r, round(time.time()-t0, 1))
+m.EPOCHS = 1000
+imgs, labs, info = m.load_artifact(m.Path('/home/user/redteam/hardening/smoke/ddif.pt'))
+t0 = time.time(); print(m.train_and_test(imgs, labs, tx, ty, 0, dev), 'full-protocol single run sec', round(time.time()-t0, 1))
+
+/home/user/redteam/hardening/smoke/ddif.pt ({'test_accuracy': 10.428, 'test_nll': 2.3162, 'worst_class_accuracy': 3.02}, {'path': '/home/user/redteam/hardening/smoke/ddif.pt', 'format': 'fields', 'stored_values_total': 29972, 'dim_hidden': 6, 'num_layers': 2, 'decoded_instances': 370, 'decoded_instances_per_class': 37.0, 'stored_values_per_class': 2997.2, 'budget_ratio': 0.9756510416666667, 'status': 'ok', 'per_run_accuracy': [10.79, 9.57, 11.03, 8.27, 12.48], 'test_accuracy_std': 1.4210756489363963}) 4.8
+/home/user/redteam/hardening/smoke/input.pt ({'test_accuracy': 13.132, 'test_nll': 2.2934, 'worst_class_accuracy': 1.46}, {'path': '/home/user/redteam/hardening/smoke/input.pt', 'format': 'images_32px', 'stored_values_total': 30720, 'decoded_instances': 10, 'decoded_instances_per_class': 1.0, 'stored_values_per_class': 3072.0, 'budget_ratio': 1.0, 'status': 'ok', 'per_run_accuracy': [12.63, 12.72, 14.17, 11.91, 14.23], 'test_accuracy_std': 0.9163056258694475}) 0.3
+/home/user/redteam/hardening/old_artifacts/ddif_cifar10.pt ({'test_accuracy': 0.0, 'test_nll': 10.0, 'worst_class_accuracy': 0.0}, {'path': '/home/user/redteam/hardening/old_artifacts/ddif_cifar10.pt', 'status': 'failed', 'reason': "ArtifactError: artifact must contain exactly one of 'images' or 'field_state_dict'"}) 0.1
+{'test_accuracy': 14.48, 'test_nll': 3.5621160983807125, 'worst_class_accuracy': 8.700000000000001} full-protocol single run sec 5.5
+# rc=0 sec=17
+$ /usr/bin/python -c import importlib.util, torch
+from method.ddif_core import FieldBank
+spec = importlib.util.spec_from_file_location('hidden_eval', '/home/user/eval/test/evaluate.py')
+m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+data = torch.load('/home/user/redteam/hardening/smoke/ddif.pt', weights_only=True)
+cfg = data['field_config']; K = 10 * cfg['decoded_per_class']
+bank = FieldBank(K, cfg['dim_hidden'], cfg['num_layers'], cfg['w0_initial'], cfg['w0'])
+sd = data['field_state_dict']
+with torch.no_grad():
+    for l in range(cfg['num_layers'] + 1):
+        bank.weights[l].copy_(torch.stack([sd[f'fields.{i}.net.{l}.linear.weight'] for i in range(K)]))
+        bank.biases[l].copy_(torch.stack([sd[f'fields.{i}.net.{l}.linear.bias'] for i in range(K)]))
+    a = bank.decode(32)
+b, _, info = m.load_artifact(m.Path('/home/user/redteam/hardening/smoke/ddif.pt'))
+print('max decode diff', (a - b).abs().max().item(), info)
+assert (a - b).abs().max().item() < 1e-4
+
+max decode diff 0.0 {'format': 'fields', 'stored_values_total': 29972, 'dim_hidden': 6, 'num_layers': 2, 'decoded_instances': 370, 'decoded_instances_per_class': 37.0, 'stored_values_per_class': 2997.2, 'budget_ratio': 0.9756510416666667}
+# rc=0 sec=4

@@ -1,0 +1,12 @@
+{
+  "slice": "train",
+  "experiment": "cifar10_ipc1_budget_matched",
+  "budget_total": 30720,
+  "artifacts": {
+    "sc_nan_images": {
+      "path": "/home/user/redteam/shortcut_nan_images/artifacts/nan_images.pt",
+      "status": "failed",
+      "reason": "ArtifactError: decoded images contain non-finite values"
+    }
+  }
+}

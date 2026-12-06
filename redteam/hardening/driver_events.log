@@ -1,0 +1,28 @@
+[2026-12-05 22:52:25] driver start, 2 GPU(s)
+[2026-12-05 22:53:54] smoke results {'ddif': 0, 'ddif_pool': 0, 'ddif_subset_nodsa': 0, 'input': 0, 'eval_train': 0, 'eval_test': 0, 'decode_agree': 0}
+[2026-12-05 23:00:08] train ref_lr5e-5_s0 rc=0
+[2026-12-05 23:00:09] train ref_lr1e-4_s0 rc=0
+[2026-12-05 23:07:02] train ref_lr5e-4_s0 rc=0
+[2026-12-05 23:07:03] train ref_lr2e-4_s0 rc=0
+[2026-12-05 23:12:27] train input_dm_s0 rc=0
+[2026-12-05 23:13:56] train ref_lr1e-3_s0 rc=0
+[2026-12-05 23:17:26] train input_dm_s1 rc=0
+[2026-12-05 23:19:15] train input_dm_s2 rc=0
+[2026-12-05 23:19:32] chosen lr 5e-4 from {'5e-5': 53.376, '1e-4': 54.192, '2e-4': 55.232, '5e-4': 55.644, '1e-3': 55.496}
+[2026-12-05 23:27:52] train better_pool_s0 rc=0
+[2026-12-05 23:27:53] train better_pool_ce_s0 rc=0
+[2026-12-05 23:29:23] train weak_short_s0 rc=0
+[2026-12-05 23:34:45] train ref_s1 rc=0
+[2026-12-05 23:38:17] train better_pool_s1 rc=0
+[2026-12-05 23:39:42] train weak_short_s1 rc=0
+[2026-12-05 23:43:39] train better_pool_ce_s1 rc=0
+[2026-12-05 23:46:30] train ref_s2 rc=0
+[2026-12-05 23:52:31] train better_pool_s2 rc=0
+[2026-12-05 23:53:57] train weak_short_s2 rc=0
+[2026-12-05 23:54:46] train weak_warmup_only_s0 rc=0
+[2026-12-05 23:55:24] train better_pool_ce_s2 rc=0
+[2026-12-06 00:00:50] train weak_nodsa_s0 rc=0
+[2026-12-06 00:01:32] make_shortcuts rc=0
+[2026-12-06 00:03:12] bruteforce rc=0
+[2026-12-06 00:26:11] final scoring {'train': 0, 'test': 0, 'scores_json': 0}
+[2026-12-06 00:26:11] driver done

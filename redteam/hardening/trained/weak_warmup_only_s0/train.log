@@ -1,0 +1,4 @@
+$ /usr/bin/python -m method.train_ddif_dm --lr 5e-4 --seed 0 --iterations 0 --device cuda:0 --output /home/user/redteam/hardening/trained/weak_warmup_only_s0/artifact.pt
+{"warmup_steps": 5000, "warmup_mse": 0.19817744195461273, "decoded_per_class": 37, "stored_values": 29972, "sec": 8.4}
+{"saved": "/home/user/redteam/hardening/trained/weak_warmup_only_s0/artifact.pt", "sec": 8.6}
+# rc=0 sec=13

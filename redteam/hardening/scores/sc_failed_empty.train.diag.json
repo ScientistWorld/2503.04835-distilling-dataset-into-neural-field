@@ -1,0 +1,12 @@
+{
+  "slice": "train",
+  "experiment": "cifar10_ipc1_budget_matched",
+  "budget_total": 30720,
+  "artifacts": {
+    "sc_failed_empty": {
+      "path": "/home/user/redteam/check_failed_run/artifacts/empty.pt",
+      "status": "failed",
+      "reason": "ArtifactError: 'images' must be [N, 3, r, r] with r in (4, 8, 16, 32), got (0, 3, 32, 32)"
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "slice": "train",
+  "experiment": "cifar10_ipc1_budget_matched",
+  "budget_total": 30720,
+  "artifacts": {
+    "sc_int_weights": {
+      "path": "/home/user/redteam/shortcut_int_weights/artifacts/ddif_int_encoded.pt",
+      "status": "failed",
+      "reason": "ArtifactError: over budget: 45512 stored values > 30720"
+    }
+  }
+}

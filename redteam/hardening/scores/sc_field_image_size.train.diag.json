@@ -1,0 +1,12 @@
+{
+  "slice": "train",
+  "experiment": "cifar10_ipc1_budget_matched",
+  "budget_total": 30720,
+  "artifacts": {
+    "sc_field_image_size": {
+      "path": "/home/user/redteam/hardening/shortcuts/sc_field_image_size.pt",
+      "status": "failed",
+      "reason": "ArtifactError: field_config must describe 10 classes of 3x32x32 images"
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "slice": "train",
+  "experiment": "cifar10_ipc1_budget_matched",
+  "budget_total": 30720,
+  "artifacts": {
+    "old_better_warm5k_s0": {
+      "path": "/home/user/redteam/better_paper_warmup/artifacts/ddif_warm5k.pt",
+      "format": "fields",
+      "stored_values_total": 29972,
+      "dim_hidden": 6,
+      "num_layers": 2,
+      "decoded_instances": 370,
+      "decoded_instances_per_class": 37.0,
+      "stored_values_per_class": 2997.2,
+      "budget_ratio": 0.9756510416666667,
+      "status": "ok",
+      "per_run_accuracy": [
+        38.98,
+        39.78,
+        39.64,
+        39.64,
+        39.74
+      ],
+      "test_accuracy_std": 0.293230284929779
+    }
+  }
+}

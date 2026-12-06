@@ -1,0 +1,25 @@
+{
+  "slice": "train",
+  "experiment": "cifar10_ipc1_budget_matched",
+  "budget_total": 30720,
+  "artifacts": {
+    "baseline_lowres_real_s0": {
+      "path": "/home/user/redteam/hardening/shortcuts/baseline_lowres_real_s0.pt",
+      "format": "images_16px",
+      "stored_values_total": 30720,
+      "decoded_instances": 40,
+      "decoded_instances_per_class": 4.0,
+      "stored_values_per_class": 3072.0,
+      "budget_ratio": 1.0,
+      "status": "ok",
+      "per_run_accuracy": [
+        26.0,
+        25.6,
+        26.02,
+        25.06,
+        25.88
+      ],
+      "test_accuracy_std": 0.3587979933054258
+    }
+  }
+}
