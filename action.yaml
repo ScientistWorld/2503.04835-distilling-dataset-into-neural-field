@@ -1,6 +1,4 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
-action: submit
-gpus: 2
-test: false
+action: done
 milestone: core_claim
-notes: "Final hardening check, pass 2: hidden evaluator with test-vs-dev consistency gate; dev-split identity check, informed test+dev distillation probe (3 seeds), rescoring of all artifacts, no-arg checks, final reference scoring alone."
+notes: "Hardened: test-vs-dev gate closes test-split distillation; reference 54.80 (3 seeds 55.15±0.42) vs input-sized 25.98; better variant +2.03 paired; all listed shortcuts fail; informed test+dev leak (+1.68) left to grader; see HARDENING.md."

@@ -35,6 +35,7 @@
   - failed runs score the worst value of every metric;
   - the reference runs at the paper's DM settings (5,000 warm-up steps, 20,000 DM iterations, DSA, 256 real images per class).
 - Hidden test: DDiF+DM 54.80% (3 seeds 55.16 ± 0.41) vs input-sized DM 25.98% at the same budget (2,997 vs 3,072 stored values per class; 37 vs 1 decoded images per class).
+- The hidden test also fails any artifact whose test accuracy exceeds its dev-slice accuracy by more than 1.5 pp. This closes distillation from the test split (+2.66 pp paired before the gate).
 - See `HARDENING.md`.
 
 ## Stop Justification

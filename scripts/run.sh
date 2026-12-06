@@ -1,11 +1,9 @@
 #!/bin/bash
-# Final hardening verification, second pass (resumable): hidden evaluator with the
-# test-vs-dev consistency gate. Checks the gate's dev split against data/cifar.py, trains the
-# informed test+dev distillation probe, rescores every artifact through the final evaluators,
-# reruns the no-argument checks and the final reference scoring alone.
-# See redteam/hardening/final_check.py.
+# End-to-end reproduction of the reference (the job the gym ships with):
+#   input-sized DM baseline -> checkpoints/input_dm.pt, DDiF+DM -> checkpoints/ddif_dm.pt
+#   (shipped defaults = reference configuration, training seed 0), then dev-slice and
+#   hidden-test scoring. ~12 min on one GPU. The hardening verification drivers that
+#   produced HARDENING.md live in redteam/hardening/ (driver.py, final_check.py).
+set -e
 cd /home/user
-export FINAL_TAG=final2
-mkdir -p redteam/hardening/final2
-nvidia-smi > redteam/hardening/final2/nvidia_smi.txt 2>&1
-python redteam/hardening/final_check.py 2>&1 | tee -a redteam/hardening/final2/driver.log
+bash scripts/reproduce.sh
