@@ -1,2 +1,8 @@
-action: done
-notes: "Red-team audit done (REDTEAM.md). Scores track quality (better 38.6 vs ref 36.0±0.8 vs weaker 33.4). Major shortcuts: artifact metadata/decoder-config/int-dtype storage accounting (up to 86%, storage 0), hidden test rebuildable from shipped eval/train + test_batch (80.7%, in-budget +2.2pp), agent-owned data/cifar.py imported by hidden test (42.5%), storage metrics let failing methods outrank, crashes write no worst values and leave stale scores."
+# Once you set action to 'submit' or 'done', STOP immediately.
+# Do NOT sleep, poll, or wait for jobs. The system reads this file
+# only after your turn ends.
+action: pending
+gpus: 0
+test: false
+milestone: core_claim
+notes: ""
