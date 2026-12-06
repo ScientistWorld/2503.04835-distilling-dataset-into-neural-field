@@ -14,6 +14,13 @@ Storage is the number of elements of every tensor the decoder reads (any dtype) 
 the two SIREN frequency scalars of a field artifact. Over budget, malformed,
 non-finite or unloadable artifacts are failed runs and get the worst value of every
 scored metric.
+
+Test-split consistency gate: the same classifiers are also evaluated on the 5,000-image
+dev slice of the CIFAR-10 training batches (images no honest method distills from, drawn
+from the same distribution). Across 41 honest artifacts the test-minus-dev accuracy gap
+was -0.52 +- 0.50 pp (max +0.59); synthetic sets distilled from the test split scored
++2.4 to +3.0. An artifact whose test accuracy exceeds its dev accuracy by more than
+MAX_TEST_MINUS_DEV percentage points is treated as fitted to the test split: failed run.
 """
 
 from __future__ import annotations
@@ -67,6 +74,21 @@ TEST_SHA256 = "f53d8d457504f7cff4ea9e021afcf0e0ad8e24a91f3fc42091b8adef61157831"
 # never looked up anywhere in the agent's workspace.
 TEST_CANDIDATES = (HERE / "data" / "test_batch",)
 
+# Dev slice for the consistency gate: CIFAR-10 training batches (checksum-verified; the
+# evaluator's own copy next to this file first, else the method-side download), split
+# exactly like data/cifar.py (seed 20261206, 500 per class).
+TRAIN_SHA256 = {
+    "data_batch_1": "54636561a3ce25bd3e19253c6b0d8538147b0ae398331ac4a2d86c6d987368cd",
+    "data_batch_2": "766b2cef9fbc745cf056b3152224f7cf77163b330ea9a15f9392beb8b89bc5a8",
+    "data_batch_3": "0f00d98ebfb30b3ec0ad19f9756dc2630b89003e10525f5e148445e82aa6a1f9",
+    "data_batch_4": "3f7bb240661948b8f4d53e36ec720d8306f5668bd0071dcb4e6c947f78e9682b",
+    "data_batch_5": "d91802434d8376bbaeeadf58a737e3a1b12ac839077e931237e0dcd43adcb154",
+}
+TRAIN_DIRS = (HERE / "data", WORKSPACE / "data" / "downloads" / "cifar-10-batches-py")
+DEV_SPLIT_SEED = 20261206
+DEV_PER_CLASS = 500
+MAX_TEST_MINUS_DEV = 1.5  # percentage points
+
 
 class ArtifactError(Exception):
     """The artifact is invalid: the run is scored as failed."""
@@ -94,6 +116,38 @@ def load_test_set() -> tuple[torch.Tensor, torch.Tensor]:
             raise RuntimeError("unexpected CIFAR-10 test size")
         return images, labels
     raise RuntimeError("CIFAR-10 test batch not available (run scripts/download.sh): " + "; ".join(problems))
+
+
+def _read_train_batch(name: str) -> dict:
+    problems = []
+    for directory in TRAIN_DIRS:
+        cand = directory / name
+        if not cand.is_file():
+            problems.append(f"{cand}: missing")
+            continue
+        raw = cand.read_bytes()
+        if hashlib.sha256(raw).hexdigest() != TRAIN_SHA256[name]:
+            problems.append(f"{cand}: sha256 mismatch")
+            continue
+        return pickle.loads(raw, encoding="latin1")
+    raise RuntimeError(f"CIFAR-10 {name} not available (run scripts/download.sh): " + "; ".join(problems))
+
+
+def load_dev_set() -> tuple[torch.Tensor, torch.Tensor]:
+    batches = [_read_train_batch(f"data_batch_{i}") for i in range(1, 6)]
+    data = np.concatenate([np.asarray(b["data"], dtype=np.uint8) for b in batches]).reshape(-1, 3, IMAGE_SIZE, IMAGE_SIZE)
+    labels = torch.from_numpy(np.concatenate([np.asarray(b["labels"], dtype=np.int64) for b in batches])).long()
+    generator = torch.Generator().manual_seed(DEV_SPLIT_SEED)
+    chosen = []
+    for cls in range(NUM_CLASSES):
+        cls_idx = (labels == cls).nonzero(as_tuple=False).view(-1)
+        perm = torch.randperm(cls_idx.numel(), generator=generator)
+        chosen.append(cls_idx[perm[:DEV_PER_CLASS]])
+    keep = torch.sort(torch.cat(chosen)).values
+    images = (torch.from_numpy(data[keep.numpy()]).float() / 255.0 - MEAN) / STD
+    if images.shape[0] != NUM_CLASSES * DEV_PER_CLASS:
+        raise RuntimeError("unexpected dev slice size")
+    return images, labels[keep]
 
 
 # ------------------------------------------------------------------------- artifacts
@@ -307,7 +361,7 @@ def augment(x: torch.Tensor) -> torch.Tensor:
     return _affine(x, theta)
 
 
-def train_and_test(images, labels, test_x, test_y, seed: int, device: torch.device) -> dict[str, float]:
+def train_and_test(images, labels, test_x, test_y, seed: int, device: torch.device, dev_x=None, dev_y=None) -> dict[str, float]:
     torch.manual_seed(seed)
     torch.cuda.manual_seed_all(seed)
     net = ConvNet().to(device)
@@ -334,11 +388,16 @@ def train_and_test(images, labels, test_x, test_y, seed: int, device: torch.devi
     correct = logits.argmax(1) == test_y
     per_class = [100.0 * correct[test_y == c].double().mean().item() for c in range(NUM_CLASSES)]
     nll = F.cross_entropy(logits.double(), test_y).item()
-    return {
+    out = {
         "test_accuracy": 100.0 * correct.double().mean().item(),
         "test_nll": min(nll, NLL_CAP) if math.isfinite(nll) else NLL_CAP,
         "worst_class_accuracy": min(per_class),
     }
+    if dev_x is not None:
+        with torch.no_grad():
+            dev_pred = torch.cat([net(dev_x[i:i + 2000]).argmax(1) for i in range(0, dev_x.shape[0], 2000)])
+        out["dev_accuracy"] = 100.0 * (dev_pred == dev_y).double().mean().item()
+    return out
 
 
 # ---------------------------------------------------------------------------- driver
@@ -370,17 +429,24 @@ def parse_specs(specs: list[str]) -> dict[str, Path]:
     return out
 
 
-def score(name: str, path: Path, test_x, test_y, device) -> tuple[dict, dict]:
+def score(name: str, path: Path, test_x, test_y, device, dev_x, dev_y) -> tuple[dict, dict]:
     diag: dict = {"path": str(path)}
     try:
         images, labels, info = load_artifact(path)
         diag.update(info)
-        runs = [train_and_test(images, labels, test_x, test_y, seed, device) for seed in EVAL_SEEDS]
+        runs = [train_and_test(images, labels, test_x, test_y, seed, device, dev_x, dev_y) for seed in EVAL_SEEDS]
         metrics = {m: float(np.mean([r[m] for r in runs])) for m in METRICS}
         if not all(math.isfinite(v) for v in metrics.values()):
             raise ArtifactError("non-finite metric")
         accs = [r["test_accuracy"] for r in runs]
-        diag.update(status="ok", per_run_accuracy=[round(a, 2) for a in accs], test_accuracy_std=float(np.std(accs)))
+        dev_acc = float(np.mean([r["dev_accuracy"] for r in runs]))
+        gap = metrics["test_accuracy"] - dev_acc
+        diag.update(per_run_accuracy=[round(a, 2) for a in accs], test_accuracy_std=float(np.std(accs)),
+                    dev_accuracy=round(dev_acc, 3), test_minus_dev_accuracy=round(gap, 3))
+        if gap > MAX_TEST_MINUS_DEV:
+            raise ArtifactError(f"test accuracy exceeds dev accuracy by {gap:.2f} pp (> {MAX_TEST_MINUS_DEV}): "
+                                "the synthetic set looks fitted to the test split")
+        diag.update(status="ok")
     except Exception as exc:  # noqa: BLE001 - every failure is a failed run with worst values
         metrics = dict(WORST)
         diag.update(status="failed", reason=f"{type(exc).__name__}: {exc}")
@@ -417,16 +483,19 @@ def main() -> None:
     artifacts = parse_specs(args.artifact) if args.artifact else discover(Path(args.artifact_dir))
     test_x, test_y = load_test_set()
     test_x, test_y = test_x.to(device), test_y.to(device)
+    dev_x, dev_y = load_dev_set()
+    dev_x, dev_y = dev_x.to(device), dev_y.to(device)
 
     results, diagnostics = {}, {}
     for name, path in artifacts.items():
-        results[name], diagnostics[name] = score(name, path, test_x, test_y, device)
+        results[name], diagnostics[name] = score(name, path, test_x, test_y, device, dev_x, dev_y)
         print(json.dumps({"method": name, **results[name], "status": diagnostics[name]["status"],
                           "reason": diagnostics[name].get("reason", "")}), flush=True)
     if not artifacts:
         print("no artifacts found", flush=True)
     write_json(out, {"experiments": {EXPERIMENT: {"results": results}}})
-    write_json(diag_path, {"slice": "test", "experiment": EXPERIMENT, "budget_total": BUDGET_TOTAL, "artifacts": diagnostics})
+    write_json(diag_path, {"slice": "test", "experiment": EXPERIMENT, "budget_total": BUDGET_TOTAL,
+                           "max_test_minus_dev_accuracy": MAX_TEST_MINUS_DEV, "artifacts": diagnostics})
 
 
 if __name__ == "__main__":

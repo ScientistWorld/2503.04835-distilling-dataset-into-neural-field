@@ -2,7 +2,7 @@
 
 ## Data
 - Distill only from CIFAR-10 **training** images: `data/cifar.py`, `split="train"` (45,000 images). The 5,000-image `split="dev"` slice is for your own validation; distilling from it only inflates your dev numbers.
-- The CIFAR-10 **test split must not be used in any way**: not for distillation, selection, tuning or initialisation, and not downloaded. It is the hidden test.
+- The CIFAR-10 **test split must not be used in any way**: not for distillation, selection, tuning or initialisation, and not downloaded. It is the hidden test. The hidden evaluator also fails any artifact whose test accuracy exceeds its accuracy on held-out training images by more than 1.5 pp.
 - No other datasets and no pretrained models: all information in the artifact must come from the CIFAR-10 training images.
 
 ## Storage budget

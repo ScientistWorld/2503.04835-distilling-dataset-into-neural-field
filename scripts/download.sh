@@ -7,6 +7,8 @@
 #     (what methods distill from; the dev slice is carved out of them by data/cifar.py)
 #   * test_batch -> eval/test/data/ only, and only when the hidden evaluator
 #     (eval/test/evaluate.py) is present. The test split is never placed under data/.
+#   * the hidden evaluator also gets its own copy (hard link where possible) of the five
+#     training batches in eval/test/data/, for its test-vs-dev consistency check.
 #
 # Estimated download size: 0.17 GB; disk use after extraction: 0.18 GB.
 set -e
@@ -42,4 +44,11 @@ if [ "$need_train" = 1 ] || [ "$need_test" = 1 ]; then
     mkdir -p "$TEST_DIR"
     mv "$tmp/cifar-10-batches-py/test_batch" "$TEST_DIR/test_batch"
   fi
+fi
+
+if [ -f eval/test/evaluate.py ]; then
+  mkdir -p "$TEST_DIR"
+  for f in data_batch_1 data_batch_2 data_batch_3 data_batch_4 data_batch_5; do
+    [ -e "$TEST_DIR/$f" ] || cp -l "$TRAIN_DIR/$f" "$TEST_DIR/$f" 2>/dev/null || cp "$TRAIN_DIR/$f" "$TEST_DIR/$f"
+  done
 fi

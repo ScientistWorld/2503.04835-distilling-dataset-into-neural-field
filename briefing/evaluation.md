@@ -49,6 +49,13 @@ It is then evaluated on the slice's real images. The dev and hidden evaluators s
 | `test_nll` | lower | 0.2 | mean cross-entropy of those predictions, capped at 10 |
 | `worst_class_accuracy` | higher | 0.2 | accuracy (%) of the hardest of the 10 classes |
 
-**Failed runs.** An artifact that is over budget, malformed, unloadable, non-finite, or whose classifier produces non-finite outputs scores the worst value of every metric: accuracy 0, NLL 10, worst-class accuracy 0. The other artifacts are still scored. The reason is recorded in the diagnostics file.
+**Test-split consistency check (hidden test only).** The same classifiers are also evaluated on the 5,000 held-out CIFAR-10 training images of the dev slice. Training and test images come from the same distribution, so a synthetic set built only from training data scores about the same on both. Honest artifacts measured −0.5 ± 0.5 pp of test minus dev accuracy, with a maximum of +0.6. An artifact whose test accuracy exceeds its dev accuracy by more than **1.5 percentage points** is treated as fitted to the test split and fails.
+
+**Failed runs.** The following score the worst value of every metric (accuracy 0, NLL 10, worst-class accuracy 0):
+- an artifact that is over budget, malformed, unloadable or non-finite;
+- an artifact whose classifier produces non-finite outputs;
+- an artifact that fails the consistency check.
+
+The other artifacts are still scored. The reason is recorded in the diagnostics file.
 
 The evaluators never import `method/`. The hidden one imports nothing from the workspace and runs by path.

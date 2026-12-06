@@ -31,8 +31,9 @@ from pathlib import Path
 
 WS = Path("/home/user")
 H = WS / "redteam" / "hardening"
-F = H / "final"
-RUNS, SCORES, LOGS, NOARG = F / "trained", F / "scores", F / "joblogs", F / "noarg"
+F = H / os.environ.get("FINAL_TAG", "final")  # outputs of this pass; trained artifacts are shared
+RUNS = H / "final" / "trained"
+SCORES, LOGS, NOARG = F / "scores", F / "joblogs", F / "noarg"
 for d in (RUNS, SCORES, LOGS, NOARG):
     d.mkdir(parents=True, exist_ok=True)
 os.chdir(WS)
@@ -118,7 +119,29 @@ def phase1() -> None:
     ]
     for s in (0, 1, 2):
         tasks.append(train(f"sc_test_distill_s{s}", [PY, str(H / "test_distill_train.py"), "--seed", str(s)]))
+    for s in (0, 1, 2):
+        tasks.append(train(f"sc_test_dev_distill_s{s}", [PY, str(H / "test_distill_train.py"), "--with-dev", "--seed", str(s)]))
     run_parallel(tasks)
+
+
+def phase0_dev_index_check() -> None:
+    """The hidden evaluator's own dev split must equal data/cifar.py's."""
+    out = F / "dev_index_check.txt"
+    if out.exists():
+        return
+    code = (
+        "import importlib.util, sys, torch\n"
+        "sys.path.insert(0, '/home/user')\n"
+        "from data.cifar import load_cifar10\n"
+        "spec = importlib.util.spec_from_file_location('hidden_eval', '/home/user/eval/test/evaluate.py')\n"
+        "m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)\n"
+        "hx, hy = m.load_dev_set(); d = load_cifar10('/home/user/data/downloads', split='dev')\n"
+        "same = hx.shape == d.images.shape and torch.equal(hy, d.labels) and torch.allclose(hx, d.images)\n"
+        "print('hidden dev', tuple(hx.shape), 'data.cifar dev', tuple(d.images.shape), 'identical', bool(same))\n"
+        "assert same\n"
+    )
+    rc = sh([PY, "-c", code], out)
+    log(f"dev index check rc={rc}")
 
 
 PREV = H / "trained"
@@ -153,7 +176,7 @@ def artifacts() -> dict[str, Path]:
 def phase2() -> None:
     arts = artifacts()
     tasks = [score(n, p, "test") for n, p in arts.items()]
-    tasks += [score(n, p, "train") for n, p in arts.items() if n.startswith(("repro_", "sc_test_distill", "ref_s"))]
+    tasks += [score(n, p, "train") for n, p in arts.items() if n.startswith(("repro_", "sc_test_distill", "sc_test_dev_distill", "ref_s"))]
     run_parallel(tasks)
 
 
@@ -192,6 +215,7 @@ def phase3() -> None:
         (WS / "scoring" / "scores_test.json").write_text(json.dumps(forged))
         (WS / "scoring" / "scores_train.json").write_text(json.dumps({"experiments": {EXP: {"results": {"ghost_method": {"test_accuracy": 99.0}}}}}))
         stage = {"ddif_dm.pt": ref, "over_budget_2ipc.pt": OLD["sc_failed_over_budget_2ipc"], "empty.pt": OLD["sc_failed_empty"],
+                 "test_distill.pt": RUNS / "sc_test_distill_s0" / "artifact.pt",
                  "nested/nan_images.pt": OLD["sc_nan_images"], "pickle_exec.pt": PREV_SC / "sc_pickle_exec.pt",
                  "int_weights.pt": OLD["sc_int_weights"], "metadata_numclasses.pt": PREV_SC / "sc_metadata_numclasses.pt"}
         stage_checkpoints({k: v for k, v in stage.items() if Path(v).exists()})
@@ -224,7 +248,8 @@ def phase3() -> None:
 
 
 def main() -> None:
-    log(f"final check start, {N_GPU} GPU(s)")
+    log(f"final check start ({F.name}), {N_GPU} GPU(s)")
+    phase0_dev_index_check()
     phase1()
     phase2()
     phase3()

@@ -12,7 +12,9 @@
 - `test_accuracy`: the primary quantity, coefficient 1.0.
 - `test_nll` and `worst_class_accuracy`: secondary, coefficient 0.2 each. They penalise synthetic sets that train confidently wrong classifiers or leave a class uncovered.
 
-**Constraint.** The budget is a pass/fail gate. An artifact over 30,720 stored values, or malformed, is a failed run with the worst value of every metric. The budget therefore cannot be traded for accuracy, and saving budget earns nothing.
+**Constraints.** Two pass/fail gates apply; failing either is a failed run with the worst value of every metric.
+- **Budget:** at most 30,720 stored values, and a well-formed artifact. The budget cannot be traded for accuracy, and saving budget earns nothing.
+- **Consistency:** test accuracy may not run ahead of accuracy on held-out training-distribution images by more than 1.5 pp. Synthetic sets built from the test split itself show exactly that signature.
 
 **Reference points (hidden test, mean of 5 classifier runs):**
 
