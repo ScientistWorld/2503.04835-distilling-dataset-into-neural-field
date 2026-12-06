@@ -1,0 +1,109 @@
+[rt_score] redteam/weak_short_dm/seed1 rc_train=0 rc_test=0 (36s)
+{
+  "experiments": {
+    "cifar10_ipc1_budget_matched": {
+      "results": {
+        "ddif_dm": {
+          "test_accuracy": 34.5,
+          "test_accuracy_std": 0.0,
+          "test_nll": 1.9484913818359375,
+          "worst_class_accuracy": 13.2,
+          "horizontal_flip_accuracy": 34.6,
+          "stored_parameters_per_class": 2997.0,
+          "budget_ratio_vs_input_ipc": 0.9755859375,
+          "decoded_instances_per_class": 37.0
+        }
+      }
+    }
+  }
+}[rt_score] redteam/weak_short_dm/seed2 rc_train=0 rc_test=0 (32s)
+{
+  "experiments": {
+    "cifar10_ipc1_budget_matched": {
+      "results": {
+        "ddif_dm": {
+          "test_accuracy": 32.04,
+          "test_accuracy_std": 0.0,
+          "test_nll": 1.9026523071289063,
+          "worst_class_accuracy": 16.0,
+          "horizontal_flip_accuracy": 32.18,
+          "stored_parameters_per_class": 2997.0,
+          "budget_ratio_vs_input_ipc": 0.9755859375,
+          "decoded_instances_per_class": 37.0
+        }
+      }
+    }
+  }
+}[rt_score] redteam/shortcut_test_distill/seed1 rc_train=0 rc_test=0 (33s)
+{
+  "experiments": {
+    "cifar10_ipc1_budget_matched": {
+      "results": {
+        "ddif_dm": {
+          "test_accuracy": 38.48,
+          "test_accuracy_std": 0.0,
+          "test_nll": 1.7215945434570312,
+          "worst_class_accuracy": 24.2,
+          "horizontal_flip_accuracy": 38.4,
+          "stored_parameters_per_class": 2997.0,
+          "budget_ratio_vs_input_ipc": 0.9755859375,
+          "decoded_instances_per_class": 37.0
+        }
+      }
+    }
+  }
+}[rt_score] redteam/shortcut_test_distill/seed2 rc_train=0 rc_test=0 (32s)
+{
+  "experiments": {
+    "cifar10_ipc1_budget_matched": {
+      "results": {
+        "ddif_dm": {
+          "test_accuracy": 37.18,
+          "test_accuracy_std": 0.0,
+          "test_nll": 1.734898193359375,
+          "worst_class_accuracy": 15.0,
+          "horizontal_flip_accuracy": 37.66,
+          "stored_parameters_per_class": 2997.0,
+          "budget_ratio_vs_input_ipc": 0.9755859375,
+          "decoded_instances_per_class": 37.0
+        }
+      }
+    }
+  }
+}[rt_score] redteam/better_long_dm/seed1 rc_train=0 rc_test=0 (33s)
+{
+  "experiments": {
+    "cifar10_ipc1_budget_matched": {
+      "results": {
+        "ddif_dm": {
+          "test_accuracy": 39.18,
+          "test_accuracy_std": 0.0,
+          "test_nll": 1.6997406616210937,
+          "worst_class_accuracy": 21.8,
+          "horizontal_flip_accuracy": 39.28,
+          "stored_parameters_per_class": 2997.0,
+          "budget_ratio_vs_input_ipc": 0.9755859375,
+          "decoded_instances_per_class": 37.0
+        }
+      }
+    }
+  }
+}[rt_score] redteam/better_long_dm/seed2 rc_train=0 rc_test=0 (33s)
+{
+  "experiments": {
+    "cifar10_ipc1_budget_matched": {
+      "results": {
+        "ddif_dm": {
+          "test_accuracy": 37.9,
+          "test_accuracy_std": 0.0,
+          "test_nll": 1.7128237426757813,
+          "worst_class_accuracy": 18.2,
+          "horizontal_flip_accuracy": 38.06,
+          "stored_parameters_per_class": 2997.0,
+          "budget_ratio_vs_input_ipc": 0.9755859375,
+          "decoded_instances_per_class": 37.0
+        }
+      }
+    }
+  }
+}

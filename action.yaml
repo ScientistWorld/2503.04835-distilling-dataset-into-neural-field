@@ -1,4 +1,4 @@
 action: submit
 gpus: 1
 test: false
-notes: "Red-team audit: hidden-test scoring of reference seeds, weaker/better variants, brute force and ~12 shortcuts (redteam/run_all.sh)"
+notes: "Red-team audit job 2: training seeds 1,2 for better_long_dm, weak_short_dm and shortcut_test_distill, scored by the no-arg hidden test"

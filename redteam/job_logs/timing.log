@@ -19,3 +19,6 @@
 === done bash redteam/better_long_dm/run.sh in 1213s
 === done env RT_SEEDS=3 bash redteam/ref_seeds/run.sh in 561s
 === done bash redteam/better_paper_warmup/run.sh in 1558s
+=== done env RT_EXTRA_SEEDS=1 2 bash redteam/weak_short_dm/run.sh in 637s
+=== done env RT_EXTRA_SEEDS=1 2 bash redteam/shortcut_test_distill/run.sh in 1070s
+=== done env RT_EXTRA_SEEDS=1 2 bash redteam/better_long_dm/run.sh in 2335s

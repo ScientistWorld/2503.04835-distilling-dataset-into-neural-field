@@ -1,0 +1,8 @@
+{"iteration": 1, "dm_loss": 0.21437466144561768, "loss": 0.21437466144561768}
+{"iteration": 25, "dm_loss": 0.15999309718608856, "loss": 0.15999309718608856}
+{"iteration": 50, "dm_loss": 0.10279688984155655, "loss": 0.10279688984155655}
+{"iteration": 75, "dm_loss": 0.09439828991889954, "loss": 0.09439828991889954}
+{"iteration": 100, "dm_loss": 0.10891248285770416, "loss": 0.10891248285770416}
+{"iteration": 125, "dm_loss": 0.08231974393129349, "loss": 0.08231974393129349}
+{"iteration": 150, "dm_loss": 0.08767922967672348, "loss": 0.08767922967672348}
+saved redteam/weak_short_dm/artifacts/ddif_short_seed1.pt
